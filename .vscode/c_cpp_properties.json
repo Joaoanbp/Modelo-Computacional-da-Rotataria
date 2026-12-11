@@ -6,7 +6,7 @@
         "${workspaceFolder}/src",
         "${workspaceFolder}/third_party/raylib/src"
       ],
-      "defines": ["HAVE_NCURSES", "HAVE_RAYLIB"],
+      "defines": ["HAVE_NCURSES"],
       "compilerPath": "/usr/bin/g++",
       "cStandard": "c17",
       "cppStandard": "c++20",

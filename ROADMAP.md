@@ -7,8 +7,9 @@ A ordem abaixo segue a dica do enunciado (seção 6.8): primeiro um veículo sem
 ## 1. Mapa e leitura de arquivos (sem threads)
 
 - [ ] Desenhar a rotatória escolhida numa grade de no mínimo 25×25 em `maps/`, de faixa única.
-- [ ] Ler o arquivo `.rmap`: células de pista, sentido permitido, entradas e saídas.
-- [ ] Validar o mapa: linhas do mesmo tamanho, entradas e saídas sobre pista, caminhos contínuos.
+- [x] Ler o arquivo `.rmap`: células de pista, sentido permitido, entradas e saídas.
+- [x] Validar o mapa: linhas do mesmo tamanho, entradas e saídas sobre pista.
+- [ ] Validar que os caminhos entre entradas e saídas são contínuos.
 - [ ] Ler o cenário `.ini` e recusar valores inválidos com mensagem clara.
 - [ ] Calcular o percurso de uma entrada até uma saída respeitando os sentidos.
 
@@ -55,13 +56,13 @@ Pronto quando: o cenário roda do início ao fim só com o arquivo de configura�
 
 O mínimo é texto ou ncurses; raylib é opcional e não substitui nenhum requisito.
 
-- [ ] Grade com as pistas e os sentidos de circulação.
-- [ ] Células de entrada (verde) e de saída (vermelho).
+- [x] Grade com as pistas e os sentidos de circulação.
+- [x] Células de entrada (verde) e de saída (vermelho).
 - [ ] Posição e identificador de cada veículo.
 - [ ] Tempo de execução e estatísticas.
 - [ ] Leitura sincronizada do estado: a tela nunca pode mostrar dois veículos na mesma célula.
 - [ ] Opcional: interface ncurses.
-- [ ] Opcional: interface gráfica com raylib.
+- [x] Opcional: interface gráfica com raylib.
 
 ## 7. Cenários
 
