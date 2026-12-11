@@ -15,4 +15,4 @@ else
     exit 1
 fi
 
-echo "Pronto. Para a interface gráfica opcional rode: make deps"
+echo "Pronto. Agora rode: make"
