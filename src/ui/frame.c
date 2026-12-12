@@ -1,101 +1,75 @@
 #include "ui/frame.h"
 
-#include <stdint.h>
-#include <stdlib.h>
-#include <string.h>
-
-int frame_init(Frame *frame)
-{
+void frame_init(Frame *frame) {
 	frame->data = (Snapshot){0};
-	return pthread_mutex_init(&frame->mutex, NULL);
+	pthread_mutex_init(&frame->mutex, NULL);
 }
 
-void snapshot_destroy(Snapshot *snapshot)
-{
-	free(snapshot->vehicles);
-	*snapshot = (Snapshot){0};
-}
-
-void frame_destroy(Frame *frame)
-{
-	snapshot_destroy(&frame->data);
+void frame_destroy(Frame *frame) {
 	pthread_mutex_destroy(&frame->mutex);
 }
 
-// Quem chama já possui o mutex.
-static size_t vehicle_index(const Snapshot *data, int id)
-{
-	size_t i = 0;
-	while (i < data->vehicle_count && data->vehicles[i].id != id) i++;
-	return i;
-}
-
-bool frame_add(Frame *frame, int id, Position position)
-{
-	pthread_mutex_lock(&frame->mutex);
-	Snapshot *data = &frame->data;
-	size_t count = data->vehicle_count;
-	bool added = false;
-	if (vehicle_index(data, id) == count && count < SIZE_MAX / sizeof(*data->vehicles)) {
-		VehicleView *vehicles = realloc(data->vehicles, (count + 1) * sizeof(*vehicles));
-		if (vehicles) {
-			vehicles[count] = (VehicleView){id, position};
-			data->vehicles = vehicles;
-			data->vehicle_count++;
-			data->generated++;
-			added = true;
-		}
+// Acha a posição do veículo na lista, ou -1 se não existir
+// *não trava o mutex porque quem chamou já travou, e travar causa deadlock
+static int index_of(const Snapshot *data, int id) {
+	for (int i = 0; i < data->vehicle_count; i++) {
+		if (data->vehicles[i].id == id) return i;
 	}
-	pthread_mutex_unlock(&frame->mutex);
-	return added;
+
+	return -1;
 }
 
-bool frame_move(Frame *frame, int id, Position position)
-{
+// Coloca um veículo novo na tela
+bool frame_add(Frame *frame, int id, Position position) {
 	pthread_mutex_lock(&frame->mutex);
 	Snapshot *data = &frame->data;
-	size_t i = vehicle_index(data, id);
-	bool found = i < data->vehicle_count;
-	if (found) data->vehicles[i].position = position;
+	const bool ok = index_of(data, id) == -1 && data->vehicle_count < VEHICLES_MAX;
+	if (ok) {
+		data->vehicles[data->vehicle_count] = (VehicleView){id, position};
+		data->vehicle_count++;
+		data->generated++;
+	}
+
 	pthread_mutex_unlock(&frame->mutex);
-	return found;
+	return ok;
 }
 
-bool frame_finish(Frame *frame, int id)
-{
+// Leva o veículo direto para uma célula
+bool frame_move(Frame *frame, int id, Position position) {
+	pthread_mutex_lock(&frame->mutex);
+	const int index = index_of(&frame->data, id);
+	if (index != -1) frame->data.vehicles[index].position = position;
+	pthread_mutex_unlock(&frame->mutex);
+	return index != -1;
+}
+
+// O veículo chegou na saída, sumindo da tela e sendo contado como concluído
+bool frame_finish(Frame *frame, int id) {
 	pthread_mutex_lock(&frame->mutex);
 	Snapshot *data = &frame->data;
-	size_t i = vehicle_index(data, id);
-	bool found = i < data->vehicle_count;
-	if (found) {
+	const int index = index_of(data, id);
+	if (index != -1) {
+		// O último da lista ocupa o lugar de quem saiu
 		data->vehicle_count--;
-		size_t remaining = data->vehicle_count - i;
-		memmove(&data->vehicles[i], &data->vehicles[i + 1], remaining * sizeof(*data->vehicles));
+		data->vehicles[index] = data->vehicles[data->vehicle_count];
 		data->finished++;
 	}
+
 	pthread_mutex_unlock(&frame->mutex);
-	return found;
+	return index != -1;
 }
 
-void frame_set_time(Frame *frame, double seconds)
-{
+// Atualiza o tempo que aparece no painel
+void frame_set_time(Frame *frame, double seconds) {
 	pthread_mutex_lock(&frame->mutex);
 	frame->data.seconds = seconds;
 	pthread_mutex_unlock(&frame->mutex);
 }
 
-bool frame_snapshot(Frame *frame, Snapshot *snapshot)
-{
+// Copia tudo de uma vez, para a janela desenhar sem travar os veículos
+Snapshot frame_snapshot(Frame *frame) {
 	pthread_mutex_lock(&frame->mutex);
-	Snapshot copy = frame->data;
-	copy.vehicles = NULL;
-	if (copy.vehicle_count) {
-		size_t bytes = copy.vehicle_count * sizeof(*copy.vehicles);
-		copy.vehicles = malloc(bytes);
-		if (copy.vehicles) memcpy(copy.vehicles, frame->data.vehicles, bytes);
-	}
+	const Snapshot copy = frame->data;
 	pthread_mutex_unlock(&frame->mutex);
-	if (copy.vehicle_count && !copy.vehicles) return false;
-	*snapshot = copy;
-	return true;
+	return copy;
 }

@@ -3,8 +3,8 @@
 
 #include "ui/frame.h"
 
-// As chamadas da raylib devem rodar na thread principal.
+// Não pode ser usada nas threads, deve ficar na Main Thread
 bool window_open(void);
-bool window_draw(const Map *map, Frame *frame);
+void window_draw(const Map *map, Frame *frame);
 
 #endif

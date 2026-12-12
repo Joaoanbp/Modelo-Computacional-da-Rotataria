@@ -57,7 +57,7 @@ A camada `core` carrega o mapa e calcula rotas sem depender da interface. A cama
 
 `src/main.c` integra o mapa e a interface em três passos.
 
-1. `map_load(path, &map, error)` carrega e valida a grade, as entradas, as saídas e as bifurcações.
+1. `map_load(path, &map)` carrega e valida a grade, as entradas, as saídas e as bifurcações. Se algo estiver errado, mostra o motivo no terminal e retorna `false`.
 2. `map_find_route(&map, entrada, saida, &route)` encontra o percurso pelos índices da entrada e da saída. Libere o resultado com `route_destroy(&route)`.
 3. `frame_init(&frame)` inicializa o estado de exibição e `window_open()` abre a janela. A cada quadro, chame `window_draw(&map, &frame)`.
 
@@ -70,12 +70,12 @@ Use as funções de `src/ui/frame.h` para atualizar a exibição.
 | `frame_finish(&frame, id)` | o veículo chegou à saída, some da tela e soma 1 em "Concluídos" |
 | `frame_set_time(&frame, segundos)` | atualiza o tempo na tela |
 
-`frame_move` e `frame_finish` retornam `false` quando o identificador não está no quadro. As funções do `Frame` protegem o estado de exibição com `pthread_mutex_t`. A simulação terá de controlar a ocupação das células e atualizar a tela antes de disponibilizar a célula antiga a outro veículo. Mantenha as chamadas da raylib na thread principal.
+`frame_move` e `frame_finish` retornam `false` quando o identificador não está no quadro, e `frame_add` quando ele já existe ou a tela está cheia (`VEHICLES_MAX`, 500 veículos). As funções do `Frame` protegem o estado de exibição com `pthread_mutex_t`. A simulação terá de controlar a ocupação das células e atualizar a tela antes de disponibilizar a célula antiga a outro veículo. Mantenha as chamadas da raylib na thread principal.
 
 ## Formato dos arquivos
 
 O leitor do mapa está em `src/core/map.c`. A leitura de cenários está prevista no roadmap.
 
-O desenho do mapa fica entre as linhas `grade` e `fim`. Use `#` para comentários, `.` para células fora da via e `> < ^ v` para as células de pista com seus sentidos. Depois de `fim`, declare `entrada NOME linha coluna`, `saida NOME linha coluna` e `extra linha coluna SENTIDO` para indicar um segundo sentido numa bifurcação. As coordenadas começam em 0. O carregamento exige pelo menos 25×25 células e uma rota contínua de cada entrada até cada saída. Cada saída é uma célula terminal.
+O desenho do mapa fica entre as linhas `grade` e `fim`. Use `#` para comentários, `.` para células fora da via e `> < ^ v` para as células de pista com seus sentidos. Depois de `fim`, declare `entrada NOME linha coluna`, `saida NOME linha coluna` e `extra linha coluna SENTIDO` para indicar um segundo sentido numa bifurcação. As coordenadas começam em 0. O carregamento exige de 25×25 a 100×100 células (`MAP_MAX`) e uma rota contínua de cada entrada até cada saída. Cada saída é uma célula terminal.
 
 Cenário (`config/*.ini`): `nome`, `mapa`, `duracao_s`, `max_veiculos`, `intervalo_min_ms`, `intervalo_max_ms`, `velocidade_min`, `velocidade_max` (células por segundo) e `semente`.
