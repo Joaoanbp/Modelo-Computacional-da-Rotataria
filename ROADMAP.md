@@ -1,98 +1,48 @@
-# Roadmap
+# Andamento do trabalho
 
-Entrega até **12/12/2026 às 23:55** pelo Ambiente Virtual. Não há entrega com atraso.
+A entrega é até 12/12/2026 às 23:55, pelo Ambiente Virtual, e não aceita atraso.
 
-A ordem abaixo segue a dica do enunciado (seção 6.8): primeiro um veículo sem threads, depois as threads, depois o resto. Cada etapa termina com algo que dá para rodar e conferir.
+## Pronto
 
-## 1. Mapa e leitura de arquivos (sem threads)
+### Mapa e cenários
 
-- [x] Desenhar a [rotatória escolhida](docs/rotatoria-df.md) numa grade de no mínimo 25×25 em `maps/`, de faixa única.
-- [x] Ler o arquivo `.rmap`: células de pista, sentido permitido, entradas e saídas.
-- [x] Validar o mapa: linhas do mesmo tamanho, entradas e saídas sobre pista.
-- [x] Validar que os caminhos entre entradas e saídas são contínuos.
-- [x] Ler o cenário `.ini` e recusar valores inválidos com mensagem clara.
-- [x] Calcular o percurso de uma entrada até uma saída respeitando os sentidos.
+- [x] Rotatória real numa grade de 33×33, com cinco entradas e cinco saídas
+- [x] Leitura do mapa e dos cenários, com mensagem quando algo está errado
+- [x] Caminho mais curto de cada entrada até cada saída
+- [x] Três cenários em arquivo: leve, moderado e pesado
 
-`make run ARGS="--rotas"` carrega o mapa e imprime o percurso de cada entrada para cada saída.
+### Simulação
 
-## 2. Um veículo, uma thread só
+- [x] Uma thread por veículo e uma thread para o gerador
+- [x] Um mutex por célula, sem dois veículos no mesmo lugar
+- [x] Semáforo no anel para não dar deadlock
+- [x] Preferência para quem já está circulando
+- [x] Fila quando a entrada está ocupada
+- [x] Todas as threads terminam antes de o programa fechar
+- [x] Teste com o ThreadSanitizer, que não achou data race
 
-- [x] Estrutura do veículo: identificador, velocidade, posição atual, entrada e saída.
-- [x] Mover o veículo célula a célula pela rota, só entre células adjacentes e permitidas.
-- [x] Mostrar a grade em texto simples a cada passo.
+### Interface e estatísticas
 
-Pronto quando: um veículo entra, percorre a rota e sai, visível na tela.
+- [x] Janela com a raylib e modo terminal
+- [x] Grade com os sentidos, as entradas, as saídas e o id de cada veículo
+- [x] Tempo, filas, viagem e espera atualizados durante a simulação
+- [x] Resumo no final e arquivo CSV
+- [x] Resultados dos três cenários em [docs/resultados](docs/resultados/README.md)
 
-## 3. Threads e ocupação das células
+### Entrega
 
-- [x] Uma thread por veículo.
-- [ ] Primeira versão: um único lock na rotatória inteira, um veículo por vez.
-- [x] Segunda versão: controle por célula, para veículos em trechos livres andarem ao mesmo tempo.
-- [x] Garantir que dois veículos nunca ocupam a mesma célula.
-- [x] Tratar o anel cheio: se cada veículo espera o da frente num ciclo, todos travam (deadlock). Decidir como evitar.
-- [x] Decidir a regra de preferência na entrada do anel.
-- [x] Encerrar todas as threads de forma limpa ao fim da simulação.
+- [x] Relatório no modelo da SBC, com quatro páginas, em [docs/relatorio](docs/relatorio/relatorio.pdf)
+- [x] `make package` gera o zip com o relatório e o código, sem o `.git` e sem o enunciado
+- [x] Zip testado do zero no Ubuntu 24.04, com os três cenários no terminal
 
-Pronto quando: vários veículos circulam ao mesmo tempo, sem colisão, sem travar, e `make tsan` não acusa data race.
+## Falta
 
-## 4. Gerador de veículos
+- [ ] Revisar o trecho marcado com `REVISAR` no `relatorio.tex` e gerar o PDF de novo, se mudar algo
+- [ ] Todo o grupo ler o relatório e conferir se sabe explicar cada parte
+- [ ] Conferir se o laboratório tem internet, porque o primeiro `make` baixa a raylib
+- [ ] Uma pessoa só gerar o zip final, com tudo já na `main`: `make package MATRICULAS="111 222 333"`
+- [ ] Enviar pelo Ambiente Virtual
 
-- [x] Thread do gerador criando veículos nas entradas, em intervalos regulares ou aleatórios.
-- [x] Escolher para cada veículo uma saída que tenha caminho a partir da entrada.
-- [x] Fila de entrada quando a célula de entrada está ocupada.
-- [x] Respeitar o limite de veículos e a duração do cenário.
+## Não fizemos
 
-Pronto quando: o cenário roda do início ao fim só com o arquivo de configuração.
-
-## 5. Estatísticas
-
-- [x] Veículos gerados, na grade e concluídos.
-- [x] Tempo de viagem e tempo de espera, médio e máximo.
-- [x] Tamanho das filas de entrada.
-- [x] Proteger os contadores, já que todas as threads escrevem neles.
-- [x] Imprimir o resumo ao final.
-
-## 6. Interface
-
-O mínimo é texto ou ncurses; raylib é opcional e não substitui nenhum requisito.
-
-- [x] Grade com as pistas e os sentidos de circulação.
-- [x] Células de entrada (verde) e de saída (vermelho).
-- [x] Posição e identificador de cada veículo.
-- [x] Tempo de execução e estatísticas.
-- [x] Leitura sincronizada do estado: a tela nunca pode mostrar dois veículos na mesma célula.
-- [ ] Opcional: interface ncurses.
-- [x] Opcional: interface gráfica com raylib.
-
-## 7. Cenários
-
-A configuração dinâmica (parâmetros lidos de arquivo) é o que permite a nota total da implementação; cenários fixos no código valem no máximo 80%.
-
-- [x] Ajustar `config/light.ini`, `config/moderate.ini` e `config/heavy.ini` ao mapa real.
-- [x] Rodar os três e guardar as estatísticas. Ver [docs/resultados](docs/resultados/README.md).
-- [ ] Interpretar os resultados: onde forma fila, o que sugere intervenção na via.
-
-## 8. Opcional: múltiplas faixas
-
-- [ ] Identificar cada faixa no mapa e os pontos onde a troca é permitida.
-- [ ] Trocar só para faixa adjacente e só com a célula de destino livre.
-
-## 9. Relatório (20 pontos)
-
-Máximo de quatro páginas, no modelo de artigos da SBC, em `docs/`.
-
-- [ ] Rotatória escolhida, com link, coordenadas e imagem da fonte.
-- [ ] Recursos compartilhados e seções críticas.
-- [ ] Mecanismos de sincronização usados.
-- [ ] Estratégia de geração de veículos e definição dos cenários.
-- [ ] Cenários executados, estatísticas e interpretação.
-- [ ] Instruções de compilação e execução em Linux.
-
-## 10. Entrega
-
-- [ ] Testar do zero em Ubuntu 24.04: clonar, `./scripts/setup.sh`, `make`, rodar cada cenário.
-- [x] Atualizar o README com os comandos reais de execução.
-- [ ] Fazer commit de tudo e gerar o zip: `make package MATRICULAS="..."`. Sem `.git`, objetos ou executáveis.
-- [ ] Conferir o nome: matrículas separadas por hífen, seguidas do MD5 do próprio arquivo.
-- [ ] Uma única pessoa gera o zip final, para o hash não mudar.
-- [ ] Submeter no Ambiente Virtual.
+- Duas faixas no anel, que são opcionais no enunciado

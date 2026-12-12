@@ -30,8 +30,8 @@
   This paper describes a concurrent simulator of a single-lane roundabout in
   Cidade Estrutural (DF), written in C with POSIX Threads. Each vehicle is a
   thread, each cell of the road has its own mutex, and a counting semaphore
-  keeps one ring cell always free, which prevents circular wait. Three
-  scenarios show that the roundabout saturates at about 80 vehicles per minute.
+  keeps one ring cell always free, which prevents circular wait. In the
+  busiest scenario, the mean throughput was about 80 vehicles per minute.
 \end{abstract}
 
 \begin{resumo}
@@ -39,8 +39,8 @@
   única na Cidade Estrutural (DF), escrito em C com POSIX Threads. Cada
   veículo é uma thread, cada célula da pista tem um mutex próprio e um
   semáforo contador mantém sempre uma célula do anel livre, o que impede a
-  espera circular. Três cenários mostram que a rotatória satura em torno de
-  80 veículos por minuto.
+  espera circular. No cenário mais carregado, a vazão média foi de
+  cerca de 80 veículos por minuto.
 \end{resumo}
 
 \section{Rotatória escolhida}
@@ -92,7 +92,7 @@ identificador de cada veículo, tempo e estatísticas ao vivo.
 \begin{figure}[ht]
 \centering
 \includegraphics[width=.5\textwidth]{interface.png}
-\caption{Interface gráfica no cenário heavy, aos 5,8~s.}
+\caption{Interface gráfica no cenário heavy, aos 5,9~s.}
 \label{fig:interface}
 \end{figure}
 
@@ -103,8 +103,9 @@ A Tabela~\ref{tab:recursos} resume o estado compartilhado. A decisão central
 o mantém travado enquanto está nela, e quem quer entrar dorme no
 \texttt{pthread\_mutex\_lock}, sem gastar CPU. Como o mutex só pode ser
 destravado pela thread que o travou, cada veículo libera apenas as próprias
-células. Os tempos de cada veículo não precisam de proteção: cada thread
-escreve só na própria estrutura, e a thread principal só os lê depois do
+células. Os tempos de cada veículo não precisam de proteção: o gerador
+preenche a estrutura antes de criar a thread, depois só o próprio veículo
+escreve nela, e a thread principal só os lê depois do
 \texttt{pthread\_join}, que garante a visibilidade do que foi escrito.
 
 \begin{table}[ht]
@@ -133,7 +134,7 @@ atualiza o quadro da interface e só então solta $A$ (\textit{lock coupling}).
 Na ordem inversa haveria um instante em que o veículo não ocupa célula
 nenhuma e outro poderia tomar $A$. Os mutexes são sempre travados na ordem
 célula $\rightarrow$ quadro e célula $\rightarrow$ estatísticas, e a interface
-só trava o quadro e as estatísticas; sem ciclo entre eles, não há
+nunca trava uma célula; sem ciclo entre eles, não há
 \textit{deadlock} entre células e interface. Atualizar o quadro antes de soltar
 $A$ garante que a tela nunca mostra dois veículos na mesma célula; o modo
 texto confere isso a cada quadro e registrou zero conflitos.
@@ -146,7 +147,7 @@ sempre livre, o veículo atrás dela sempre avança. O \texttt{sem\_wait} é fei
 \textbf{antes} de travar a primeira célula do anel, ainda no acesso, que
 nenhum veículo do anel usa; o \texttt{sem\_post}, depois de soltar a última.
 Na ordem inversa o veículo dormiria dentro do anel ocupando uma célula sem
-ter sido contado. Duas faixas não resolveriam o problema, só o adiariam.
+ter sido contado. Com duas faixas, o ciclo ainda poderia se formar com as duas cheias.
 
 \textbf{Preferência.} Quem já circula tem preferência. Antes de entrar, o
 veículo espia a célula do anel \textbf{anterior} à junção com
@@ -154,12 +155,13 @@ veículo espia a célula do anel \textbf{anterior} à junção com
 dorme 50~ms e tenta de novo. Olhar só a junção não basta: ela pode estar
 livre com um veículo prestes a entrar nela. A preferência é de melhor
 esforço, pois entre a espiada e o \texttt{lock} um veículo do anel pode
-chegar, mas a segurança não depende dela.
+chegar, sem afetar a segurança.
 
 \textbf{Limites.} O \texttt{pthread\_mutex} não garante ordem de chegada, então
 a fila de um acesso não é FIFO, e com o anel sempre ocupado um veículo pode
 esperar muito no acesso (inanição). O ThreadSanitizer não acusou nenhuma
-condição de corrida nos três cenários.
+condição de corrida nos três cenários. Ele avisa do ciclo
+de mutexes do anel, que o semáforo impede de travar.
 
 \section{Geração de veículos e cenários}
 
@@ -212,39 +214,40 @@ heavy    & 300 & 80,7 & 89,9 s & 65,2 s & 36,3 s & 1,4 s & 26,6 s & 44 \\
 \end{table}
 
 % REVISAR (Ivan): interpretação em palavras próprias
-No \textbf{heavy}, as chegadas (cerca de 400 por minuto enquanto o gerador
-roda) superam muito a vazão de cerca de 80 por minuto, e a rotatória satura:
-a fila média de quem chegou nos primeiros 20~s foi de 6,6~s, e de quem chegou
-entre 40 e 60~s, de 84,1~s. Os acessos Oeste e Sudoeste tiveram as maiores
-filas médias (45~s). Entrar no anel custa pouco (1,4~s), mas ele fica lento: o
-tempo dentro dele passa de 8,8~s no light para 26,6~s no heavy. O atraso está
-na fila dos acessos e nas células ocupadas do trajeto.
+No \textbf{heavy}, chegam cerca de 400 veículos por minuto durante a geração, mais do
+que a rotatória escoa: a vazão foi de 81 por minuto na execução toda e de 110 entre 60 e
+140~s. Quem chegou nos primeiros 20~s ficou em média 6,6~s na fila, e quem chegou
+depois dos 40~s, 84,1~s. Oeste e Sudoeste tiveram os maiores tempos médios de fila (45~s).
+Na última célula do acesso, cada veículo esperou em média só 1,4~s para entrar no
+anel; o atraso veio quase todo da fila e das células ocupadas no trajeto, que incluem
+as do acesso. O anel ficou mais lento: com velocidade 3, foram 11,7~s nele
+no light e 23,5~s no heavy.
 
-A velocidade pouco decide a viagem: os veículos com velocidade 4 levaram em
-média 87,2~s, e os com velocidade 1, 98,8~s. Sem ultrapassagem na faixa
-única, o veículo rápido alcança o lento e anda no ritmo dele (pelotão); por
-isso a espera do rápido é maior (75~s contra 49~s), já que sua viagem mínima
-é quatro vezes menor. Como intervenção, uma segunda faixa permitiria
-ultrapassar, e um controle de acesso nos ramais Oeste e Sudoeste reduziria
-as maiores filas. A semente repete a sequência de veículos, mas a ordem em
-que as threads obtêm as células depende do escalonador: o heavy durou entre
-223 e 237~s em cinco execuções.
+A velocidade teve pouco efeito na viagem do heavy: 87,2~s em média com velocidade 4
+e 98,8~s com velocidade 1. Sem ultrapassagem na faixa única, o veículo rápido
+alcança o lento e anda no ritmo dele (pelotão). Por isso ele espera mais (75~s
+contra 49~s), com a diferença nas células ocupadas, pois o tempo de fila foi quase
+igual. Uma segunda faixa permitiria ultrapassar, e um semáforo com mais tempo para
+Oeste e Sudoeste poderia reduzir as filas deles, à custa dos outros acessos, mas não
+simulamos essas intervenções. A semente repete a sequência de veículos, mas não a
+ordem em que as threads obtêm as células, que depende do escalonador: o heavy durou
+entre 223 e 237~s em cinco execuções.
 
 \section{Compilação e execução no Ubuntu 24.04}
 
-\begin{footnotesize}
+\begin{scriptsize}
 \begin{verbatim}
 ./scripts/setup.sh    # dependências via apt
 make                  # 1a vez: baixa e compila a raylib 5.5 (internet)
-./build/release/rotatoria config/moderate.ini          # interface gráfica
-./build/release/rotatoria --terminal config/moderate.ini  # interface no terminal
+./build/release/rotatoria config/moderate.ini  # ou light.ini, heavy.ini
+./build/release/rotatoria --terminal config/moderate.ini  # sem janela
 ./build/release/rotatoria --terminal --csv m.csv config/moderate.ini
 make tsan && setarch -R ./build/tsan/rotatoria --terminal config/light.ini
 \end{verbatim}
-\end{footnotesize}
+\end{scriptsize}
 
-Sem \texttt{DISPLAY}, o modo texto é usado automaticamente. Ao fim, o programa
-imprime o resumo da Tabela~\ref{tab:resultados}; \texttt{--csv} grava uma
+Sem \texttt{DISPLAY}, o modo texto é usado automaticamente. Ao fim (na
+janela, após fechá-la com ESC), o programa imprime o resumo da Tabela~\ref{tab:resultados}; \texttt{-{}-csv} grava uma
 linha por veículo. As saídas dos três cenários estão em
 \texttt{docs/resultados/}.
 
