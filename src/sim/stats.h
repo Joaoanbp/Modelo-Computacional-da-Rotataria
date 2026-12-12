@@ -21,8 +21,8 @@ typedef struct {
 
 // O que a interface mostra, copiado de uma vez sob o mutex
 typedef struct {
-	int queue_total; // somando os acessos
-	int queue_max;   // a maior fila que um acesso já teve
+	int queue_total; // somando os acessos, agora
+	int queue_max;   // a maior fila que um único acesso já teve; não é o máximo de queue_total
 	int finished;
 	double trip_mean, trip_max;
 	double wait_mean, wait_max;

@@ -78,7 +78,7 @@ static void draw_panel(const Map *map, const Snapshot *data, const StatsView *st
 	DrawText(TextFormat("Gerados: %d", data->generated), x, 110, 20, BLACK);
 	DrawText(TextFormat("Na grade: %d", data->vehicle_count), x, 140, 20, BLACK);
 	DrawText(TextFormat("Concluídos: %d", data->finished), x, 170, 20, BLACK);
-	DrawText(TextFormat("Na fila: %d (máx. %d)", stats->queue_total, stats->queue_max), x, 200, 20, BLACK);
+	DrawText(TextFormat("Na fila: %d (maior: %d)", stats->queue_total, stats->queue_max), x, 200, 20, BLACK);
 	DrawText(TextFormat("Anel: %d/%d vagas", stats->ring_used, stats->ring_slots), x, 230, 20, BLACK);
 	DrawText(TextFormat("Viagem média: %.1f s", stats->trip_mean), x, 260, 20, BLACK);
 	DrawText(TextFormat("Espera média: %.1f s", stats->wait_mean), x, 290, 20, BLACK);

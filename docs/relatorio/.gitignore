@@ -1,0 +1,8 @@
+# Saídas intermediárias do LaTeX; o relatorio.pdf entra no git
+*.aux
+*.bbl
+*.blg
+*.log
+*.fls
+*.fdb_latexmk
+*.out
