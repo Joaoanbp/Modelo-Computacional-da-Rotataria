@@ -91,7 +91,7 @@ Máximo de quatro páginas, no modelo de artigos da SBC, em `docs/`.
 ## 10. Entrega
 
 - [ ] Testar do zero em Ubuntu 24.04: clonar, `./scripts/setup.sh`, `make`, rodar cada cenário.
-- [ ] Atualizar o README com os comandos reais de execução.
+- [x] Atualizar o README com os comandos reais de execução.
 - [ ] Fazer commit de tudo e gerar o zip: `make package MATRICULAS="..."`. Sem `.git`, objetos ou executáveis.
 - [ ] Conferir o nome: matrículas separadas por hífen, seguidas do MD5 do próprio arquivo.
 - [ ] Uma única pessoa gera o zip final, para o hash não mudar.
