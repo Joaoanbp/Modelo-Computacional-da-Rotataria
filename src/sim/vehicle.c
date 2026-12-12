@@ -49,6 +49,7 @@ static void *vehicle_run(void *arg) {
 
 		// Lock coupling: trava a próxima célula antes de soltar a atual, então o veículo nunca fica sem célula
 		road_enter(vehicle->road, path[i]);
+		if (!was_in_ring && goes_to_ring) vehicle->ring_entered_s = clock_now_s();
 
 		// A tela muda antes de soltar a célula antiga, então nunca mostra dois veículos na mesma célula.
 		// Ordem fixa: célula e depois Frame, nunca o contrário
@@ -57,7 +58,10 @@ static void *vehicle_run(void *arg) {
 		vehicle->position = path[i];
 
 		// Já soltou a última célula do anel: devolve a vaga
-		if (was_in_ring && !goes_to_ring) road_give_ring_slot(vehicle->road);
+		if (was_in_ring && !goes_to_ring) {
+			road_give_ring_slot(vehicle->road);
+			vehicle->ring_left_s = clock_now_s();
+		}
 	}
 
 	sleep_ms(step_ms);

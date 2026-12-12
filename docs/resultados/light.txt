@@ -103,5 +103,6 @@ Resumo do cenário light: 20 veículos em 47.9 s, vazão de 25.1 veículos/min
   média   0.00 s | máximo   0.00 s |   na fila do acesso
   média   0.03 s | máximo   0.30 s |   para entrar no anel
   média   0.65 s | máximo   5.23 s |   célula ocupada no trajeto
+  média   8.79 s | máximo  15.32 s | dentro do anel (junção → última célula)
   fila máxima por acesso: NORDESTE 0 | NOROESTE 0 | OESTE 0 | SUDOESTE 0 | SUDESTE 0
 Uma linha por veículo em docs/resultados/light.csv

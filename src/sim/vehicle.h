@@ -24,6 +24,8 @@ typedef struct {
 	double finished_s; // saiu da grade
 	double ring_wait_s; // esperando vaga e preferência para entrar no anel
 	double min_trip_s;  // a viagem sem nenhuma espera: passos x tempo de um passo
+	double ring_entered_s; // conseguiu a célula de junção
+	double ring_left_s;    // soltou a última célula do anel
 
 	// Compartilhados com as outras threads
 	Road *road;

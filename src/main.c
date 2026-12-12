@@ -62,7 +62,7 @@ static void show_window(const Map *map, Frame *frame, Stats *stats, Road *road, 
 	CloseWindow();
 }
 
-// Interface de texto até o gerador acabar e todos os veículos saírem.
+// Interface no terminal até o gerador acabar e todos os veículos saírem.
 // No terminal redesenha a grade 4 vezes por segundo; num arquivo, uma linha de estado por segundo
 static void show_text(const Map *map, const Scenario *scenario, Frame *frame, Generator *generator, Stats *stats, Road *road, const struct timespec *start) {
 	const bool terminal = isatty(STDOUT_FILENO);
@@ -150,18 +150,21 @@ static bool run_simulation(const Map *map, const Scenario *scenario, bool with_w
 
 int main(int argc, char *argv[]) {
 	bool only_routes = false;
-	bool text_only = false;
+	bool terminal_only = false;
 	const char *csv_path = NULL;
 	const char *path = "config/moderate.ini";
 
 	for (int i = 1; i < argc; i++) {
 		if (strcmp(argv[i], "--rotas") == 0) {
 			only_routes = true;
-		} else if (strcmp(argv[i], "--texto") == 0) {
-			text_only = true;
+		} else if (strcmp(argv[i], "--terminal") == 0) {
+			terminal_only = true;
 		} else if (strcmp(argv[i], "--csv") == 0 && i + 1 < argc) {
 			i++;
 			csv_path = argv[i];
+		} else if (strncmp(argv[i], "--", 2) == 0) {
+			fprintf(stderr, "Erro: opção desconhecida %s (use --rotas, --terminal ou --csv ARQUIVO)\n", argv[i]);
+			return 1;
 		} else {
 			path = argv[i];
 		}
@@ -189,8 +192,8 @@ int main(int argc, char *argv[]) {
 		return 1;
 	}
 
-	// Sem tela (WSL, SSH) a raylib fecha o programa com erro, então cai no modo texto
-	const bool with_window = !text_only && getenv("DISPLAY");
+	// Sem tela (WSL, SSH) a raylib fecha o programa com erro, então cai no modo terminal
+	const bool with_window = !terminal_only && getenv("DISPLAY");
 	if (!run_simulation(&map, &scenario, with_window, csv_path)) {
 		fprintf(stderr, "Erro: não foi possível iniciar a simulação\n");
 		return 1;
