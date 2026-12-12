@@ -1,0 +1,107 @@
+Cenário light: mapa maps/rotatoria-df.rmap, 30 s, até 20 veículos, um a cada 1000 a 2000 ms, 3 a 5 células/s, semente 42
+Anel com 56 células: no máximo 55 veículos dentro dele
+  1.0 s | criados 1 | na fila 0 (máx. 0) | na grade 1 | anel 0/55 | concluídos 0
+        viagem média 0.0 s (máx. 0.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+  2.0 s | criados 2 | na fila 0 (máx. 0) | na grade 2 | anel 1/55 | concluídos 0
+        viagem média 0.0 s (máx. 0.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+  3.0 s | criados 3 | na fila 0 (máx. 0) | na grade 3 | anel 1/55 | concluídos 0
+        viagem média 0.0 s (máx. 0.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+  4.0 s | criados 3 | na fila 0 (máx. 0) | na grade 3 | anel 1/55 | concluídos 0
+        viagem média 0.0 s (máx. 0.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+  5.0 s | criados 4 | na fila 0 (máx. 0) | na grade 4 | anel 3/55 | concluídos 0
+        viagem média 0.0 s (máx. 0.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+  6.0 s | criados 5 | na fila 0 (máx. 0) | na grade 5 | anel 4/55 | concluídos 0
+        viagem média 0.0 s (máx. 0.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+  7.0 s | criados 5 | na fila 0 (máx. 0) | na grade 5 | anel 4/55 | concluídos 0
+        viagem média 0.0 s (máx. 0.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+  8.0 s | criados 6 | na fila 0 (máx. 0) | na grade 6 | anel 4/55 | concluídos 0
+        viagem média 0.0 s (máx. 0.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+  9.0 s | criados 7 | na fila 0 (máx. 0) | na grade 7 | anel 4/55 | concluídos 0
+        viagem média 0.0 s (máx. 0.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+ 10.0 s | criados 8 | na fila 0 (máx. 0) | na grade 7 | anel 4/55 | concluídos 1
+        viagem média 9.0 s (máx. 9.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+ 11.0 s | criados 8 | na fila 0 (máx. 0) | na grade 7 | anel 5/55 | concluídos 1
+        viagem média 9.0 s (máx. 9.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+ 12.0 s | criados 9 | na fila 0 (máx. 0) | na grade 7 | anel 6/55 | concluídos 2
+        viagem média 7.1 s (máx. 9.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+ 13.0 s | criados 10 | na fila 0 (máx. 0) | na grade 8 | anel 7/55 | concluídos 2
+        viagem média 7.1 s (máx. 9.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+ 14.0 s | criados 11 | na fila 0 (máx. 0) | na grade 9 | anel 6/55 | concluídos 2
+        viagem média 7.1 s (máx. 9.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+ 15.0 s | criados 11 | na fila 0 (máx. 0) | na grade 9 | anel 6/55 | concluídos 2
+        viagem média 7.1 s (máx. 9.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+ 16.0 s | criados 12 | na fila 0 (máx. 0) | na grade 9 | anel 5/55 | concluídos 3
+        viagem média 9.2 s (máx. 13.3) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+ 17.0 s | criados 12 | na fila 0 (máx. 0) | na grade 9 | anel 3/55 | concluídos 3
+        viagem média 9.2 s (máx. 13.3) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+ 18.0 s | criados 13 | na fila 0 (máx. 0) | na grade 9 | anel 2/55 | concluídos 4
+        viagem média 8.7 s (máx. 13.3) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
+ 19.0 s | criados 13 | na fila 0 (máx. 0) | na grade 4 | anel 3/55 | concluídos 9
+        viagem média 10.5 s (máx. 17.0) | espera média 0.3 s (máx. 2.5) | conflitos na tela 0
+ 20.0 s | criados 14 | na fila 0 (máx. 0) | na grade 5 | anel 4/55 | concluídos 9
+        viagem média 10.5 s (máx. 17.0) | espera média 0.3 s (máx. 2.5) | conflitos na tela 0
+ 21.0 s | criados 15 | na fila 0 (máx. 0) | na grade 6 | anel 4/55 | concluídos 9
+        viagem média 10.5 s (máx. 17.0) | espera média 0.3 s (máx. 2.5) | conflitos na tela 0
+ 22.0 s | criados 16 | na fila 0 (máx. 0) | na grade 7 | anel 4/55 | concluídos 9
+        viagem média 10.5 s (máx. 17.0) | espera média 0.3 s (máx. 2.5) | conflitos na tela 0
+ 23.0 s | criados 16 | na fila 0 (máx. 0) | na grade 7 | anel 6/55 | concluídos 9
+        viagem média 10.5 s (máx. 17.0) | espera média 0.3 s (máx. 2.5) | conflitos na tela 0
+ 24.0 s | criados 17 | na fila 0 (máx. 0) | na grade 8 | anel 5/55 | concluídos 9
+        viagem média 10.5 s (máx. 17.0) | espera média 0.3 s (máx. 2.5) | conflitos na tela 0
+ 25.0 s | criados 18 | na fila 0 (máx. 0) | na grade 9 | anel 5/55 | concluídos 9
+        viagem média 10.5 s (máx. 17.0) | espera média 0.3 s (máx. 2.5) | conflitos na tela 0
+ 26.0 s | criados 18 | na fila 0 (máx. 0) | na grade 7 | anel 4/55 | concluídos 11
+        viagem média 10.1 s (máx. 17.0) | espera média 0.4 s (máx. 2.5) | conflitos na tela 0
+ 27.0 s | criados 19 | na fila 0 (máx. 0) | na grade 8 | anel 4/55 | concluídos 11
+        viagem média 10.1 s (máx. 17.0) | espera média 0.4 s (máx. 2.5) | conflitos na tela 0
+ 28.0 s | criados 20 | na fila 0 (máx. 0) | na grade 9 | anel 5/55 | concluídos 11
+        viagem média 10.1 s (máx. 17.0) | espera média 0.4 s (máx. 2.5) | conflitos na tela 0
+ 29.0 s | criados 20 | na fila 0 (máx. 0) | na grade 8 | anel 5/55 | concluídos 12
+        viagem média 10.4 s (máx. 17.0) | espera média 0.3 s (máx. 2.5) | conflitos na tela 0
+ 30.0 s | criados 20 | na fila 0 (máx. 0) | na grade 7 | anel 6/55 | concluídos 13
+        viagem média 10.9 s (máx. 17.7) | espera média 0.3 s (máx. 2.5) | conflitos na tela 0
+ 31.0 s | criados 20 | na fila 0 (máx. 0) | na grade 7 | anel 7/55 | concluídos 13
+        viagem média 10.9 s (máx. 17.7) | espera média 0.3 s (máx. 2.5) | conflitos na tela 0
+ 32.0 s | criados 20 | na fila 0 (máx. 0) | na grade 7 | anel 7/55 | concluídos 13
+        viagem média 10.9 s (máx. 17.7) | espera média 0.3 s (máx. 2.5) | conflitos na tela 0
+ 33.0 s | criados 20 | na fila 0 (máx. 0) | na grade 7 | anel 7/55 | concluídos 13
+        viagem média 10.9 s (máx. 17.7) | espera média 0.3 s (máx. 2.5) | conflitos na tela 0
+ 34.0 s | criados 20 | na fila 0 (máx. 0) | na grade 7 | anel 5/55 | concluídos 13
+        viagem média 10.9 s (máx. 17.7) | espera média 0.3 s (máx. 2.5) | conflitos na tela 0
+ 35.0 s | criados 20 | na fila 0 (máx. 0) | na grade 7 | anel 5/55 | concluídos 13
+        viagem média 10.9 s (máx. 17.7) | espera média 0.3 s (máx. 2.5) | conflitos na tela 0
+ 36.0 s | criados 20 | na fila 0 (máx. 0) | na grade 7 | anel 5/55 | concluídos 13
+        viagem média 10.9 s (máx. 17.7) | espera média 0.3 s (máx. 2.5) | conflitos na tela 0
+ 37.0 s | criados 20 | na fila 0 (máx. 0) | na grade 5 | anel 4/55 | concluídos 15
+        viagem média 11.9 s (máx. 19.4) | espera média 0.6 s (máx. 5.2) | conflitos na tela 0
+ 38.0 s | criados 20 | na fila 0 (máx. 0) | na grade 5 | anel 4/55 | concluídos 15
+        viagem média 11.9 s (máx. 19.4) | espera média 0.6 s (máx. 5.2) | conflitos na tela 0
+ 39.0 s | criados 20 | na fila 0 (máx. 0) | na grade 4 | anel 2/55 | concluídos 16
+        viagem média 12.2 s (máx. 19.4) | espera média 0.8 s (máx. 5.2) | conflitos na tela 0
+ 40.0 s | criados 20 | na fila 0 (máx. 0) | na grade 4 | anel 2/55 | concluídos 16
+        viagem média 12.2 s (máx. 19.4) | espera média 0.8 s (máx. 5.2) | conflitos na tela 0
+ 41.0 s | criados 20 | na fila 0 (máx. 0) | na grade 4 | anel 2/55 | concluídos 16
+        viagem média 12.2 s (máx. 19.4) | espera média 0.8 s (máx. 5.2) | conflitos na tela 0
+ 42.0 s | criados 20 | na fila 0 (máx. 0) | na grade 2 | anel 2/55 | concluídos 18
+        viagem média 12.8 s (máx. 19.4) | espera média 0.8 s (máx. 5.2) | conflitos na tela 0
+ 43.0 s | criados 20 | na fila 0 (máx. 0) | na grade 2 | anel 2/55 | concluídos 18
+        viagem média 12.8 s (máx. 19.4) | espera média 0.8 s (máx. 5.2) | conflitos na tela 0
+ 44.0 s | criados 20 | na fila 0 (máx. 0) | na grade 2 | anel 2/55 | concluídos 18
+        viagem média 12.8 s (máx. 19.4) | espera média 0.8 s (máx. 5.2) | conflitos na tela 0
+ 45.0 s | criados 20 | na fila 0 (máx. 0) | na grade 2 | anel 0/55 | concluídos 18
+        viagem média 12.8 s (máx. 19.4) | espera média 0.8 s (máx. 5.2) | conflitos na tela 0
+ 46.0 s | criados 20 | na fila 0 (máx. 0) | na grade 2 | anel 0/55 | concluídos 18
+        viagem média 12.8 s (máx. 19.4) | espera média 0.8 s (máx. 5.2) | conflitos na tela 0
+ 47.0 s | criados 20 | na fila 0 (máx. 0) | na grade 2 | anel 0/55 | concluídos 18
+        viagem média 12.8 s (máx. 19.4) | espera média 0.8 s (máx. 5.2) | conflitos na tela 0
+ 48.0 s | criados 20 | na fila 0 (máx. 0) | na grade 0 | anel 0/55 | concluídos 20
+        viagem média 13.6 s (máx. 21.3) | espera média 0.7 s (máx. 5.2) | conflitos na tela 0
+
+Resumo do cenário light: 20 veículos em 47.9 s, vazão de 25.1 veículos/min
+  média  13.60 s | máximo  21.32 s | viagem (criado → saída)
+  média   0.68 s | máximo   5.23 s | espera total
+  média   0.00 s | máximo   0.00 s |   na fila do acesso
+  média   0.03 s | máximo   0.30 s |   para entrar no anel
+  média   0.65 s | máximo   5.23 s |   célula ocupada no trajeto
+  fila máxima por acesso: NORDESTE 0 | NOROESTE 0 | OESTE 0 | SUDOESTE 0 | SUDESTE 0
+Uma linha por veículo em docs/resultados/light.csv
