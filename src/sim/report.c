@@ -29,7 +29,7 @@ void report_print(const Scenario *scenario, const Map *map, const Stats *stats, 
 		return;
 	}
 
-	Summary trip = {0}, wait = {0}, queue = {0}, ring = {0}, path = {0};
+	Summary trip = {0}, wait = {0}, queue = {0}, ring = {0}, path = {0}, inside = {0};
 	double end_s = start_s;
 
 	for (int i = 0; i < count; i++) {
@@ -43,6 +43,7 @@ void report_print(const Scenario *scenario, const Map *map, const Stats *stats, 
 		add(&queue, queue_s);
 		add(&ring, vehicle->ring_wait_s);
 		add(&path, path_s > 0 ? path_s : 0);
+		add(&inside, vehicle->ring_left_s - vehicle->ring_entered_s);
 		if (vehicle->finished_s > end_s) end_s = vehicle->finished_s;
 	}
 
@@ -54,6 +55,7 @@ void report_print(const Scenario *scenario, const Map *map, const Stats *stats, 
 	print_line("  na fila do acesso", queue, count);
 	print_line("  para entrar no anel", ring, count);
 	print_line("  célula ocupada no trajeto", path, count);
+	print_line("dentro do anel (junção → última célula)", inside, count);
 
 	printf("  fila máxima por acesso:");
 	for (int i = 0; i < map->entry_count; i++) {
@@ -68,14 +70,15 @@ bool report_write_csv(const char *path, const Map *map, const Vehicle *vehicles,
 		return false;
 	}
 
-	fprintf(file, "id,entrada,saida,velocidade,criado_s,entrou_s,saiu_s,viagem_s,espera_fila_s,espera_anel_s,espera_total_s\n");
+	fprintf(file, "id,entrada,saida,velocidade,criado_s,entrou_s,saiu_s,viagem_s,espera_fila_s,espera_anel_s,espera_total_s,entrou_anel_s,saiu_anel_s,tempo_anel_s\n");
 	for (int i = 0; i < count; i++) {
 		const Vehicle *vehicle = &vehicles[i];
-		fprintf(file, "%d,%s,%s,%d,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f\n",
+		fprintf(file, "%d,%s,%s,%d,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f\n",
 			vehicle->id, map->entries[vehicle->entry].name, map->exits[vehicle->exit].name, vehicle->speed,
 			vehicle->created_s - start_s, vehicle->entered_s - start_s, vehicle->finished_s - start_s,
 			vehicle->finished_s - vehicle->created_s, vehicle->entered_s - vehicle->created_s,
-			vehicle->ring_wait_s, total_wait_s(vehicle));
+			vehicle->ring_wait_s, total_wait_s(vehicle), vehicle->ring_entered_s - start_s,
+			vehicle->ring_left_s - start_s, vehicle->ring_left_s - vehicle->ring_entered_s);
 	}
 
 	fclose(file);

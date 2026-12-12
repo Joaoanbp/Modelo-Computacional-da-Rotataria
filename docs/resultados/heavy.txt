@@ -16,9 +16,9 @@ Anel com 56 células: no máximo 55 veículos dentro dele
         viagem média 0.0 s (máx. 0.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
   8.0 s | criados 52 | na fila 10 (máx. 5) | na grade 42 | anel 14/55 | concluídos 0
         viagem média 0.0 s (máx. 0.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
-  9.0 s | criados 56 | na fila 9 (máx. 5) | na grade 47 | anel 13/55 | concluídos 0
+  9.0 s | criados 56 | na fila 9 (máx. 6) | na grade 47 | anel 13/55 | concluídos 0
         viagem média 0.0 s (máx. 0.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
- 10.0 s | criados 63 | na fila 11 (máx. 5) | na grade 51 | anel 14/55 | concluídos 1
+ 10.0 s | criados 63 | na fila 11 (máx. 6) | na grade 51 | anel 14/55 | concluídos 1
         viagem média 6.0 s (máx. 6.0) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
  11.0 s | criados 71 | na fila 14 (máx. 7) | na grade 55 | anel 13/55 | concluídos 2
         viagem média 8.2 s (máx. 10.3) | espera média 0.0 s (máx. 0.0) | conflitos na tela 0
@@ -50,7 +50,7 @@ Anel com 56 células: no máximo 55 veículos dentro dele
         viagem média 13.8 s (máx. 20.3) | espera média 2.7 s (máx. 13.6) | conflitos na tela 0
  25.0 s | criados 167 | na fila 63 (máx. 26) | na grade 89 | anel 44/55 | concluídos 15
         viagem média 14.3 s (máx. 21.5) | espera média 3.5 s (máx. 14.7) | conflitos na tela 0
- 26.0 s | criados 173 | na fila 68 (máx. 26) | na grade 89 | anel 44/55 | concluídos 16
+ 26.0 s | criados 174 | na fila 69 (máx. 26) | na grade 89 | anel 44/55 | concluídos 16
         viagem média 14.4 s (máx. 21.5) | espera média 3.3 s (máx. 14.7) | conflitos na tela 0
  27.0 s | criados 180 | na fila 74 (máx. 26) | na grade 89 | anel 44/55 | concluídos 17
         viagem média 15.1 s (máx. 26.4) | espera média 3.1 s (máx. 14.7) | conflitos na tela 0
@@ -64,39 +64,39 @@ Anel com 56 células: no máximo 55 veículos dentro dele
         viagem média 16.1 s (máx. 26.4) | espera média 3.9 s (máx. 14.7) | conflitos na tela 0
  32.0 s | criados 215 | na fila 97 (máx. 27) | na grade 99 | anel 49/55 | concluídos 19
         viagem média 16.1 s (máx. 26.4) | espera média 3.9 s (máx. 14.7) | conflitos na tela 0
- 33.0 s | criados 223 | na fila 103 (máx. 27) | na grade 98 | anel 50/55 | concluídos 22
+ 33.0 s | criados 224 | na fila 104 (máx. 27) | na grade 98 | anel 50/55 | concluídos 22
         viagem média 17.4 s (máx. 31.6) | espera média 4.2 s (máx. 14.7) | conflitos na tela 0
  34.0 s | criados 230 | na fila 109 (máx. 29) | na grade 95 | anel 51/55 | concluídos 26
         viagem média 18.6 s (máx. 31.6) | espera média 5.3 s (máx. 14.7) | conflitos na tela 0
  35.0 s | criados 237 | na fila 115 (máx. 32) | na grade 95 | anel 51/55 | concluídos 27
         viagem média 18.9 s (máx. 31.6) | espera média 5.8 s (máx. 20.3) | conflitos na tela 0
  36.0 s | criados 243 | na fila 118 (máx. 33) | na grade 97 | anel 52/55 | concluídos 28
-        viagem média 19.4 s (máx. 31.6) | espera média 6.1 s (máx. 20.3) | conflitos na tela 0
+        viagem média 19.3 s (máx. 31.6) | espera média 6.1 s (máx. 20.3) | conflitos na tela 0
  37.0 s | criados 250 | na fila 123 (máx. 36) | na grade 99 | anel 55/55 | concluídos 28
-        viagem média 19.4 s (máx. 31.6) | espera média 6.1 s (máx. 20.3) | conflitos na tela 0
+        viagem média 19.3 s (máx. 31.6) | espera média 6.1 s (máx. 20.3) | conflitos na tela 0
  38.0 s | criados 257 | na fila 128 (máx. 38) | na grade 101 | anel 55/55 | concluídos 28
-        viagem média 19.4 s (máx. 31.6) | espera média 6.1 s (máx. 20.3) | conflitos na tela 0
+        viagem média 19.3 s (máx. 31.6) | espera média 6.1 s (máx. 20.3) | conflitos na tela 0
  39.0 s | criados 265 | na fila 135 (máx. 41) | na grade 102 | anel 55/55 | concluídos 28
-        viagem média 19.4 s (máx. 31.6) | espera média 6.1 s (máx. 20.3) | conflitos na tela 0
+        viagem média 19.3 s (máx. 31.6) | espera média 6.1 s (máx. 20.3) | conflitos na tela 0
  40.0 s | criados 271 | na fila 141 (máx. 41) | na grade 102 | anel 55/55 | concluídos 28
-        viagem média 19.4 s (máx. 31.6) | espera média 6.1 s (máx. 20.3) | conflitos na tela 0
+        viagem média 19.3 s (máx. 31.6) | espera média 6.1 s (máx. 20.3) | conflitos na tela 0
  41.0 s | criados 277 | na fila 146 (máx. 42) | na grade 103 | anel 55/55 | concluídos 28
-        viagem média 19.4 s (máx. 31.6) | espera média 6.1 s (máx. 20.3) | conflitos na tela 0
+        viagem média 19.3 s (máx. 31.6) | espera média 6.1 s (máx. 20.3) | conflitos na tela 0
  42.0 s | criados 283 | na fila 152 (máx. 42) | na grade 101 | anel 53/55 | concluídos 30
         viagem média 20.5 s (máx. 38.7) | espera média 6.6 s (máx. 27.4) | conflitos na tela 0
  43.0 s | criados 290 | na fila 159 (máx. 42) | na grade 100 | anel 50/55 | concluídos 31
         viagem média 20.9 s (máx. 38.7) | espera média 7.2 s (máx. 27.4) | conflitos na tela 0
- 44.0 s | criados 295 | na fila 163 (máx. 42) | na grade 101 | anel 50/55 | concluídos 31
+ 44.0 s | criados 295 | na fila 162 (máx. 42) | na grade 102 | anel 50/55 | concluídos 31
         viagem média 20.9 s (máx. 38.7) | espera média 7.2 s (máx. 27.4) | conflitos na tela 0
- 45.0 s | criados 300 | na fila 166 (máx. 44) | na grade 100 | anel 50/55 | concluídos 34
+ 45.0 s | criados 300 | na fila 166 (máx. 44) | na grade 100 | anel 51/55 | concluídos 34
         viagem média 22.2 s (máx. 38.7) | espera média 8.0 s (máx. 27.4) | conflitos na tela 0
  46.0 s | criados 300 | na fila 163 (máx. 44) | na grade 102 | anel 51/55 | concluídos 35
         viagem média 22.5 s (máx. 38.7) | espera média 7.9 s (máx. 27.4) | conflitos na tela 0
  47.0 s | criados 300 | na fila 159 (máx. 44) | na grade 106 | anel 54/55 | concluídos 35
         viagem média 22.5 s (máx. 38.7) | espera média 7.9 s (máx. 27.4) | conflitos na tela 0
- 48.0 s | criados 300 | na fila 158 (máx. 44) | na grade 106 | anel 55/55 | concluídos 36
+ 48.0 s | criados 300 | na fila 157 (máx. 44) | na grade 107 | anel 55/55 | concluídos 36
         viagem média 23.0 s (máx. 42.0) | espera média 8.0 s (máx. 27.4) | conflitos na tela 0
- 49.0 s | criados 300 | na fila 158 (máx. 44) | na grade 106 | anel 54/55 | concluídos 36
+ 49.0 s | criados 300 | na fila 157 (máx. 44) | na grade 107 | anel 55/55 | concluídos 36
         viagem média 23.0 s (máx. 42.0) | espera média 8.0 s (máx. 27.4) | conflitos na tela 0
  50.0 s | criados 300 | na fila 157 (máx. 44) | na grade 105 | anel 54/55 | concluídos 38
         viagem média 24.2 s (máx. 44.9) | espera média 8.6 s (máx. 34.7) | conflitos na tela 0
@@ -108,11 +108,11 @@ Anel com 56 células: no máximo 55 veículos dentro dele
         viagem média 27.0 s (máx. 45.9) | espera média 11.0 s (máx. 34.7) | conflitos na tela 0
  54.0 s | criados 300 | na fila 155 (máx. 44) | na grade 101 | anel 49/55 | concluídos 44
         viagem média 27.0 s (máx. 45.9) | espera média 11.0 s (máx. 34.7) | conflitos na tela 0
- 55.0 s | criados 300 | na fila 152 (máx. 44) | na grade 103 | anel 47/55 | concluídos 45
+ 55.0 s | criados 300 | na fila 151 (máx. 44) | na grade 104 | anel 48/55 | concluídos 45
         viagem média 27.3 s (máx. 45.9) | espera média 11.0 s (máx. 34.7) | conflitos na tela 0
- 56.0 s | criados 300 | na fila 149 (máx. 44) | na grade 104 | anel 50/55 | concluídos 47
+ 56.0 s | criados 300 | na fila 148 (máx. 44) | na grade 105 | anel 51/55 | concluídos 47
         viagem média 28.2 s (máx. 54.4) | espera média 11.2 s (máx. 34.7) | conflitos na tela 0
- 57.0 s | criados 300 | na fila 146 (máx. 44) | na grade 105 | anel 51/55 | concluídos 49
+ 57.0 s | criados 300 | na fila 146 (máx. 44) | na grade 105 | anel 50/55 | concluídos 49
         viagem média 29.2 s (máx. 54.4) | espera média 12.0 s (máx. 35.9) | conflitos na tela 0
  58.0 s | criados 300 | na fila 145 (máx. 44) | na grade 105 | anel 51/55 | concluídos 50
         viagem média 29.5 s (máx. 54.4) | espera média 12.4 s (máx. 35.9) | conflitos na tela 0
@@ -120,344 +120,339 @@ Anel com 56 células: no máximo 55 veículos dentro dele
         viagem média 30.3 s (máx. 54.4) | espera média 12.6 s (máx. 35.9) | conflitos na tela 0
  60.0 s | criados 300 | na fila 144 (máx. 44) | na grade 102 | anel 46/55 | concluídos 54
         viagem média 31.1 s (máx. 54.4) | espera média 12.7 s (máx. 35.9) | conflitos na tela 0
- 61.0 s | criados 300 | na fila 144 (máx. 44) | na grade 99 | anel 45/55 | concluídos 57
-        viagem média 32.0 s (máx. 54.4) | espera média 13.1 s (máx. 35.9) | conflitos na tela 0
- 62.0 s | criados 300 | na fila 142 (máx. 44) | na grade 95 | anel 44/55 | concluídos 63
-        viagem média 33.9 s (máx. 56.2) | espera média 14.7 s (máx. 43.2) | conflitos na tela 0
- 63.0 s | criados 300 | na fila 139 (máx. 44) | na grade 96 | anel 47/55 | concluídos 65
-        viagem média 34.4 s (máx. 56.2) | espera média 15.5 s (máx. 43.6) | conflitos na tela 0
- 64.0 s | criados 300 | na fila 137 (máx. 44) | na grade 97 | anel 48/55 | concluídos 66
-        viagem média 34.7 s (máx. 56.3) | espera média 15.6 s (máx. 43.6) | conflitos na tela 0
- 65.0 s | criados 300 | na fila 134 (máx. 44) | na grade 100 | anel 48/55 | concluídos 66
-        viagem média 34.7 s (máx. 56.3) | espera média 15.6 s (máx. 43.6) | conflitos na tela 0
- 66.0 s | criados 300 | na fila 131 (máx. 44) | na grade 102 | anel 47/55 | concluídos 67
+ 61.0 s | criados 300 | na fila 144 (máx. 44) | na grade 98 | anel 45/55 | concluídos 58
+        viagem média 32.2 s (máx. 54.4) | espera média 13.6 s (máx. 38.6) | conflitos na tela 0
+ 62.0 s | criados 300 | na fila 142 (máx. 44) | na grade 96 | anel 45/55 | concluídos 62
+        viagem média 33.6 s (máx. 54.4) | espera média 14.5 s (máx. 43.2) | conflitos na tela 0
+ 63.0 s | criados 300 | na fila 139 (máx. 44) | na grade 96 | anel 49/55 | concluídos 65
+        viagem média 34.4 s (máx. 56.7) | espera média 15.5 s (máx. 43.6) | conflitos na tela 0
+ 64.0 s | criados 300 | na fila 136 (máx. 44) | na grade 98 | anel 50/55 | concluídos 66
+        viagem média 34.7 s (máx. 56.7) | espera média 15.6 s (máx. 43.6) | conflitos na tela 0
+ 65.0 s | criados 300 | na fila 132 (máx. 44) | na grade 102 | anel 50/55 | concluídos 66
+        viagem média 34.7 s (máx. 56.7) | espera média 15.6 s (máx. 43.6) | conflitos na tela 0
+ 66.0 s | criados 300 | na fila 129 (máx. 44) | na grade 104 | anel 49/55 | concluídos 67
         viagem média 35.0 s (máx. 56.7) | espera média 15.5 s (máx. 43.6) | conflitos na tela 0
- 67.0 s | criados 300 | na fila 127 (máx. 44) | na grade 104 | anel 46/55 | concluídos 69
+ 67.0 s | criados 300 | na fila 125 (máx. 44) | na grade 106 | anel 49/55 | concluídos 69
         viagem média 35.6 s (máx. 56.7) | espera média 16.1 s (máx. 43.6) | conflitos na tela 0
- 68.0 s | criados 300 | na fila 123 (máx. 44) | na grade 106 | anel 49/55 | concluídos 71
+ 68.0 s | criados 300 | na fila 121 (máx. 44) | na grade 108 | anel 51/55 | concluídos 71
         viagem média 36.1 s (máx. 56.7) | espera média 16.7 s (máx. 43.6) | conflitos na tela 0
- 69.0 s | criados 300 | na fila 119 (máx. 44) | na grade 107 | anel 49/55 | concluídos 74
-        viagem média 37.2 s (máx. 66.7) | espera média 17.6 s (máx. 48.2) | conflitos na tela 0
- 70.0 s | criados 300 | na fila 117 (máx. 44) | na grade 109 | anel 51/55 | concluídos 74
-        viagem média 37.2 s (máx. 66.7) | espera média 17.6 s (máx. 48.2) | conflitos na tela 0
- 71.0 s | criados 300 | na fila 115 (máx. 44) | na grade 111 | anel 51/55 | concluídos 74
-        viagem média 37.2 s (máx. 66.7) | espera média 17.6 s (máx. 48.2) | conflitos na tela 0
- 72.0 s | criados 300 | na fila 114 (máx. 44) | na grade 112 | anel 52/55 | concluídos 74
-        viagem média 37.2 s (máx. 66.7) | espera média 17.6 s (máx. 48.2) | conflitos na tela 0
- 73.0 s | criados 300 | na fila 112 (máx. 44) | na grade 113 | anel 53/55 | concluídos 75
-        viagem média 37.5 s (máx. 66.7) | espera média 17.9 s (máx. 48.2) | conflitos na tela 0
- 74.0 s | criados 300 | na fila 110 (máx. 44) | na grade 112 | anel 54/55 | concluídos 78
-        viagem média 38.4 s (máx. 72.8) | espera média 18.4 s (máx. 48.2) | conflitos na tela 0
- 75.0 s | criados 300 | na fila 108 (máx. 44) | na grade 111 | anel 55/55 | concluídos 81
-        viagem média 39.4 s (máx. 72.8) | espera média 17.8 s (máx. 48.2) | conflitos na tela 0
- 76.0 s | criados 300 | na fila 106 (máx. 44) | na grade 107 | anel 55/55 | concluídos 87
-        viagem média 41.3 s (máx. 73.3) | espera média 18.8 s (máx. 51.4) | conflitos na tela 0
- 77.0 s | criados 300 | na fila 105 (máx. 44) | na grade 101 | anel 55/55 | concluídos 94
-        viagem média 43.0 s (máx. 73.3) | espera média 20.6 s (máx. 53.1) | conflitos na tela 0
- 78.0 s | criados 300 | na fila 104 (máx. 44) | na grade 100 | anel 54/55 | concluídos 96
-        viagem média 43.4 s (máx. 73.3) | espera média 21.2 s (máx. 54.4) | conflitos na tela 0
- 79.0 s | criados 300 | na fila 103 (máx. 44) | na grade 99 | anel 52/55 | concluídos 98
-        viagem média 43.8 s (máx. 73.3) | espera média 21.7 s (máx. 54.4) | conflitos na tela 0
- 80.0 s | criados 300 | na fila 102 (máx. 44) | na grade 97 | anel 51/55 | concluídos 101
-        viagem média 44.4 s (máx. 73.3) | espera média 22.6 s (máx. 54.4) | conflitos na tela 0
- 81.0 s | criados 300 | na fila 101 (máx. 44) | na grade 97 | anel 51/55 | concluídos 102
-        viagem média 44.6 s (máx. 73.3) | espera média 22.9 s (máx. 55.6) | conflitos na tela 0
- 82.0 s | criados 300 | na fila 100 (máx. 44) | na grade 97 | anel 52/55 | concluídos 103
-        viagem média 44.7 s (máx. 73.3) | espera média 23.1 s (máx. 55.6) | conflitos na tela 0
- 83.0 s | criados 300 | na fila 98 (máx. 44) | na grade 98 | anel 53/55 | concluídos 104
+ 69.0 s | criados 300 | na fila 118 (máx. 44) | na grade 110 | anel 52/55 | concluídos 72
+        viagem média 36.3 s (máx. 56.7) | espera média 17.0 s (máx. 43.6) | conflitos na tela 0
+ 70.0 s | criados 300 | na fila 116 (máx. 44) | na grade 112 | anel 52/55 | concluídos 72
+        viagem média 36.3 s (máx. 56.7) | espera média 17.0 s (máx. 43.6) | conflitos na tela 0
+ 71.0 s | criados 300 | na fila 115 (máx. 44) | na grade 113 | anel 51/55 | concluídos 72
+        viagem média 36.3 s (máx. 56.7) | espera média 17.0 s (máx. 43.6) | conflitos na tela 0
+ 72.0 s | criados 300 | na fila 114 (máx. 44) | na grade 114 | anel 52/55 | concluídos 72
+        viagem média 36.3 s (máx. 56.7) | espera média 17.0 s (máx. 43.6) | conflitos na tela 0
+ 73.0 s | criados 300 | na fila 112 (máx. 44) | na grade 115 | anel 53/55 | concluídos 73
+        viagem média 36.7 s (máx. 60.8) | espera média 17.3 s (máx. 43.6) | conflitos na tela 0
+ 74.0 s | criados 300 | na fila 110 (máx. 44) | na grade 113 | anel 55/55 | concluídos 77
+        viagem média 37.9 s (máx. 72.8) | espera média 17.9 s (máx. 46.4) | conflitos na tela 0
+ 75.0 s | criados 300 | na fila 108 (máx. 44) | na grade 110 | anel 55/55 | concluídos 82
+        viagem média 39.8 s (máx. 72.8) | espera média 18.0 s (máx. 54.2) | conflitos na tela 0
+ 76.0 s | criados 300 | na fila 107 (máx. 44) | na grade 104 | anel 55/55 | concluídos 89
+        viagem média 41.9 s (máx. 73.3) | espera média 19.4 s (máx. 54.2) | conflitos na tela 0
+ 77.0 s | criados 300 | na fila 106 (máx. 44) | na grade 101 | anel 54/55 | concluídos 93
+        viagem média 42.9 s (máx. 73.3) | espera média 20.4 s (máx. 54.2) | conflitos na tela 0
+ 78.0 s | criados 300 | na fila 104 (máx. 44) | na grade 97 | anel 53/55 | concluídos 99
+        viagem média 44.1 s (máx. 73.3) | espera média 22.1 s (máx. 54.4) | conflitos na tela 0
+ 79.0 s | criados 300 | na fila 103 (máx. 44) | na grade 97 | anel 52/55 | concluídos 100
+        viagem média 44.2 s (máx. 73.3) | espera média 22.4 s (máx. 54.4) | conflitos na tela 0
+ 80.0 s | criados 300 | na fila 101 (máx. 44) | na grade 98 | anel 52/55 | concluídos 101
+        viagem média 44.4 s (máx. 73.3) | espera média 22.7 s (máx. 54.4) | conflitos na tela 0
+ 81.0 s | criados 300 | na fila 100 (máx. 44) | na grade 97 | anel 53/55 | concluídos 103
+        viagem média 44.8 s (máx. 73.3) | espera média 23.2 s (máx. 55.6) | conflitos na tela 0
+ 82.0 s | criados 300 | na fila 100 (máx. 44) | na grade 96 | anel 52/55 | concluídos 104
         viagem média 44.9 s (máx. 73.3) | espera média 23.4 s (máx. 55.6) | conflitos na tela 0
- 84.0 s | criados 300 | na fila 97 (máx. 44) | na grade 99 | anel 51/55 | concluídos 104
+ 83.0 s | criados 300 | na fila 98 (máx. 44) | na grade 98 | anel 51/55 | concluídos 104
         viagem média 44.9 s (máx. 73.3) | espera média 23.4 s (máx. 55.6) | conflitos na tela 0
- 85.0 s | criados 300 | na fila 93 (máx. 44) | na grade 102 | anel 50/55 | concluídos 105
-        viagem média 45.1 s (máx. 73.3) | espera média 23.7 s (máx. 55.6) | conflitos na tela 0
- 86.0 s | criados 300 | na fila 90 (máx. 44) | na grade 105 | anel 54/55 | concluídos 105
-        viagem média 45.1 s (máx. 73.3) | espera média 23.7 s (máx. 55.6) | conflitos na tela 0
- 87.0 s | criados 300 | na fila 88 (máx. 44) | na grade 106 | anel 55/55 | concluídos 106
-        viagem média 45.3 s (máx. 73.3) | espera média 24.0 s (máx. 56.6) | conflitos na tela 0
- 88.0 s | criados 300 | na fila 86 (máx. 44) | na grade 106 | anel 55/55 | concluídos 108
-        viagem média 45.7 s (máx. 73.3) | espera média 24.3 s (máx. 56.6) | conflitos na tela 0
+ 84.0 s | criados 300 | na fila 96 (máx. 44) | na grade 100 | anel 51/55 | concluídos 104
+        viagem média 44.9 s (máx. 73.3) | espera média 23.4 s (máx. 55.6) | conflitos na tela 0
+ 85.0 s | criados 300 | na fila 93 (máx. 44) | na grade 101 | anel 52/55 | concluídos 106
+        viagem média 45.3 s (máx. 73.3) | espera média 24.0 s (máx. 55.6) | conflitos na tela 0
+ 86.0 s | criados 300 | na fila 90 (máx. 44) | na grade 104 | anel 53/55 | concluídos 106
+        viagem média 45.3 s (máx. 73.3) | espera média 24.0 s (máx. 55.6) | conflitos na tela 0
+ 87.0 s | criados 300 | na fila 89 (máx. 44) | na grade 103 | anel 55/55 | concluídos 108
+        viagem média 45.8 s (máx. 73.3) | espera média 24.4 s (máx. 55.6) | conflitos na tela 0
+ 88.0 s | criados 300 | na fila 86 (máx. 44) | na grade 103 | anel 55/55 | concluídos 111
+        viagem média 46.3 s (máx. 73.3) | espera média 24.9 s (máx. 55.6) | conflitos na tela 0
  89.0 s | criados 300 | na fila 85 (máx. 44) | na grade 104 | anel 53/55 | concluídos 111
-        viagem média 46.3 s (máx. 73.3) | espera média 24.8 s (máx. 56.6) | conflitos na tela 0
+        viagem média 46.3 s (máx. 73.3) | espera média 24.9 s (máx. 55.6) | conflitos na tela 0
  90.0 s | criados 300 | na fila 84 (máx. 44) | na grade 104 | anel 51/55 | concluídos 112
-        viagem média 46.6 s (máx. 75.0) | espera média 24.8 s (máx. 56.6) | conflitos na tela 0
- 91.0 s | criados 300 | na fila 83 (máx. 44) | na grade 103 | anel 52/55 | concluídos 114
-        viagem média 46.9 s (máx. 75.3) | espera média 25.3 s (máx. 56.6) | conflitos na tela 0
- 92.0 s | criados 300 | na fila 83 (máx. 44) | na grade 103 | anel 52/55 | concluídos 114
-        viagem média 46.9 s (máx. 75.3) | espera média 25.3 s (máx. 56.6) | conflitos na tela 0
- 93.0 s | criados 300 | na fila 82 (máx. 44) | na grade 102 | anel 50/55 | concluídos 116
-        viagem média 47.5 s (máx. 83.2) | espera média 25.5 s (máx. 56.8) | conflitos na tela 0
- 94.0 s | criados 300 | na fila 80 (máx. 44) | na grade 102 | anel 52/55 | concluídos 118
-        viagem média 47.9 s (máx. 83.2) | espera média 26.0 s (máx. 56.8) | conflitos na tela 0
- 95.0 s | criados 300 | na fila 77 (máx. 44) | na grade 103 | anel 55/55 | concluídos 120
-        viagem média 48.4 s (máx. 83.2) | espera média 26.5 s (máx. 65.7) | conflitos na tela 0
- 96.0 s | criados 300 | na fila 74 (máx. 44) | na grade 103 | anel 55/55 | concluídos 123
-        viagem média 49.2 s (máx. 85.3) | espera média 27.2 s (máx. 65.7) | conflitos na tela 0
- 97.0 s | criados 300 | na fila 74 (máx. 44) | na grade 101 | anel 55/55 | concluídos 125
-        viagem média 49.7 s (máx. 85.3) | espera média 27.6 s (máx. 65.7) | conflitos na tela 0
- 98.0 s | criados 300 | na fila 73 (máx. 44) | na grade 101 | anel 55/55 | concluídos 126
-        viagem média 49.9 s (máx. 85.3) | espera média 27.9 s (máx. 65.7) | conflitos na tela 0
- 99.0 s | criados 300 | na fila 72 (máx. 44) | na grade 102 | anel 52/55 | concluídos 126
-        viagem média 49.9 s (máx. 85.3) | espera média 27.9 s (máx. 65.7) | conflitos na tela 0
-100.0 s | criados 300 | na fila 71 (máx. 44) | na grade 102 | anel 49/55 | concluídos 127
-        viagem média 50.1 s (máx. 85.3) | espera média 28.2 s (máx. 72.5) | conflitos na tela 0
-101.0 s | criados 300 | na fila 69 (máx. 44) | na grade 102 | anel 50/55 | concluídos 129
-        viagem média 50.6 s (máx. 85.3) | espera média 28.8 s (máx. 72.5) | conflitos na tela 0
-102.0 s | criados 300 | na fila 66 (máx. 44) | na grade 102 | anel 53/55 | concluídos 132
-        viagem média 51.3 s (máx. 89.8) | espera média 29.3 s (máx. 72.5) | conflitos na tela 0
-103.0 s | criados 300 | na fila 65 (máx. 44) | na grade 101 | anel 54/55 | concluídos 134
-        viagem média 51.6 s (máx. 89.8) | espera média 29.8 s (máx. 72.5) | conflitos na tela 0
-104.0 s | criados 300 | na fila 62 (máx. 44) | na grade 104 | anel 51/55 | concluídos 134
-        viagem média 51.6 s (máx. 89.8) | espera média 29.8 s (máx. 72.5) | conflitos na tela 0
-105.0 s | criados 300 | na fila 61 (máx. 44) | na grade 104 | anel 49/55 | concluídos 135
-        viagem média 51.9 s (máx. 89.8) | espera média 30.0 s (máx. 72.5) | conflitos na tela 0
-106.0 s | criados 300 | na fila 60 (máx. 44) | na grade 102 | anel 49/55 | concluídos 138
-        viagem média 52.7 s (máx. 92.2) | espera média 30.5 s (máx. 75.3) | conflitos na tela 0
-107.0 s | criados 300 | na fila 59 (máx. 44) | na grade 99 | anel 50/55 | concluídos 142
-        viagem média 53.5 s (máx. 92.2) | espera média 31.6 s (máx. 76.3) | conflitos na tela 0
-108.0 s | criados 300 | na fila 57 (máx. 44) | na grade 101 | anel 49/55 | concluídos 142
-        viagem média 53.5 s (máx. 92.2) | espera média 31.6 s (máx. 76.3) | conflitos na tela 0
-109.0 s | criados 300 | na fila 54 (máx. 44) | na grade 100 | anel 51/55 | concluídos 146
-        viagem média 54.5 s (máx. 94.8) | espera média 32.3 s (máx. 76.3) | conflitos na tela 0
-110.0 s | criados 300 | na fila 53 (máx. 44) | na grade 99 | anel 51/55 | concluídos 148
-        viagem média 54.8 s (máx. 94.8) | espera média 32.8 s (máx. 76.3) | conflitos na tela 0
-111.0 s | criados 300 | na fila 51 (máx. 44) | na grade 100 | anel 51/55 | concluídos 149
-        viagem média 55.0 s (máx. 94.8) | espera média 33.0 s (máx. 76.3) | conflitos na tela 0
-112.0 s | criados 300 | na fila 49 (máx. 44) | na grade 102 | anel 51/55 | concluídos 149
-        viagem média 55.0 s (máx. 94.8) | espera média 33.0 s (máx. 76.3) | conflitos na tela 0
-113.0 s | criados 300 | na fila 46 (máx. 44) | na grade 101 | anel 55/55 | concluídos 153
-        viagem média 55.9 s (máx. 96.6) | espera média 33.9 s (máx. 82.5) | conflitos na tela 0
-114.0 s | criados 300 | na fila 45 (máx. 44) | na grade 101 | anel 53/55 | concluídos 154
-        viagem média 56.2 s (máx. 96.6) | espera média 34.3 s (máx. 83.5) | conflitos na tela 0
-115.0 s | criados 300 | na fila 44 (máx. 44) | na grade 102 | anel 51/55 | concluídos 154
-        viagem média 56.2 s (máx. 96.6) | espera média 34.3 s (máx. 83.5) | conflitos na tela 0
-116.0 s | criados 300 | na fila 43 (máx. 44) | na grade 103 | anel 49/55 | concluídos 154
-        viagem média 56.2 s (máx. 96.6) | espera média 34.3 s (máx. 83.5) | conflitos na tela 0
-117.0 s | criados 300 | na fila 41 (máx. 44) | na grade 104 | anel 48/55 | concluídos 155
-        viagem média 56.5 s (máx. 100.1) | espera média 34.6 s (máx. 83.5) | conflitos na tela 0
-118.0 s | criados 300 | na fila 40 (máx. 44) | na grade 103 | anel 48/55 | concluídos 157
-        viagem média 57.0 s (máx. 100.1) | espera média 34.9 s (máx. 83.5) | conflitos na tela 0
-119.0 s | criados 300 | na fila 38 (máx. 44) | na grade 104 | anel 49/55 | concluídos 158
-        viagem média 57.2 s (máx. 100.1) | espera média 35.2 s (máx. 83.5) | conflitos na tela 0
-120.0 s | criados 300 | na fila 36 (máx. 44) | na grade 104 | anel 52/55 | concluídos 160
-        viagem média 57.7 s (máx. 102.9) | espera média 35.6 s (máx. 83.5) | conflitos na tela 0
-121.0 s | criados 300 | na fila 35 (máx. 44) | na grade 101 | anel 51/55 | concluídos 164
-        viagem média 58.7 s (máx. 103.6) | espera média 36.6 s (máx. 84.9) | conflitos na tela 0
-122.0 s | criados 300 | na fila 34 (máx. 44) | na grade 97 | anel 51/55 | concluídos 169
-        viagem média 59.9 s (máx. 103.6) | espera média 37.7 s (máx. 84.9) | conflitos na tela 0
-123.0 s | criados 300 | na fila 34 (máx. 44) | na grade 92 | anel 50/55 | concluídos 174
-        viagem média 60.9 s (máx. 103.6) | espera média 38.7 s (máx. 84.9) | conflitos na tela 0
-124.0 s | criados 300 | na fila 33 (máx. 44) | na grade 92 | anel 50/55 | concluídos 175
-        viagem média 61.1 s (máx. 103.6) | espera média 38.8 s (máx. 84.9) | conflitos na tela 0
-125.0 s | criados 300 | na fila 31 (máx. 44) | na grade 93 | anel 51/55 | concluídos 176
-        viagem média 61.3 s (máx. 103.6) | espera média 39.1 s (máx. 84.9) | conflitos na tela 0
-126.0 s | criados 300 | na fila 28 (máx. 44) | na grade 94 | anel 54/55 | concluídos 178
-        viagem média 61.7 s (máx. 103.6) | espera média 39.5 s (máx. 84.9) | conflitos na tela 0
-127.0 s | criados 300 | na fila 27 (máx. 44) | na grade 95 | anel 54/55 | concluídos 178
-        viagem média 61.7 s (máx. 103.6) | espera média 39.5 s (máx. 84.9) | conflitos na tela 0
-128.0 s | criados 300 | na fila 25 (máx. 44) | na grade 97 | anel 53/55 | concluídos 178
-        viagem média 61.7 s (máx. 103.6) | espera média 39.5 s (máx. 84.9) | conflitos na tela 0
-129.0 s | criados 300 | na fila 23 (máx. 44) | na grade 99 | anel 53/55 | concluídos 178
-        viagem média 61.7 s (máx. 103.6) | espera média 39.5 s (máx. 84.9) | conflitos na tela 0
-130.0 s | criados 300 | na fila 21 (máx. 44) | na grade 101 | anel 54/55 | concluídos 178
-        viagem média 61.7 s (máx. 103.6) | espera média 39.5 s (máx. 84.9) | conflitos na tela 0
-131.0 s | criados 300 | na fila 21 (máx. 44) | na grade 98 | anel 55/55 | concluídos 181
-        viagem média 62.5 s (máx. 109.6) | espera média 40.0 s (máx. 96.3) | conflitos na tela 0
-132.0 s | criados 300 | na fila 20 (máx. 44) | na grade 97 | anel 54/55 | concluídos 183
-        viagem média 62.9 s (máx. 109.6) | espera média 40.4 s (máx. 96.3) | conflitos na tela 0
-133.0 s | criados 300 | na fila 19 (máx. 44) | na grade 97 | anel 53/55 | concluídos 184
-        viagem média 63.2 s (máx. 109.6) | espera média 40.5 s (máx. 96.3) | conflitos na tela 0
-134.0 s | criados 300 | na fila 18 (máx. 44) | na grade 95 | anel 54/55 | concluídos 187
-        viagem média 63.8 s (máx. 109.6) | espera média 41.2 s (máx. 96.3) | conflitos na tela 0
-135.0 s | criados 300 | na fila 17 (máx. 44) | na grade 96 | anel 54/55 | concluídos 187
-        viagem média 63.8 s (máx. 109.6) | espera média 41.2 s (máx. 96.3) | conflitos na tela 0
-136.0 s | criados 300 | na fila 15 (máx. 44) | na grade 93 | anel 54/55 | concluídos 192
-        viagem média 65.0 s (máx. 116.1) | espera média 42.1 s (máx. 96.3) | conflitos na tela 0
-137.0 s | criados 300 | na fila 14 (máx. 44) | na grade 90 | anel 54/55 | concluídos 196
-        viagem média 65.9 s (máx. 116.1) | espera média 43.0 s (máx. 101.8) | conflitos na tela 0
-138.0 s | criados 300 | na fila 13 (máx. 44) | na grade 88 | anel 54/55 | concluídos 199
-        viagem média 66.5 s (máx. 116.1) | espera média 43.7 s (máx. 101.8) | conflitos na tela 0
-139.0 s | criados 300 | na fila 12 (máx. 44) | na grade 89 | anel 53/55 | concluídos 199
-        viagem média 66.5 s (máx. 116.1) | espera média 43.7 s (máx. 101.8) | conflitos na tela 0
-140.0 s | criados 300 | na fila 11 (máx. 44) | na grade 89 | anel 53/55 | concluídos 200
-        viagem média 66.6 s (máx. 116.1) | espera média 44.0 s (máx. 101.8) | conflitos na tela 0
-141.0 s | criados 300 | na fila 11 (máx. 44) | na grade 89 | anel 51/55 | concluídos 200
-        viagem média 66.6 s (máx. 116.1) | espera média 44.0 s (máx. 101.8) | conflitos na tela 0
-142.0 s | criados 300 | na fila 10 (máx. 44) | na grade 90 | anel 49/55 | concluídos 200
-        viagem média 66.6 s (máx. 116.1) | espera média 44.0 s (máx. 101.8) | conflitos na tela 0
-143.0 s | criados 300 | na fila 9 (máx. 44) | na grade 90 | anel 50/55 | concluídos 201
-        viagem média 66.9 s (máx. 118.0) | espera média 44.1 s (máx. 101.8) | conflitos na tela 0
-144.0 s | criados 300 | na fila 8 (máx. 44) | na grade 88 | anel 48/55 | concluídos 204
-        viagem média 67.5 s (máx. 118.0) | espera média 44.8 s (máx. 101.8) | conflitos na tela 0
-145.0 s | criados 300 | na fila 6 (máx. 44) | na grade 88 | anel 49/55 | concluídos 206
-        viagem média 68.0 s (máx. 124.6) | espera média 45.3 s (máx. 101.8) | conflitos na tela 0
-146.0 s | criados 300 | na fila 5 (máx. 44) | na grade 87 | anel 50/55 | concluídos 208
-        viagem média 68.4 s (máx. 124.6) | espera média 45.7 s (máx. 102.3) | conflitos na tela 0
-147.0 s | criados 300 | na fila 3 (máx. 44) | na grade 89 | anel 49/55 | concluídos 208
-        viagem média 68.4 s (máx. 124.6) | espera média 45.7 s (máx. 102.3) | conflitos na tela 0
-148.0 s | criados 300 | na fila 3 (máx. 44) | na grade 87 | anel 49/55 | concluídos 210
-        viagem média 68.9 s (máx. 126.9) | espera média 46.1 s (máx. 102.3) | conflitos na tela 0
-149.0 s | criados 300 | na fila 3 (máx. 44) | na grade 86 | anel 48/55 | concluídos 211
-        viagem média 69.1 s (máx. 126.9) | espera média 46.3 s (máx. 102.3) | conflitos na tela 0
-150.0 s | criados 300 | na fila 3 (máx. 44) | na grade 86 | anel 49/55 | concluídos 211
-        viagem média 69.1 s (máx. 126.9) | espera média 46.3 s (máx. 102.3) | conflitos na tela 0
-151.0 s | criados 300 | na fila 3 (máx. 44) | na grade 83 | anel 48/55 | concluídos 214
-        viagem média 69.7 s (máx. 126.9) | espera média 46.9 s (máx. 111.0) | conflitos na tela 0
-152.0 s | criados 300 | na fila 3 (máx. 44) | na grade 81 | anel 47/55 | concluídos 216
-        viagem média 70.1 s (máx. 126.9) | espera média 47.4 s (máx. 111.0) | conflitos na tela 0
-153.0 s | criados 300 | na fila 3 (máx. 44) | na grade 78 | anel 47/55 | concluídos 219
-        viagem média 70.9 s (máx. 129.9) | espera média 47.9 s (máx. 111.0) | conflitos na tela 0
-154.0 s | criados 300 | na fila 3 (máx. 44) | na grade 76 | anel 49/55 | concluídos 221
-        viagem média 71.3 s (máx. 129.9) | espera média 48.4 s (máx. 111.0) | conflitos na tela 0
-155.0 s | criados 300 | na fila 3 (máx. 44) | na grade 73 | anel 48/55 | concluídos 224
-        viagem média 72.0 s (máx. 129.9) | espera média 49.0 s (máx. 111.0) | conflitos na tela 0
-156.0 s | criados 300 | na fila 3 (máx. 44) | na grade 67 | anel 49/55 | concluídos 230
-        viagem média 73.3 s (máx. 129.9) | espera média 50.3 s (máx. 114.5) | conflitos na tela 0
-157.0 s | criados 300 | na fila 3 (máx. 44) | na grade 66 | anel 49/55 | concluídos 231
-        viagem média 73.6 s (máx. 129.9) | espera média 50.5 s (máx. 114.5) | conflitos na tela 0
-158.0 s | criados 300 | na fila 3 (máx. 44) | na grade 65 | anel 50/55 | concluídos 232
-        viagem média 73.8 s (máx. 129.9) | espera média 50.8 s (máx. 114.8) | conflitos na tela 0
-159.0 s | criados 300 | na fila 2 (máx. 44) | na grade 66 | anel 50/55 | concluídos 232
-        viagem média 73.8 s (máx. 129.9) | espera média 50.8 s (máx. 114.8) | conflitos na tela 0
-160.0 s | criados 300 | na fila 1 (máx. 44) | na grade 66 | anel 48/55 | concluídos 233
-        viagem média 74.0 s (máx. 129.9) | espera média 51.1 s (máx. 114.8) | conflitos na tela 0
-161.0 s | criados 300 | na fila 1 (máx. 44) | na grade 66 | anel 47/55 | concluídos 233
-        viagem média 74.0 s (máx. 129.9) | espera média 51.1 s (máx. 114.8) | conflitos na tela 0
-162.0 s | criados 300 | na fila 0 (máx. 44) | na grade 67 | anel 46/55 | concluídos 233
-        viagem média 74.0 s (máx. 129.9) | espera média 51.1 s (máx. 114.8) | conflitos na tela 0
-163.0 s | criados 300 | na fila 0 (máx. 44) | na grade 67 | anel 46/55 | concluídos 233
-        viagem média 74.0 s (máx. 129.9) | espera média 51.1 s (máx. 114.8) | conflitos na tela 0
-164.0 s | criados 300 | na fila 0 (máx. 44) | na grade 64 | anel 46/55 | concluídos 236
-        viagem média 74.7 s (máx. 131.4) | espera média 51.6 s (máx. 114.8) | conflitos na tela 0
-165.0 s | criados 300 | na fila 0 (máx. 44) | na grade 64 | anel 45/55 | concluídos 236
-        viagem média 74.7 s (máx. 131.4) | espera média 51.6 s (máx. 114.8) | conflitos na tela 0
-166.0 s | criados 300 | na fila 0 (máx. 44) | na grade 61 | anel 45/55 | concluídos 239
-        viagem média 75.4 s (máx. 135.6) | espera média 52.2 s (máx. 114.8) | conflitos na tela 0
-167.0 s | criados 300 | na fila 0 (máx. 44) | na grade 59 | anel 45/55 | concluídos 241
-        viagem média 75.8 s (máx. 135.6) | espera média 52.6 s (máx. 114.8) | conflitos na tela 0
-168.0 s | criados 300 | na fila 0 (máx. 44) | na grade 58 | anel 45/55 | concluídos 242
-        viagem média 76.0 s (máx. 135.6) | espera média 52.8 s (máx. 114.8) | conflitos na tela 0
-169.0 s | criados 300 | na fila 0 (máx. 44) | na grade 57 | anel 44/55 | concluídos 243
-        viagem média 76.3 s (máx. 142.6) | espera média 52.9 s (máx. 114.8) | conflitos na tela 0
-170.0 s | criados 300 | na fila 0 (máx. 44) | na grade 57 | anel 43/55 | concluídos 243
-        viagem média 76.3 s (máx. 142.6) | espera média 52.9 s (máx. 114.8) | conflitos na tela 0
-171.0 s | criados 300 | na fila 0 (máx. 44) | na grade 54 | anel 42/55 | concluídos 246
-        viagem média 77.1 s (máx. 143.5) | espera média 53.6 s (máx. 120.6) | conflitos na tela 0
-172.0 s | criados 300 | na fila 0 (máx. 44) | na grade 54 | anel 41/55 | concluídos 246
-        viagem média 77.1 s (máx. 143.5) | espera média 53.6 s (máx. 120.6) | conflitos na tela 0
-173.0 s | criados 300 | na fila 0 (máx. 44) | na grade 54 | anel 39/55 | concluídos 246
-        viagem média 77.1 s (máx. 143.5) | espera média 53.6 s (máx. 120.6) | conflitos na tela 0
-174.0 s | criados 300 | na fila 0 (máx. 44) | na grade 52 | anel 38/55 | concluídos 248
-        viagem média 77.6 s (máx. 143.5) | espera média 54.0 s (máx. 127.4) | conflitos na tela 0
-175.0 s | criados 300 | na fila 0 (máx. 44) | na grade 48 | anel 38/55 | concluídos 252
-        viagem média 78.5 s (máx. 143.5) | espera média 54.7 s (máx. 127.4) | conflitos na tela 0
-176.0 s | criados 300 | na fila 0 (máx. 44) | na grade 44 | anel 35/55 | concluídos 256
-        viagem média 79.4 s (máx. 143.5) | espera média 55.7 s (máx. 127.4) | conflitos na tela 0
-177.0 s | criados 300 | na fila 0 (máx. 44) | na grade 41 | anel 32/55 | concluídos 259
-        viagem média 80.1 s (máx. 143.5) | espera média 56.4 s (máx. 127.4) | conflitos na tela 0
-178.0 s | criados 300 | na fila 0 (máx. 44) | na grade 41 | anel 31/55 | concluídos 259
-        viagem média 80.1 s (máx. 143.5) | espera média 56.4 s (máx. 127.4) | conflitos na tela 0
-179.0 s | criados 300 | na fila 0 (máx. 44) | na grade 40 | anel 29/55 | concluídos 260
-        viagem média 80.3 s (máx. 143.5) | espera média 56.6 s (máx. 127.4) | conflitos na tela 0
-180.0 s | criados 300 | na fila 0 (máx. 44) | na grade 40 | anel 28/55 | concluídos 260
-        viagem média 80.3 s (máx. 143.5) | espera média 56.6 s (máx. 127.4) | conflitos na tela 0
-181.0 s | criados 300 | na fila 0 (máx. 44) | na grade 40 | anel 27/55 | concluídos 260
-        viagem média 80.3 s (máx. 143.5) | espera média 56.6 s (máx. 127.4) | conflitos na tela 0
-182.0 s | criados 300 | na fila 0 (máx. 44) | na grade 36 | anel 27/55 | concluídos 264
-        viagem média 81.3 s (máx. 146.8) | espera média 57.4 s (máx. 131.6) | conflitos na tela 0
-183.0 s | criados 300 | na fila 0 (máx. 44) | na grade 36 | anel 26/55 | concluídos 264
-        viagem média 81.3 s (máx. 146.8) | espera média 57.4 s (máx. 131.6) | conflitos na tela 0
-184.0 s | criados 300 | na fila 0 (máx. 44) | na grade 36 | anel 26/55 | concluídos 264
-        viagem média 81.3 s (máx. 146.8) | espera média 57.4 s (máx. 131.6) | conflitos na tela 0
-185.0 s | criados 300 | na fila 0 (máx. 44) | na grade 31 | anel 26/55 | concluídos 269
-        viagem média 82.5 s (máx. 152.2) | espera média 58.5 s (máx. 133.5) | conflitos na tela 0
-186.0 s | criados 300 | na fila 0 (máx. 44) | na grade 30 | anel 26/55 | concluídos 270
-        viagem média 82.8 s (máx. 152.2) | espera média 58.7 s (máx. 133.5) | conflitos na tela 0
-187.0 s | criados 300 | na fila 0 (máx. 44) | na grade 28 | anel 26/55 | concluídos 272
-        viagem média 83.3 s (máx. 158.4) | espera média 59.3 s (máx. 140.4) | conflitos na tela 0
-188.0 s | criados 300 | na fila 0 (máx. 44) | na grade 28 | anel 25/55 | concluídos 272
-        viagem média 83.3 s (máx. 158.4) | espera média 59.3 s (máx. 140.4) | conflitos na tela 0
-189.0 s | criados 300 | na fila 0 (máx. 44) | na grade 28 | anel 23/55 | concluídos 272
-        viagem média 83.3 s (máx. 158.4) | espera média 59.3 s (máx. 140.4) | conflitos na tela 0
-190.0 s | criados 300 | na fila 0 (máx. 44) | na grade 26 | anel 22/55 | concluídos 274
-        viagem média 83.8 s (máx. 158.4) | espera média 59.7 s (máx. 140.4) | conflitos na tela 0
-191.0 s | criados 300 | na fila 0 (máx. 44) | na grade 25 | anel 20/55 | concluídos 275
-        viagem média 84.0 s (máx. 158.4) | espera média 59.9 s (máx. 140.4) | conflitos na tela 0
-192.0 s | criados 300 | na fila 0 (máx. 44) | na grade 25 | anel 18/55 | concluídos 275
-        viagem média 84.0 s (máx. 158.4) | espera média 59.9 s (máx. 140.4) | conflitos na tela 0
-193.0 s | criados 300 | na fila 0 (máx. 44) | na grade 25 | anel 16/55 | concluídos 275
-        viagem média 84.0 s (máx. 158.4) | espera média 59.9 s (máx. 140.4) | conflitos na tela 0
-194.0 s | criados 300 | na fila 0 (máx. 44) | na grade 24 | anel 16/55 | concluídos 276
-        viagem média 84.3 s (máx. 158.4) | espera média 60.2 s (máx. 140.4) | conflitos na tela 0
-195.0 s | criados 300 | na fila 0 (máx. 44) | na grade 23 | anel 16/55 | concluídos 277
-        viagem média 84.5 s (máx. 158.4) | espera média 60.5 s (máx. 140.4) | conflitos na tela 0
-196.0 s | criados 300 | na fila 0 (máx. 44) | na grade 22 | anel 16/55 | concluídos 278
-        viagem média 84.8 s (máx. 158.4) | espera média 60.7 s (máx. 140.4) | conflitos na tela 0
-197.0 s | criados 300 | na fila 0 (máx. 44) | na grade 18 | anel 16/55 | concluídos 282
-        viagem média 85.8 s (máx. 167.4) | espera média 61.7 s (máx. 143.4) | conflitos na tela 0
-198.0 s | criados 300 | na fila 0 (máx. 44) | na grade 17 | anel 16/55 | concluídos 283
-        viagem média 86.1 s (máx. 167.4) | espera média 62.0 s (máx. 146.8) | conflitos na tela 0
-199.0 s | criados 300 | na fila 0 (máx. 44) | na grade 16 | anel 16/55 | concluídos 284
-        viagem média 86.3 s (máx. 167.4) | espera média 62.2 s (máx. 146.8) | conflitos na tela 0
-200.0 s | criados 300 | na fila 0 (máx. 44) | na grade 16 | anel 16/55 | concluídos 284
-        viagem média 86.3 s (máx. 167.4) | espera média 62.2 s (máx. 146.8) | conflitos na tela 0
-201.0 s | criados 300 | na fila 0 (máx. 44) | na grade 16 | anel 15/55 | concluídos 284
-        viagem média 86.3 s (máx. 167.4) | espera média 62.2 s (máx. 146.8) | conflitos na tela 0
-202.0 s | criados 300 | na fila 0 (máx. 44) | na grade 16 | anel 12/55 | concluídos 284
-        viagem média 86.3 s (máx. 167.4) | espera média 62.2 s (máx. 146.8) | conflitos na tela 0
-203.0 s | criados 300 | na fila 0 (máx. 44) | na grade 16 | anel 9/55 | concluídos 284
-        viagem média 86.3 s (máx. 167.4) | espera média 62.2 s (máx. 146.8) | conflitos na tela 0
-204.0 s | criados 300 | na fila 0 (máx. 44) | na grade 15 | anel 9/55 | concluídos 285
-        viagem média 86.6 s (máx. 167.4) | espera média 62.5 s (máx. 146.8) | conflitos na tela 0
-205.0 s | criados 300 | na fila 0 (máx. 44) | na grade 12 | anel 6/55 | concluídos 288
-        viagem média 87.4 s (máx. 167.4) | espera média 63.4 s (máx. 149.4) | conflitos na tela 0
-206.0 s | criados 300 | na fila 0 (máx. 44) | na grade 11 | anel 6/55 | concluídos 289
-        viagem média 87.7 s (máx. 167.4) | espera média 63.7 s (máx. 149.4) | conflitos na tela 0
-207.0 s | criados 300 | na fila 0 (máx. 44) | na grade 10 | anel 5/55 | concluídos 290
-        viagem média 87.9 s (máx. 170.1) | espera média 64.0 s (máx. 152.1) | conflitos na tela 0
-208.0 s | criados 300 | na fila 0 (máx. 44) | na grade 10 | anel 3/55 | concluídos 290
-        viagem média 87.9 s (máx. 170.1) | espera média 64.0 s (máx. 152.1) | conflitos na tela 0
-209.0 s | criados 300 | na fila 0 (máx. 44) | na grade 10 | anel 3/55 | concluídos 290
-        viagem média 87.9 s (máx. 170.1) | espera média 64.0 s (máx. 152.1) | conflitos na tela 0
-210.0 s | criados 300 | na fila 0 (máx. 44) | na grade 10 | anel 3/55 | concluídos 290
-        viagem média 87.9 s (máx. 170.1) | espera média 64.0 s (máx. 152.1) | conflitos na tela 0
-211.0 s | criados 300 | na fila 0 (máx. 44) | na grade 8 | anel 2/55 | concluídos 292
-        viagem média 88.5 s (máx. 174.1) | espera média 64.4 s (máx. 152.1) | conflitos na tela 0
-212.0 s | criados 300 | na fila 0 (máx. 44) | na grade 8 | anel 2/55 | concluídos 292
-        viagem média 88.5 s (máx. 174.1) | espera média 64.4 s (máx. 152.1) | conflitos na tela 0
-213.0 s | criados 300 | na fila 0 (máx. 44) | na grade 8 | anel 2/55 | concluídos 292
-        viagem média 88.5 s (máx. 174.1) | espera média 64.4 s (máx. 152.1) | conflitos na tela 0
-214.0 s | criados 300 | na fila 0 (máx. 44) | na grade 5 | anel 2/55 | concluídos 295
-        viagem média 89.4 s (máx. 176.5) | espera média 65.0 s (máx. 152.1) | conflitos na tela 0
-215.0 s | criados 300 | na fila 0 (máx. 44) | na grade 3 | anel 2/55 | concluídos 297
-        viagem média 90.0 s (máx. 176.5) | espera média 65.6 s (máx. 160.5) | conflitos na tela 0
-216.0 s | criados 300 | na fila 0 (máx. 44) | na grade 3 | anel 2/55 | concluídos 297
-        viagem média 90.0 s (máx. 176.5) | espera média 65.6 s (máx. 160.5) | conflitos na tela 0
-217.1 s | criados 300 | na fila 0 (máx. 44) | na grade 3 | anel 1/55 | concluídos 297
-        viagem média 90.0 s (máx. 176.5) | espera média 65.6 s (máx. 160.5) | conflitos na tela 0
-218.1 s | criados 300 | na fila 0 (máx. 44) | na grade 3 | anel 0/55 | concluídos 297
-        viagem média 90.0 s (máx. 176.5) | espera média 65.6 s (máx. 160.5) | conflitos na tela 0
-219.1 s | criados 300 | na fila 0 (máx. 44) | na grade 3 | anel 0/55 | concluídos 297
-        viagem média 90.0 s (máx. 176.5) | espera média 65.6 s (máx. 160.5) | conflitos na tela 0
-220.1 s | criados 300 | na fila 0 (máx. 44) | na grade 2 | anel 0/55 | concluídos 298
-        viagem média 90.3 s (máx. 177.2) | espera média 65.7 s (máx. 160.5) | conflitos na tela 0
-221.1 s | criados 300 | na fila 0 (máx. 44) | na grade 2 | anel 0/55 | concluídos 298
-        viagem média 90.3 s (máx. 177.2) | espera média 65.7 s (máx. 160.5) | conflitos na tela 0
-222.1 s | criados 300 | na fila 0 (máx. 44) | na grade 2 | anel 0/55 | concluídos 298
-        viagem média 90.3 s (máx. 177.2) | espera média 65.7 s (máx. 160.5) | conflitos na tela 0
-223.1 s | criados 300 | na fila 0 (máx. 44) | na grade 2 | anel 0/55 | concluídos 298
-        viagem média 90.3 s (máx. 177.2) | espera média 65.7 s (máx. 160.5) | conflitos na tela 0
-224.1 s | criados 300 | na fila 0 (máx. 44) | na grade 2 | anel 0/55 | concluídos 298
-        viagem média 90.3 s (máx. 177.2) | espera média 65.7 s (máx. 160.5) | conflitos na tela 0
-225.1 s | criados 300 | na fila 0 (máx. 44) | na grade 2 | anel 0/55 | concluídos 298
-        viagem média 90.3 s (máx. 177.2) | espera média 65.7 s (máx. 160.5) | conflitos na tela 0
-226.1 s | criados 300 | na fila 0 (máx. 44) | na grade 0 | anel 0/55 | concluídos 300
-        viagem média 90.9 s (máx. 188.0) | espera média 66.2 s (máx. 169.7) | conflitos na tela 0
+        viagem média 46.5 s (máx. 75.0) | espera média 24.9 s (máx. 55.6) | conflitos na tela 0
+ 91.0 s | criados 300 | na fila 84 (máx. 44) | na grade 103 | anel 51/55 | concluídos 113
+        viagem média 46.8 s (máx. 75.3) | espera média 25.2 s (máx. 55.6) | conflitos na tela 0
+ 92.0 s | criados 300 | na fila 82 (máx. 44) | na grade 104 | anel 52/55 | concluídos 114
+        viagem média 47.0 s (máx. 75.3) | espera média 25.4 s (máx. 55.6) | conflitos na tela 0
+ 93.0 s | criados 300 | na fila 81 (máx. 44) | na grade 102 | anel 51/55 | concluídos 117
+        viagem média 47.9 s (máx. 83.2) | espera média 25.8 s (máx. 58.4) | conflitos na tela 0
+ 94.0 s | criados 300 | na fila 79 (máx. 44) | na grade 103 | anel 53/55 | concluídos 118
+        viagem média 48.0 s (máx. 83.2) | espera média 26.1 s (máx. 58.4) | conflitos na tela 0
+ 95.0 s | criados 300 | na fila 77 (máx. 44) | na grade 102 | anel 54/55 | concluídos 121
+        viagem média 48.7 s (máx. 83.2) | espera média 26.8 s (máx. 65.7) | conflitos na tela 0
+ 96.0 s | criados 300 | na fila 75 (máx. 44) | na grade 101 | anel 54/55 | concluídos 124
+        viagem média 49.3 s (máx. 83.2) | espera média 27.5 s (máx. 65.7) | conflitos na tela 0
+ 97.0 s | criados 300 | na fila 73 (máx. 44) | na grade 101 | anel 55/55 | concluídos 126
+        viagem média 49.8 s (máx. 83.2) | espera média 27.9 s (máx. 65.7) | conflitos na tela 0
+ 98.0 s | criados 300 | na fila 71 (máx. 44) | na grade 102 | anel 55/55 | concluídos 127
+        viagem média 50.0 s (máx. 83.2) | espera média 28.1 s (máx. 65.7) | conflitos na tela 0
+ 99.0 s | criados 300 | na fila 71 (máx. 44) | na grade 102 | anel 54/55 | concluídos 127
+        viagem média 50.0 s (máx. 83.2) | espera média 28.1 s (máx. 65.7) | conflitos na tela 0
+100.0 s | criados 300 | na fila 71 (máx. 44) | na grade 101 | anel 49/55 | concluídos 128
+        viagem média 50.3 s (máx. 83.2) | espera média 28.5 s (máx. 72.5) | conflitos na tela 0
+101.0 s | criados 300 | na fila 70 (máx. 44) | na grade 101 | anel 47/55 | concluídos 129
+        viagem média 50.5 s (máx. 83.2) | espera média 28.8 s (máx. 72.5) | conflitos na tela 0
+102.0 s | criados 300 | na fila 67 (máx. 44) | na grade 101 | anel 47/55 | concluídos 132
+        viagem média 51.1 s (máx. 83.2) | espera média 29.3 s (máx. 72.5) | conflitos na tela 0
+103.0 s | criados 300 | na fila 66 (máx. 44) | na grade 100 | anel 48/55 | concluídos 134
+        viagem média 51.7 s (máx. 90.8) | espera média 29.4 s (máx. 72.5) | conflitos na tela 0
+104.0 s | criados 300 | na fila 64 (máx. 44) | na grade 99 | anel 49/55 | concluídos 137
+        viagem média 52.3 s (máx. 90.8) | espera média 30.2 s (máx. 72.8) | conflitos na tela 0
+105.0 s | criados 300 | na fila 62 (máx. 44) | na grade 97 | anel 49/55 | concluídos 141
+        viagem média 53.1 s (máx. 90.8) | espera média 31.2 s (máx. 74.3) | conflitos na tela 0
+106.0 s | criados 300 | na fila 59 (máx. 44) | na grade 97 | anel 49/55 | concluídos 144
+        viagem média 53.8 s (máx. 91.8) | espera média 31.9 s (máx. 74.3) | conflitos na tela 0
+107.0 s | criados 300 | na fila 57 (máx. 44) | na grade 99 | anel 52/55 | concluídos 144
+        viagem média 53.8 s (máx. 91.8) | espera média 31.9 s (máx. 74.3) | conflitos na tela 0
+108.0 s | criados 300 | na fila 55 (máx. 44) | na grade 101 | anel 53/55 | concluídos 144
+        viagem média 53.8 s (máx. 91.8) | espera média 31.9 s (máx. 74.3) | conflitos na tela 0
+109.0 s | criados 300 | na fila 54 (máx. 44) | na grade 99 | anel 53/55 | concluídos 147
+        viagem média 54.5 s (máx. 92.9) | espera média 32.4 s (máx. 74.9) | conflitos na tela 0
+110.0 s | criados 300 | na fila 53 (máx. 44) | na grade 100 | anel 51/55 | concluídos 147
+        viagem média 54.5 s (máx. 92.9) | espera média 32.4 s (máx. 74.9) | conflitos na tela 0
+111.0 s | criados 300 | na fila 52 (máx. 44) | na grade 100 | anel 53/55 | concluídos 148
+        viagem média 54.7 s (máx. 92.9) | espera média 32.6 s (máx. 74.9) | conflitos na tela 0
+112.0 s | criados 300 | na fila 50 (máx. 44) | na grade 101 | anel 52/55 | concluídos 149
+        viagem média 54.9 s (máx. 92.9) | espera média 32.9 s (máx. 74.9) | conflitos na tela 0
+113.0 s | criados 300 | na fila 48 (máx. 44) | na grade 100 | anel 52/55 | concluídos 152
+        viagem média 55.6 s (máx. 92.9) | espera média 33.6 s (máx. 82.5) | conflitos na tela 0
+114.0 s | criados 300 | na fila 47 (máx. 44) | na grade 100 | anel 48/55 | concluídos 153
+        viagem média 55.9 s (máx. 96.4) | espera média 33.9 s (máx. 82.5) | conflitos na tela 0
+115.0 s | criados 300 | na fila 46 (máx. 44) | na grade 99 | anel 48/55 | concluídos 155
+        viagem média 56.3 s (máx. 96.4) | espera média 34.3 s (máx. 82.5) | conflitos na tela 0
+116.0 s | criados 300 | na fila 45 (máx. 44) | na grade 97 | anel 46/55 | concluídos 158
+        viagem média 57.0 s (máx. 98.4) | espera média 35.1 s (máx. 82.5) | conflitos na tela 0
+117.0 s | criados 300 | na fila 43 (máx. 44) | na grade 98 | anel 47/55 | concluídos 159
+        viagem média 57.2 s (máx. 98.4) | espera média 35.4 s (máx. 82.5) | conflitos na tela 0
+118.0 s | criados 300 | na fila 41 (máx. 44) | na grade 96 | anel 48/55 | concluídos 163
+        viagem média 58.2 s (máx. 98.4) | espera média 36.1 s (máx. 82.5) | conflitos na tela 0
+119.0 s | criados 300 | na fila 39 (máx. 44) | na grade 97 | anel 50/55 | concluídos 164
+        viagem média 58.4 s (máx. 98.4) | espera média 36.2 s (máx. 82.5) | conflitos na tela 0
+120.0 s | criados 300 | na fila 38 (máx. 44) | na grade 97 | anel 51/55 | concluídos 165
+        viagem média 58.6 s (máx. 98.4) | espera média 36.5 s (máx. 88.7) | conflitos na tela 0
+121.0 s | criados 300 | na fila 38 (máx. 44) | na grade 95 | anel 50/55 | concluídos 167
+        viagem média 59.0 s (máx. 98.4) | espera média 37.0 s (máx. 88.7) | conflitos na tela 0
+122.0 s | criados 300 | na fila 35 (máx. 44) | na grade 97 | anel 51/55 | concluídos 168
+        viagem média 59.2 s (máx. 98.4) | espera média 37.2 s (máx. 88.7) | conflitos na tela 0
+123.0 s | criados 300 | na fila 33 (máx. 44) | na grade 96 | anel 52/55 | concluídos 171
+        viagem média 59.9 s (máx. 99.3) | espera média 37.7 s (máx. 88.7) | conflitos na tela 0
+124.0 s | criados 300 | na fila 31 (máx. 44) | na grade 98 | anel 54/55 | concluídos 171
+        viagem média 59.9 s (máx. 99.3) | espera média 37.7 s (máx. 88.7) | conflitos na tela 0
+125.0 s | criados 300 | na fila 30 (máx. 44) | na grade 95 | anel 54/55 | concluídos 175
+        viagem média 60.7 s (máx. 107.6) | espera média 38.5 s (máx. 88.7) | conflitos na tela 0
+126.0 s | criados 300 | na fila 29 (máx. 44) | na grade 95 | anel 51/55 | concluídos 176
+        viagem média 61.0 s (máx. 107.6) | espera média 38.7 s (máx. 88.7) | conflitos na tela 0
+127.0 s | criados 300 | na fila 29 (máx. 44) | na grade 94 | anel 47/55 | concluídos 177
+        viagem média 61.2 s (máx. 107.6) | espera média 38.6 s (máx. 88.7) | conflitos na tela 0
+128.0 s | criados 300 | na fila 27 (máx. 44) | na grade 96 | anel 47/55 | concluídos 177
+        viagem média 61.2 s (máx. 107.6) | espera média 38.6 s (máx. 88.7) | conflitos na tela 0
+129.0 s | criados 300 | na fila 26 (máx. 44) | na grade 97 | anel 48/55 | concluídos 177
+        viagem média 61.2 s (máx. 107.6) | espera média 38.6 s (máx. 88.7) | conflitos na tela 0
+130.0 s | criados 300 | na fila 25 (máx. 44) | na grade 95 | anel 48/55 | concluídos 180
+        viagem média 62.0 s (máx. 108.6) | espera média 39.4 s (máx. 95.3) | conflitos na tela 0
+131.0 s | criados 300 | na fila 23 (máx. 44) | na grade 92 | anel 49/55 | concluídos 185
+        viagem média 63.1 s (máx. 108.6) | espera média 40.1 s (máx. 95.3) | conflitos na tela 0
+132.0 s | criados 300 | na fila 22 (máx. 44) | na grade 90 | anel 49/55 | concluídos 188
+        viagem média 63.8 s (máx. 108.6) | espera média 40.9 s (máx. 95.3) | conflitos na tela 0
+133.0 s | criados 300 | na fila 21 (máx. 44) | na grade 89 | anel 50/55 | concluídos 190
+        viagem média 64.2 s (máx. 109.3) | espera média 41.4 s (máx. 95.3) | conflitos na tela 0
+134.0 s | criados 300 | na fila 20 (máx. 44) | na grade 89 | anel 50/55 | concluídos 191
+        viagem média 64.3 s (máx. 109.3) | espera média 41.6 s (máx. 95.3) | conflitos na tela 0
+135.0 s | criados 300 | na fila 20 (máx. 44) | na grade 86 | anel 48/55 | concluídos 194
+        viagem média 65.0 s (máx. 109.5) | espera média 42.2 s (máx. 95.3) | conflitos na tela 0
+136.0 s | criados 300 | na fila 20 (máx. 44) | na grade 81 | anel 46/55 | concluídos 199
+        viagem média 66.0 s (máx. 116.1) | espera média 43.2 s (máx. 100.4) | conflitos na tela 0
+137.0 s | criados 300 | na fila 19 (máx. 44) | na grade 82 | anel 49/55 | concluídos 199
+        viagem média 66.0 s (máx. 116.1) | espera média 43.2 s (máx. 100.4) | conflitos na tela 0
+138.0 s | criados 300 | na fila 19 (máx. 44) | na grade 82 | anel 48/55 | concluídos 199
+        viagem média 66.0 s (máx. 116.1) | espera média 43.2 s (máx. 100.4) | conflitos na tela 0
+139.0 s | criados 300 | na fila 18 (máx. 44) | na grade 82 | anel 47/55 | concluídos 200
+        viagem média 66.1 s (máx. 116.1) | espera média 43.3 s (máx. 100.4) | conflitos na tela 0
+140.0 s | criados 300 | na fila 17 (máx. 44) | na grade 83 | anel 46/55 | concluídos 200
+        viagem média 66.1 s (máx. 116.1) | espera média 43.3 s (máx. 100.4) | conflitos na tela 0
+141.0 s | criados 300 | na fila 14 (máx. 44) | na grade 85 | anel 48/55 | concluídos 201
+        viagem média 66.3 s (máx. 116.1) | espera média 43.4 s (máx. 100.4) | conflitos na tela 0
+142.0 s | criados 300 | na fila 12 (máx. 44) | na grade 87 | anel 49/55 | concluídos 201
+        viagem média 66.3 s (máx. 116.1) | espera média 43.4 s (máx. 100.4) | conflitos na tela 0
+143.0 s | criados 300 | na fila 10 (máx. 44) | na grade 87 | anel 49/55 | concluídos 203
+        viagem média 66.8 s (máx. 116.1) | espera média 43.7 s (máx. 100.4) | conflitos na tela 0
+144.0 s | criados 300 | na fila 9 (máx. 44) | na grade 84 | anel 47/55 | concluídos 207
+        viagem média 67.6 s (máx. 119.1) | espera média 44.6 s (máx. 104.0) | conflitos na tela 0
+145.0 s | criados 300 | na fila 7 (máx. 44) | na grade 86 | anel 47/55 | concluídos 207
+        viagem média 67.6 s (máx. 119.1) | espera média 44.6 s (máx. 104.0) | conflitos na tela 0
+146.0 s | criados 300 | na fila 4 (máx. 44) | na grade 89 | anel 48/55 | concluídos 207
+        viagem média 67.6 s (máx. 119.1) | espera média 44.6 s (máx. 104.0) | conflitos na tela 0
+147.0 s | criados 300 | na fila 3 (máx. 44) | na grade 87 | anel 50/55 | concluídos 210
+        viagem média 68.4 s (máx. 125.9) | espera média 45.2 s (máx. 104.0) | conflitos na tela 0
+148.0 s | criados 300 | na fila 2 (máx. 44) | na grade 86 | anel 50/55 | concluídos 212
+        viagem média 68.8 s (máx. 125.9) | espera média 45.7 s (máx. 104.0) | conflitos na tela 0
+149.0 s | criados 300 | na fila 1 (máx. 44) | na grade 84 | anel 51/55 | concluídos 215
+        viagem média 69.5 s (máx. 129.1) | espera média 46.2 s (máx. 104.0) | conflitos na tela 0
+150.0 s | criados 300 | na fila 1 (máx. 44) | na grade 84 | anel 50/55 | concluídos 215
+        viagem média 69.5 s (máx. 129.1) | espera média 46.2 s (máx. 104.0) | conflitos na tela 0
+151.0 s | criados 300 | na fila 1 (máx. 44) | na grade 82 | anel 49/55 | concluídos 217
+        viagem média 69.9 s (máx. 129.1) | espera média 46.5 s (máx. 104.0) | conflitos na tela 0
+152.0 s | criados 300 | na fila 1 (máx. 44) | na grade 78 | anel 48/55 | concluídos 221
+        viagem média 70.8 s (máx. 129.1) | espera média 47.5 s (máx. 111.0) | conflitos na tela 0
+153.0 s | criados 300 | na fila 1 (máx. 44) | na grade 75 | anel 48/55 | concluídos 224
+        viagem média 71.5 s (máx. 129.9) | espera média 48.2 s (máx. 111.0) | conflitos na tela 0
+154.0 s | criados 300 | na fila 1 (máx. 44) | na grade 72 | anel 48/55 | concluídos 227
+        viagem média 72.1 s (máx. 129.9) | espera média 48.8 s (máx. 111.0) | conflitos na tela 0
+155.0 s | criados 300 | na fila 1 (máx. 44) | na grade 70 | anel 49/55 | concluídos 229
+        viagem média 72.5 s (máx. 129.9) | espera média 49.2 s (máx. 111.0) | conflitos na tela 0
+156.0 s | criados 300 | na fila 1 (máx. 44) | na grade 70 | anel 44/55 | concluídos 229
+        viagem média 72.5 s (máx. 129.9) | espera média 49.2 s (máx. 111.0) | conflitos na tela 0
+157.0 s | criados 300 | na fila 0 (máx. 44) | na grade 69 | anel 45/55 | concluídos 231
+        viagem média 72.9 s (máx. 129.9) | espera média 49.5 s (máx. 111.0) | conflitos na tela 0
+158.0 s | criados 300 | na fila 0 (máx. 44) | na grade 65 | anel 45/55 | concluídos 235
+        viagem média 73.8 s (máx. 129.9) | espera média 50.6 s (máx. 114.3) | conflitos na tela 0
+159.0 s | criados 300 | na fila 0 (máx. 44) | na grade 61 | anel 46/55 | concluídos 239
+        viagem média 74.6 s (máx. 129.9) | espera média 51.5 s (máx. 114.3) | conflitos na tela 0
+160.0 s | criados 300 | na fila 0 (máx. 44) | na grade 61 | anel 43/55 | concluídos 239
+        viagem média 74.6 s (máx. 129.9) | espera média 51.5 s (máx. 114.3) | conflitos na tela 0
+161.0 s | criados 300 | na fila 0 (máx. 44) | na grade 61 | anel 43/55 | concluídos 239
+        viagem média 74.6 s (máx. 129.9) | espera média 51.5 s (máx. 114.3) | conflitos na tela 0
+162.0 s | criados 300 | na fila 0 (máx. 44) | na grade 60 | anel 42/55 | concluídos 240
+        viagem média 74.8 s (máx. 129.9) | espera média 51.7 s (máx. 116.9) | conflitos na tela 0
+163.0 s | criados 300 | na fila 0 (máx. 44) | na grade 60 | anel 41/55 | concluídos 240
+        viagem média 74.8 s (máx. 129.9) | espera média 51.7 s (máx. 116.9) | conflitos na tela 0
+164.0 s | criados 300 | na fila 0 (máx. 44) | na grade 60 | anel 41/55 | concluídos 240
+        viagem média 74.8 s (máx. 129.9) | espera média 51.7 s (máx. 116.9) | conflitos na tela 0
+165.0 s | criados 300 | na fila 0 (máx. 44) | na grade 59 | anel 40/55 | concluídos 241
+        viagem média 75.1 s (máx. 129.9) | espera média 52.0 s (máx. 116.9) | conflitos na tela 0
+166.0 s | criados 300 | na fila 0 (máx. 44) | na grade 59 | anel 41/55 | concluídos 241
+        viagem média 75.1 s (máx. 129.9) | espera média 52.0 s (máx. 116.9) | conflitos na tela 0
+167.0 s | criados 300 | na fila 0 (máx. 44) | na grade 56 | anel 40/55 | concluídos 244
+        viagem média 75.7 s (máx. 129.9) | espera média 52.5 s (máx. 116.9) | conflitos na tela 0
+168.0 s | criados 300 | na fila 0 (máx. 44) | na grade 56 | anel 39/55 | concluídos 244
+        viagem média 75.7 s (máx. 129.9) | espera média 52.5 s (máx. 116.9) | conflitos na tela 0
+169.0 s | criados 300 | na fila 0 (máx. 44) | na grade 54 | anel 39/55 | concluídos 246
+        viagem média 76.2 s (máx. 143.1) | espera média 52.6 s (máx. 116.9) | conflitos na tela 0
+170.0 s | criados 300 | na fila 0 (máx. 44) | na grade 52 | anel 40/55 | concluídos 248
+        viagem média 76.6 s (máx. 143.1) | espera média 52.9 s (máx. 122.9) | conflitos na tela 0
+171.0 s | criados 300 | na fila 0 (máx. 44) | na grade 51 | anel 38/55 | concluídos 249
+        viagem média 76.9 s (máx. 144.0) | espera média 53.1 s (máx. 122.9) | conflitos na tela 0
+172.0 s | criados 300 | na fila 0 (máx. 44) | na grade 51 | anel 39/55 | concluídos 249
+        viagem média 76.9 s (máx. 144.0) | espera média 53.1 s (máx. 122.9) | conflitos na tela 0
+173.0 s | criados 300 | na fila 0 (máx. 44) | na grade 49 | anel 38/55 | concluídos 251
+        viagem média 77.4 s (máx. 144.0) | espera média 53.4 s (máx. 122.9) | conflitos na tela 0
+174.0 s | criados 300 | na fila 0 (máx. 44) | na grade 44 | anel 35/55 | concluídos 256
+        viagem média 78.5 s (máx. 144.0) | espera média 54.5 s (máx. 123.5) | conflitos na tela 0
+175.0 s | criados 300 | na fila 0 (máx. 44) | na grade 42 | anel 31/55 | concluídos 258
+        viagem média 79.0 s (máx. 144.0) | espera média 55.0 s (máx. 123.5) | conflitos na tela 0
+176.0 s | criados 300 | na fila 0 (máx. 44) | na grade 39 | anel 30/55 | concluídos 261
+        viagem média 79.7 s (máx. 144.0) | espera média 55.7 s (máx. 124.0) | conflitos na tela 0
+177.0 s | criados 300 | na fila 0 (máx. 44) | na grade 37 | anel 29/55 | concluídos 263
+        viagem média 80.1 s (máx. 144.0) | espera média 56.2 s (máx. 126.7) | conflitos na tela 0
+178.0 s | criados 300 | na fila 0 (máx. 44) | na grade 37 | anel 28/55 | concluídos 263
+        viagem média 80.1 s (máx. 144.0) | espera média 56.2 s (máx. 126.7) | conflitos na tela 0
+179.0 s | criados 300 | na fila 0 (máx. 44) | na grade 37 | anel 27/55 | concluídos 263
+        viagem média 80.1 s (máx. 144.0) | espera média 56.2 s (máx. 126.7) | conflitos na tela 0
+180.0 s | criados 300 | na fila 0 (máx. 44) | na grade 36 | anel 27/55 | concluídos 264
+        viagem média 80.4 s (máx. 144.0) | espera média 56.5 s (máx. 126.7) | conflitos na tela 0
+181.0 s | criados 300 | na fila 0 (máx. 44) | na grade 36 | anel 25/55 | concluídos 264
+        viagem média 80.4 s (máx. 144.0) | espera média 56.5 s (máx. 126.7) | conflitos na tela 0
+182.0 s | criados 300 | na fila 0 (máx. 44) | na grade 36 | anel 23/55 | concluídos 264
+        viagem média 80.4 s (máx. 144.0) | espera média 56.5 s (máx. 126.7) | conflitos na tela 0
+183.0 s | criados 300 | na fila 0 (máx. 44) | na grade 33 | anel 23/55 | concluídos 267
+        viagem média 81.2 s (máx. 151.2) | espera média 57.1 s (máx. 133.2) | conflitos na tela 0
+184.0 s | criados 300 | na fila 0 (máx. 44) | na grade 30 | anel 23/55 | concluídos 270
+        viagem média 81.9 s (máx. 151.2) | espera média 57.7 s (máx. 133.2) | conflitos na tela 0
+185.0 s | criados 300 | na fila 0 (máx. 44) | na grade 27 | anel 22/55 | concluídos 273
+        viagem média 82.6 s (máx. 155.9) | espera média 58.5 s (máx. 137.9) | conflitos na tela 0
+186.0 s | criados 300 | na fila 0 (máx. 44) | na grade 24 | anel 21/55 | concluídos 276
+        viagem média 83.3 s (máx. 155.9) | espera média 59.3 s (máx. 137.9) | conflitos na tela 0
+187.0 s | criados 300 | na fila 0 (máx. 44) | na grade 24 | anel 21/55 | concluídos 276
+        viagem média 83.3 s (máx. 155.9) | espera média 59.3 s (máx. 137.9) | conflitos na tela 0
+188.0 s | criados 300 | na fila 0 (máx. 44) | na grade 24 | anel 21/55 | concluídos 276
+        viagem média 83.3 s (máx. 155.9) | espera média 59.3 s (máx. 137.9) | conflitos na tela 0
+189.0 s | criados 300 | na fila 0 (máx. 44) | na grade 23 | anel 21/55 | concluídos 277
+        viagem média 83.6 s (máx. 155.9) | espera média 59.5 s (máx. 137.9) | conflitos na tela 0
+190.0 s | criados 300 | na fila 0 (máx. 44) | na grade 23 | anel 21/55 | concluídos 277
+        viagem média 83.6 s (máx. 155.9) | espera média 59.5 s (máx. 137.9) | conflitos na tela 0
+191.0 s | criados 300 | na fila 0 (máx. 44) | na grade 22 | anel 20/55 | concluídos 278
+        viagem média 83.9 s (máx. 155.9) | espera média 59.6 s (máx. 137.9) | conflitos na tela 0
+192.0 s | criados 300 | na fila 0 (máx. 44) | na grade 21 | anel 18/55 | concluídos 279
+        viagem média 84.1 s (máx. 155.9) | espera média 59.9 s (máx. 137.9) | conflitos na tela 0
+193.0 s | criados 300 | na fila 0 (máx. 44) | na grade 21 | anel 18/55 | concluídos 279
+        viagem média 84.1 s (máx. 155.9) | espera média 59.9 s (máx. 137.9) | conflitos na tela 0
+194.0 s | criados 300 | na fila 0 (máx. 44) | na grade 19 | anel 16/55 | concluídos 281
+        viagem média 84.6 s (máx. 155.9) | espera média 60.4 s (máx. 138.7) | conflitos na tela 0
+195.0 s | criados 300 | na fila 0 (máx. 44) | na grade 19 | anel 15/55 | concluídos 281
+        viagem média 84.6 s (máx. 155.9) | espera média 60.4 s (máx. 138.7) | conflitos na tela 0
+196.0 s | criados 300 | na fila 0 (máx. 44) | na grade 19 | anel 15/55 | concluídos 281
+        viagem média 84.6 s (máx. 155.9) | espera média 60.4 s (máx. 138.7) | conflitos na tela 0
+197.0 s | criados 300 | na fila 0 (máx. 44) | na grade 18 | anel 15/55 | concluídos 282
+        viagem média 84.8 s (máx. 159.6) | espera média 60.7 s (máx. 141.6) | conflitos na tela 0
+198.0 s | criados 300 | na fila 0 (máx. 44) | na grade 18 | anel 15/55 | concluídos 282
+        viagem média 84.8 s (máx. 159.6) | espera média 60.7 s (máx. 141.6) | conflitos na tela 0
+199.0 s | criados 300 | na fila 0 (máx. 44) | na grade 18 | anel 12/55 | concluídos 282
+        viagem média 84.8 s (máx. 159.6) | espera média 60.7 s (máx. 141.6) | conflitos na tela 0
+200.0 s | criados 300 | na fila 0 (máx. 44) | na grade 17 | anel 11/55 | concluídos 283
+        viagem média 85.1 s (máx. 163.6) | espera média 60.9 s (máx. 141.6) | conflitos na tela 0
+201.0 s | criados 300 | na fila 0 (máx. 44) | na grade 15 | anel 11/55 | concluídos 285
+        viagem média 85.6 s (máx. 163.6) | espera média 61.4 s (máx. 141.6) | conflitos na tela 0
+202.0 s | criados 300 | na fila 0 (máx. 44) | na grade 12 | anel 10/55 | concluídos 288
+        viagem média 86.4 s (máx. 163.6) | espera média 62.3 s (máx. 146.0) | conflitos na tela 0
+203.0 s | criados 300 | na fila 0 (máx. 44) | na grade 12 | anel 10/55 | concluídos 288
+        viagem média 86.4 s (máx. 163.6) | espera média 62.3 s (máx. 146.0) | conflitos na tela 0
+204.0 s | criados 300 | na fila 0 (máx. 44) | na grade 12 | anel 7/55 | concluídos 288
+        viagem média 86.4 s (máx. 163.6) | espera média 62.3 s (máx. 146.0) | conflitos na tela 0
+205.0 s | criados 300 | na fila 0 (máx. 44) | na grade 12 | anel 5/55 | concluídos 288
+        viagem média 86.4 s (máx. 163.6) | espera média 62.3 s (máx. 146.0) | conflitos na tela 0
+206.0 s | criados 300 | na fila 0 (máx. 44) | na grade 12 | anel 4/55 | concluídos 288
+        viagem média 86.4 s (máx. 163.6) | espera média 62.3 s (máx. 146.0) | conflitos na tela 0
+207.0 s | criados 300 | na fila 0 (máx. 44) | na grade 12 | anel 4/55 | concluídos 288
+        viagem média 86.4 s (máx. 163.6) | espera média 62.3 s (máx. 146.0) | conflitos na tela 0
+208.0 s | criados 300 | na fila 0 (máx. 44) | na grade 11 | anel 4/55 | concluídos 289
+        viagem média 86.7 s (máx. 164.8) | espera média 62.5 s (máx. 146.0) | conflitos na tela 0
+209.0 s | criados 300 | na fila 0 (máx. 44) | na grade 10 | anel 4/55 | concluídos 290
+        viagem média 87.0 s (máx. 172.0) | espera média 62.7 s (máx. 146.0) | conflitos na tela 0
+210.0 s | criados 300 | na fila 0 (máx. 44) | na grade 7 | anel 4/55 | concluídos 293
+        viagem média 87.8 s (máx. 172.0) | espera média 63.6 s (máx. 155.6) | conflitos na tela 0
+211.0 s | criados 300 | na fila 0 (máx. 44) | na grade 5 | anel 4/55 | concluídos 295
+        viagem média 88.4 s (máx. 172.6) | espera média 64.0 s (máx. 155.6) | conflitos na tela 0
+212.0 s | criados 300 | na fila 0 (máx. 44) | na grade 4 | anel 3/55 | concluídos 296
+        viagem média 88.6 s (máx. 172.6) | espera média 64.2 s (máx. 155.6) | conflitos na tela 0
+213.0 s | criados 300 | na fila 0 (máx. 44) | na grade 4 | anel 2/55 | concluídos 296
+        viagem média 88.6 s (máx. 172.6) | espera média 64.2 s (máx. 155.6) | conflitos na tela 0
+214.0 s | criados 300 | na fila 0 (máx. 44) | na grade 4 | anel 0/55 | concluídos 296
+        viagem média 88.6 s (máx. 172.6) | espera média 64.2 s (máx. 155.6) | conflitos na tela 0
+215.0 s | criados 300 | na fila 0 (máx. 44) | na grade 4 | anel 0/55 | concluídos 296
+        viagem média 88.6 s (máx. 172.6) | espera média 64.2 s (máx. 155.6) | conflitos na tela 0
+216.0 s | criados 300 | na fila 0 (máx. 44) | na grade 4 | anel 0/55 | concluídos 296
+        viagem média 88.6 s (máx. 172.6) | espera média 64.2 s (máx. 155.6) | conflitos na tela 0
+217.0 s | criados 300 | na fila 0 (máx. 44) | na grade 4 | anel 0/55 | concluídos 296
+        viagem média 88.6 s (máx. 172.6) | espera média 64.2 s (máx. 155.6) | conflitos na tela 0
+218.0 s | criados 300 | na fila 0 (máx. 44) | na grade 4 | anel 0/55 | concluídos 296
+        viagem média 88.6 s (máx. 172.6) | espera média 64.2 s (máx. 155.6) | conflitos na tela 0
+219.0 s | criados 300 | na fila 0 (máx. 44) | na grade 4 | anel 0/55 | concluídos 296
+        viagem média 88.6 s (máx. 172.6) | espera média 64.2 s (máx. 155.6) | conflitos na tela 0
+220.0 s | criados 300 | na fila 0 (máx. 44) | na grade 4 | anel 0/55 | concluídos 296
+        viagem média 88.6 s (máx. 172.6) | espera média 64.2 s (máx. 155.6) | conflitos na tela 0
+221.0 s | criados 300 | na fila 0 (máx. 44) | na grade 3 | anel 0/55 | concluídos 297
+        viagem média 89.0 s (máx. 183.5) | espera média 64.4 s (máx. 155.6) | conflitos na tela 0
+222.0 s | criados 300 | na fila 0 (máx. 44) | na grade 1 | anel 0/55 | concluídos 299
+        viagem média 89.6 s (máx. 183.5) | espera média 65.0 s (máx. 165.2) | conflitos na tela 0
+223.0 s | criados 300 | na fila 0 (máx. 44) | na grade 0 | anel 0/55 | concluídos 300
+        viagem média 89.9 s (máx. 183.5) | espera média 65.2 s (máx. 165.2) | conflitos na tela 0
 
-Resumo do cenário heavy: 300 veículos em 225.7 s, vazão de 79.8 veículos/min
-  média  90.91 s | máximo 188.02 s | viagem (criado → saída)
-  média  66.20 s | máximo 169.68 s | espera total
-  média  36.20 s | máximo 116.64 s |   na fila do acesso
-  média   1.36 s | máximo  20.87 s |   para entrar no anel
-  média  28.63 s | máximo  76.00 s |   célula ocupada no trajeto
-  fila máxima por acesso: NORDESTE 24 | NOROESTE 25 | OESTE 44 | SUDOESTE 37 | SUDESTE 38
+Resumo do cenário heavy: 300 veículos em 222.9 s, vazão de 80.7 veículos/min
+  média  89.88 s | máximo 183.53 s | viagem (criado → saída)
+  média  65.17 s | máximo 165.19 s | espera total
+  média  36.32 s | máximo 112.14 s |   na fila do acesso
+  média   1.37 s | máximo  26.24 s |   para entrar no anel
+  média  27.49 s | máximo  96.21 s |   célula ocupada no trajeto
+  média  26.56 s | máximo  55.70 s | dentro do anel (junção → última célula)
+  fila máxima por acesso: NORDESTE 24 | NOROESTE 25 | OESTE 44 | SUDOESTE 37 | SUDESTE 37
 Uma linha por veículo em docs/resultados/heavy.csv

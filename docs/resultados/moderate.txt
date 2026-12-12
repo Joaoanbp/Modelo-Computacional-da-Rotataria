@@ -155,5 +155,6 @@ Resumo do cenário moderate: 74 veículos em 73.3 s, vazão de 60.6 veículos/mi
   média   0.01 s | máximo   0.19 s |   na fila do acesso
   média   0.12 s | máximo   3.26 s |   para entrar no anel
   média   4.31 s | máximo  16.11 s |   célula ocupada no trajeto
+  média  13.05 s | máximo  27.01 s | dentro do anel (junção → última célula)
   fila máxima por acesso: NORDESTE 1 | NOROESTE 1 | OESTE 0 | SUDOESTE 0 | SUDESTE 0
 Uma linha por veículo em docs/resultados/moderate.csv
