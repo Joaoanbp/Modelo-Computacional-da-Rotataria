@@ -27,6 +27,7 @@ Todo arquivo `.c` colocado dentro de `src/` entra no binário automaticamente.
 | `make run` | simula `config/moderate.ini` na janela da raylib |
 | `make run ARGS="--texto config/light.ini"` | simula sem janela, com uma linha de estado por segundo (sem `DISPLAY` o modo texto é automático) |
 | `make run ARGS="config/heavy.ini"` | simula outro cenário; o mapa vem da chave `mapa` |
+| `make run ARGS="--texto --csv heavy.csv config/heavy.ini"` | grava também uma linha por veículo em `heavy.csv` |
 | `make run ARGS="--rotas"` | valida o cenário e o mapa e imprime um percurso mínimo para cada par de entrada e saída |
 | `make run ARGS="--rotas maps/demo.rmap"` | lista os percursos do mapa de demonstração |
 | `make deps` | só baixa e compila a raylib |
@@ -53,7 +54,7 @@ docs/        relatório no modelo SBC
 scripts/     instalação e empacotamento
 ```
 
-A camada `core` carrega o mapa e calcula rotas sem depender da interface. A camada `ui` desenha uma cópia do estado de exibição, sincronizado com um mutex POSIX. A camada `sim` controla a ocupação da via: `road.c` tem um mutex por célula (ter o mutex é estar na célula) e `vehicle.c` roda cada veículo numa thread, andando por *lock coupling*: trava a próxima célula, atualiza o `Frame` e só então solta a anterior. O anel são as células que voltam a si mesmas seguindo a seta principal. Um semáforo contador limita o anel a N−1 veículos (N = células do anel), então sempre sobra uma célula livre e a espera circular nunca se fecha. Quem já circula tem preferência: antes de entrar, o veículo espera esvaziar a célula do anel anterior à junção, olhando com `pthread_mutex_trylock`. `generator.c` é a thread que cria os veículos em entradas, saídas, velocidades e intervalos sorteados com a semente do cenário, até `max_veiculos` ou `duracao_s`.
+A camada `core` carrega o mapa e calcula rotas sem depender da interface. A camada `ui` desenha uma cópia do estado de exibição, sincronizado com um mutex POSIX. A camada `sim` controla a ocupação da via: `road.c` tem um mutex por célula (ter o mutex é estar na célula) e `vehicle.c` roda cada veículo numa thread, andando por *lock coupling*: trava a próxima célula, atualiza o `Frame` e só então solta a anterior. O anel são as células que voltam a si mesmas seguindo a seta principal. Um semáforo contador limita o anel a N−1 veículos (N = células do anel), então sempre sobra uma célula livre e a espera circular nunca se fecha. Quem já circula tem preferência: antes de entrar, o veículo espera esvaziar a célula do anel anterior à junção, olhando com `pthread_mutex_trylock`. `generator.c` é a thread que cria os veículos em entradas, saídas, velocidades e intervalos sorteados com a semente do cenário, até `max_veiculos` ou `duracao_s`. Ao fim, `report.c` imprime o resumo: vazão, viagem e espera (média e máximo), com a espera dividida em fila do acesso, entrada no anel e célula ocupada no trajeto, e a fila máxima de cada acesso. Espera total = viagem − viagem mínima (passos × tempo de um passo). Cada veículo grava os próprios tempos no seu `Vehicle`, sem mutex, e a `main` só os lê depois do `pthread_join`; só as filas, que várias threads alteram ao mesmo tempo, ficam em `stats.c` com um mutex.
 
 ## Como ligar a simulação à janela
 

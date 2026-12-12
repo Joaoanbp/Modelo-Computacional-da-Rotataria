@@ -28,6 +28,9 @@ void road_destroy(Road *road);
 void road_enter(Road *road, Position position);
 void road_leave(Road *road, Position position);
 
+// Entra se a célula estiver livre, sem bloquear
+bool road_try_enter(Road *road, Position position);
+
 // Olha sem bloquear: trava e solta na hora se estiver livre
 bool road_is_free(Road *road, Position position);
 
