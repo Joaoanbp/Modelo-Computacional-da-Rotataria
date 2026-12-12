@@ -2,29 +2,31 @@
 
 Simulador concorrente de uma rotatória sem semáforo, trabalho final de Programação Concorrente (IDP, 2026/2). O enunciado está em `docs/trabalho-pc-2026-02-1.pdf` e a entrega é até 12/12/2026 às 23:55.
 
-Hoje o programa lê um mapa e o desenha numa janela da raylib, com um veículo de exemplo dando voltas no anel. A simulação (threads, rotas, filas, gerador) ainda não foi escrita; o que falta está no [ROADMAP.md](ROADMAP.md).
+O programa lê e valida o [mapa da rotatória escolhida](docs/rotatoria-df.md), calcula os percursos e pode desenhar a grade numa janela da raylib com um veículo de demonstração. A simulação concorrente está detalhada no [ROADMAP.md](ROADMAP.md).
 
 ## Instalação
 
-Funciona em Ubuntu 24.04+, Zorin OS e Arch. Precisa de `g++` 13 ou mais novo (C++20).
+A instalação usa um compilador C17 com POSIX Threads e foi preparada para Ubuntu 24.04+, Zorin OS e Arch.
 
 ```bash
 ./scripts/setup.sh   # instala compilador, gdb, ncurses e as bibliotecas que a raylib usa
 make                 # na primeira vez também baixa e compila a raylib 5.5 em third_party/
 ```
 
-O programa abre uma janela, então precisa de sessão gráfica; sem ela (SSH, por exemplo) a raylib encerra com falha de segmentação.
+Use `--rotas` para listar as rotas no terminal. A demonstração gráfica precisa de uma sessão X11 ou XWayland.
 
 ## Build
 
-Todo `.cpp` colocado dentro de `src/` entra no binário automaticamente, sem mexer no Makefile.
+Todo arquivo `.c` colocado dentro de `src/` entra no binário automaticamente.
 
 | Comando | O que faz |
 |---|---|
 | `make` | compila otimizado em `build/release/rotatoria` |
 | `make debug` | compila com `-g3 -O0` em `build/debug/rotatoria` |
 | `make tsan` | compila com ThreadSanitizer em `build/tsan/rotatoria` |
-| `make run ARGS="maps/demo.rmap"` | compila e executa com os argumentos dados |
+| `make run` | abre a demonstração gráfica com o mapa da rotatória escolhida |
+| `make run ARGS="--rotas"` | valida o mapa e imprime um percurso mínimo para cada par de entrada e saída |
+| `make run ARGS="--rotas maps/demo.rmap"` | lista os percursos do mapa de demonstração |
 | `make deps` | só baixa e compila a raylib |
 | `make package MATRICULAS="111 222 333"` | gera o `.zip` de entrega com o MD5 no nome |
 | `make clean` | apaga `build/` |
@@ -49,37 +51,31 @@ docs/        relatório no modelo SBC
 scripts/     instalação e empacotamento
 ```
 
-A divisão de `src/` é uma sugestão. A ideia é `core` não depender de `sim` nem de `ui`, e `ui` só cuidar do desenho: o mutex do `Frame` protege a tela, e os locks das células ficam em `sim`.
+A camada `core` carrega o mapa e calcula rotas sem depender da interface. A camada `ui` desenha uma cópia do estado de exibição, sincronizado com um mutex POSIX. O controle de ocupação da via pertence à futura simulação em `sim`.
 
 ## Como ligar a simulação à janela
 
-`src/main.cpp` mostra o uso completo:
+`src/main.c` integra o mapa e a interface em três passos.
 
-1. `loadMap("maps/demo.rmap")` devolve um `Map` com a grade, as entradas, as saídas e as bifurcações.
-2. `Window window(map)` abre a janela.
-3. A cada volta do laço, chame `window.draw(frame)`. O `Frame` guarda o tempo, os contadores e os veículos.
+1. `map_load(path, &map, error)` carrega e valida a grade, as entradas, as saídas e as bifurcações.
+2. `map_find_route(&map, entrada, saida, &route)` encontra o percurso pelos índices da entrada e da saída. Libere o resultado com `route_destroy(&route)`.
+3. `frame_init(&frame)` inicializa o estado de exibição e `window_open()` abre a janela. A cada quadro, chame `window_draw(&map, &frame)`.
 
-Para mudar o que aparece na tela, use as funções do `Frame` (`src/ui/frame.hpp`, que não depende da raylib):
+Use as funções de `src/ui/frame.h` para atualizar a exibição.
 
 | Função | Quando chamar |
 |---|---|
-| `frame.add(id, row, col)` | o veículo surgiu numa entrada; soma 1 em "Gerados" |
-| `frame.move(id, row, col)` | o veículo foi para essa célula |
-| `frame.step(id, '>')` | o veículo andou uma célula nesse sentido (`>`, `<`, `^` ou `v`) |
-| `frame.finish(id)` | o veículo chegou na saída; some da tela e soma 1 em "Concluídos" |
-| `frame.setTime(segundos)` | a cada volta do laço, para atualizar o tempo na tela |
-| `frame.find(id)` | devolve uma cópia do veículo, com a linha e a coluna atuais |
+| `frame_add(&frame, id, position)` | o veículo surgiu numa entrada e soma 1 em "Gerados" |
+| `frame_move(&frame, id, position)` | o veículo foi para essa célula |
+| `frame_finish(&frame, id)` | o veículo chegou à saída, some da tela e soma 1 em "Concluídos" |
+| `frame_set_time(&frame, segundos)` | atualiza o tempo na tela |
 
-Chamar `move`, `step`, `finish` ou `find` com um id que não está na tela lança uma exceção. Essas funções só mudam o desenho: não conferem se a célula está livre nem se é pista.
-
-O `Frame` tem um mutex interno, então qualquer thread pode chamar essas funções direto, sem lock por fora. O `window.draw(frame)` tira uma cópia e desenha a partir dela.
-
-Esse mutex protege só a tela. A ocupação das células precisa de locks próprios na simulação. Se for um por célula, chame `move`, `step` ou `finish` antes de liberar a célula antiga. Na ordem contrária, outro veículo pode entrar nela primeiro e a tela mostra dois veículos no mesmo lugar. A raylib só funciona na thread principal.
+`frame_move` e `frame_finish` retornam `false` quando o identificador não está no quadro. As funções do `Frame` protegem o estado de exibição com `pthread_mutex_t`. A simulação terá de controlar a ocupação das células e atualizar a tela antes de disponibilizar a célula antiga a outro veículo. Mantenha as chamadas da raylib na thread principal.
 
 ## Formato dos arquivos
 
-O leitor do mapa está em `src/core/map.cpp`; o do cenário ainda precisa ser escrito.
+O leitor do mapa está em `src/core/map.c`. A leitura de cenários está prevista no roadmap.
 
-Mapa (`maps/demo.rmap`): o desenho fica entre uma linha `grade` e uma linha `fim`, e fora dele linhas começadas por `#` são comentários. No desenho, `.` é fora da via e `> < ^ v` são pista com o sentido permitido. Depois do `fim` vêm `entrada NOME linha coluna`, `saida NOME linha coluna` e `extra linha coluna SENTIDO`, que libera um segundo sentido numa célula de bifurcação (seguir no anel ou sair). Linhas e colunas começam em 0.
+O desenho do mapa fica entre as linhas `grade` e `fim`. Use `#` para comentários, `.` para células fora da via e `> < ^ v` para as células de pista com seus sentidos. Depois de `fim`, declare `entrada NOME linha coluna`, `saida NOME linha coluna` e `extra linha coluna SENTIDO` para indicar um segundo sentido numa bifurcação. As coordenadas começam em 0. O carregamento exige pelo menos 25×25 células e uma rota contínua de cada entrada até cada saída. Cada saída é uma célula terminal.
 
 Cenário (`config/*.ini`): `nome`, `mapa`, `duracao_s`, `max_veiculos`, `intervalo_min_ms`, `intervalo_max_ms`, `velocidade_min`, `velocidade_max` (células por segundo) e `semente`.

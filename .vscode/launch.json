@@ -5,8 +5,8 @@
       "id": "mapa",
       "type": "pickString",
       "description": "Mapa a abrir",
-      "options": ["maps/demo.rmap"],
-      "default": "maps/demo.rmap"
+      "options": ["maps/rotatoria-df.rmap", "maps/demo.rmap"],
+      "default": "maps/rotatoria-df.rmap"
     }
   ],
   "configurations": [
