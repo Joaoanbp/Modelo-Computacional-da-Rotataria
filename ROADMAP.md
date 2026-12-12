@@ -69,7 +69,7 @@ O mínimo é texto ou ncurses; raylib é opcional e não substitui nenhum requis
 A configuração dinâmica (parâmetros lidos de arquivo) é o que permite a nota total da implementação; cenários fixos no código valem no máximo 80%.
 
 - [x] Ajustar `config/light.ini`, `config/moderate.ini` e `config/heavy.ini` ao mapa real.
-- [ ] Rodar os três e guardar as estatísticas.
+- [x] Rodar os três e guardar as estatísticas. Ver [docs/resultados](docs/resultados/README.md).
 - [ ] Interpretar os resultados: onde forma fila, o que sugere intervenção na via.
 
 ## 8. Opcional: múltiplas faixas
