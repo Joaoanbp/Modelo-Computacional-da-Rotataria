@@ -37,6 +37,8 @@ static void *generator_run(void *arg) {
 			.exit = draw(&seed, 0, map->exit_count - 1),
 			.road = generator->road,
 			.frame = generator->frame,
+			.stats = generator->stats,
+			.created_s = clock_now_s(),
 		};
 
 		if (!vehicle_start(vehicle, map)) break;
@@ -56,12 +58,13 @@ static void *generator_run(void *arg) {
 	return NULL;
 }
 
-bool generator_start(Generator *generator, const Map *map, const Scenario *scenario, Road *road, Frame *frame) {
+bool generator_start(Generator *generator, const Map *map, const Scenario *scenario, Road *road, Frame *frame, Stats *stats) {
 	*generator = (Generator){
 		.map = map,
 		.scenario = scenario,
 		.road = road,
 		.frame = frame,
+		.stats = stats,
 		.vehicles = calloc(scenario->max_vehicles, sizeof(Vehicle)),
 	};
 
@@ -91,13 +94,15 @@ void generator_status(Generator *generator, int *created, bool *done) {
 }
 
 void generator_join(Generator *generator) {
-	// Depois deste join o gerador não escreve mais nada: created e vehicles podem ser lidos sem mutex
+	// Depois deste join o gerador não escreve mais nada
 	pthread_join(generator->thread, NULL);
 
 	for (int i = 0; i < generator->created; i++) {
 		vehicle_join(&generator->vehicles[i]);
 	}
+}
 
+void generator_destroy(Generator *generator) {
 	pthread_mutex_destroy(&generator->mutex);
 	free(generator->vehicles);
 }

@@ -1,7 +1,9 @@
 #include "core/map.h"
 #include "core/scenario.h"
 #include "sim/generator.h"
+#include "sim/report.h"
 #include "sim/road.h"
+#include "sim/stats.h"
 #include "ui/window.h"
 
 #include <raylib.h>
@@ -76,7 +78,7 @@ static void show_text(Frame *frame, Generator *generator, const struct timespec 
 	} while (!done || data.finished < created);
 }
 
-static bool run_simulation(const Map *map, const Scenario *scenario, bool with_window) {
+static bool run_simulation(const Map *map, const Scenario *scenario, bool with_window, const char *csv_path) {
 	// Road tem um mutex por célula possível (100x100), grande demais para a pilha
 	Road *road = malloc(sizeof *road);
 	if (!road) return false;
@@ -97,12 +99,15 @@ static bool run_simulation(const Map *map, const Scenario *scenario, bool with_w
 
 	Frame frame;
 	frame_init(&frame);
+	Stats stats;
+	stats_init(&stats);
 	struct timespec start;
 	clock_gettime(CLOCK_MONOTONIC, &start);
+	const double start_s = start.tv_sec + start.tv_nsec / 1e9; // mesmo relógio de clock_now_s
 
 	Generator generator;
-	const bool started = generator_start(&generator, map, scenario, road, &frame);
-	if (started) {
+	bool ok = generator_start(&generator, map, scenario, road, &frame, &stats);
+	if (ok) {
 		if (with_window) {
 			show_window(map, &frame, &start);
 			// Fechar a janela para o gerador; os veículos que já existem terminam o percurso
@@ -111,20 +116,28 @@ static bool run_simulation(const Map *map, const Scenario *scenario, bool with_w
 			show_text(&frame, &generator, &start);
 		}
 
+		// Depois deste join nenhuma thread escreve mais: o resumo lê tudo sem mutex
 		generator_join(&generator);
-		const Snapshot data = frame_snapshot(&frame);
-		printf("Fim: %d veículos concluídos em %.1f s\n", data.finished, elapsed_s(&start));
+		report_print(scenario, map, &stats, generator.vehicles, generator.created, start_s);
+		if (csv_path) {
+			ok = report_write_csv(csv_path, map, generator.vehicles, generator.created, start_s);
+			if (ok) printf("Uma linha por veículo em %s\n", csv_path);
+		}
+
+		generator_destroy(&generator);
 	}
 
+	stats_destroy(&stats);
 	frame_destroy(&frame);
 	road_destroy(road);
 	free(road);
-	return started;
+	return ok;
 }
 
 int main(int argc, char *argv[]) {
 	bool only_routes = false;
 	bool text_only = false;
+	const char *csv_path = NULL;
 	const char *path = "config/moderate.ini";
 
 	for (int i = 1; i < argc; i++) {
@@ -132,6 +145,9 @@ int main(int argc, char *argv[]) {
 			only_routes = true;
 		} else if (strcmp(argv[i], "--texto") == 0) {
 			text_only = true;
+		} else if (strcmp(argv[i], "--csv") == 0 && i + 1 < argc) {
+			i++;
+			csv_path = argv[i];
 		} else {
 			path = argv[i];
 		}
@@ -161,7 +177,7 @@ int main(int argc, char *argv[]) {
 
 	// Sem tela (WSL, SSH) a raylib fecha o programa com erro, então cai no modo texto
 	const bool with_window = !text_only && getenv("DISPLAY");
-	if (!run_simulation(&map, &scenario, with_window)) {
+	if (!run_simulation(&map, &scenario, with_window, csv_path)) {
 		fprintf(stderr, "Erro: não foi possível iniciar a simulação\n");
 		return 1;
 	}

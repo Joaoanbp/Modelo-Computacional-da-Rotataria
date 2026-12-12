@@ -46,11 +46,11 @@ Pronto quando: o cenário roda do início ao fim só com o arquivo de configura�
 
 ## 5. Estatísticas
 
-- [ ] Veículos gerados, na grade e concluídos.
-- [ ] Tempo de viagem e tempo de espera, médio e máximo.
-- [ ] Tamanho das filas de entrada.
-- [ ] Proteger os contadores, já que todas as threads escrevem neles.
-- [ ] Imprimir o resumo ao final.
+- [x] Veículos gerados, na grade e concluídos.
+- [x] Tempo de viagem e tempo de espera, médio e máximo.
+- [x] Tamanho das filas de entrada.
+- [x] Proteger os contadores, já que todas as threads escrevem neles.
+- [x] Imprimir o resumo ao final.
 
 ## 6. Interface
 

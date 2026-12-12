@@ -14,9 +14,16 @@ static void *vehicle_run(void *arg) {
 	Vehicle *vehicle = arg;
 	const Position *path = vehicle->route.positions;
 	const int step_ms = 1000 / vehicle->speed;
+	vehicle->min_trip_s = vehicle->route.length * step_ms / 1000.0;
 
-	// Espera a célula de entrada ficar livre: é a fila do acesso
-	road_enter(vehicle->road, path[0]);
+	// Célula de entrada ocupada: entra na fila do acesso e espera ela ficar livre
+	if (!road_try_enter(vehicle->road, path[0])) {
+		stats_queue_join(vehicle->stats, vehicle->entry);
+		road_enter(vehicle->road, path[0]);
+		stats_queue_leave(vehicle->stats, vehicle->entry);
+	}
+
+	vehicle->entered_s = clock_now_s();
 	vehicle->position = path[0];
 	frame_add(vehicle->frame, vehicle->id, path[0]);
 
@@ -26,6 +33,8 @@ static void *vehicle_run(void *arg) {
 		const bool goes_to_ring = road_in_ring(vehicle->road, path[i]);
 
 		if (!was_in_ring && goes_to_ring) {
+			const double ring_wait_start = clock_now_s();
+
 			// Primeiro a vaga, que pode demorar, depois a célula: quem dorme no sem_wait não segura célula do anel
 			road_take_ring_slot(vehicle->road);
 
@@ -34,6 +43,8 @@ static void *vehicle_run(void *arg) {
 			while (!road_is_free(vehicle->road, previous)) {
 				sleep_ms(ENTRY_CHECK_MS);
 			}
+
+			vehicle->ring_wait_s = clock_now_s() - ring_wait_start;
 		}
 
 		// Lock coupling: trava a próxima célula antes de soltar a atual, então o veículo nunca fica sem célula
@@ -51,6 +62,7 @@ static void *vehicle_run(void *arg) {
 
 	sleep_ms(step_ms);
 	frame_finish(vehicle->frame, vehicle->id);
+	vehicle->finished_s = clock_now_s();
 	road_leave(vehicle->road, vehicle->position);
 	return NULL;
 }

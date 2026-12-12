@@ -61,6 +61,10 @@ void road_leave(Road *road, Position position) {
 	pthread_mutex_unlock(&road->cells[position.row][position.col]);
 }
 
+bool road_try_enter(Road *road, Position position) {
+	return pthread_mutex_trylock(&road->cells[position.row][position.col]) == 0;
+}
+
 bool road_is_free(Road *road, Position position) {
 	pthread_mutex_t *cell = &road->cells[position.row][position.col];
 	if (pthread_mutex_trylock(cell) != 0) return false;
