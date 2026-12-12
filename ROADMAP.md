@@ -6,14 +6,14 @@ A ordem abaixo segue a dica do enunciado (seção 6.8): primeiro um veículo sem
 
 ## 1. Mapa e leitura de arquivos (sem threads)
 
-- [ ] Desenhar a rotatória escolhida numa grade de no mínimo 25×25 em `maps/`, de faixa única.
+- [x] Desenhar a [rotatória escolhida](docs/rotatoria-df.md) numa grade de no mínimo 25×25 em `maps/`, de faixa única.
 - [x] Ler o arquivo `.rmap`: células de pista, sentido permitido, entradas e saídas.
 - [x] Validar o mapa: linhas do mesmo tamanho, entradas e saídas sobre pista.
-- [ ] Validar que os caminhos entre entradas e saídas são contínuos.
+- [x] Validar que os caminhos entre entradas e saídas são contínuos.
 - [ ] Ler o cenário `.ini` e recusar valores inválidos com mensagem clara.
-- [ ] Calcular o percurso de uma entrada até uma saída respeitando os sentidos.
+- [x] Calcular o percurso de uma entrada até uma saída respeitando os sentidos.
 
-Pronto quando: o programa carrega o mapa e imprime a rota de cada entrada para cada saída.
+`make run ARGS="--rotas"` carrega o mapa e imprime o percurso de cada entrada para cada saída.
 
 ## 2. Um veículo, uma thread só
 
