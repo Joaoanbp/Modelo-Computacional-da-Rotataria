@@ -14,7 +14,7 @@ static bool is_direction(char letter) {
 }
 
 // Anda uma célula na direção da seta
-static Position advance(Position position, char direction) {
+Position map_next(Position position, char direction) {
 	switch (direction) {
 		case '>': position.col++; break;
 		case '<': position.col--; break;
@@ -154,7 +154,7 @@ static bool validate_map(const Map *map) {
 			if (cell->is_exit && cell->extra) return fail("bifurcação em cima de uma saída");
 			if (cell->is_exit || cell->direction == '.') continue;
 
-			if (!is_road(map, advance(position, cell->direction)) || !is_road(map, advance(position, cell->extra))) {
+			if (!is_road(map, map_next(position, cell->direction)) || !is_road(map, map_next(position, cell->extra))) {
 				fprintf(stderr, "Erro no mapa: a seta em (%d,%d) aponta para fora da pista\n", row, col);
 				return false;
 			}
@@ -209,7 +209,7 @@ bool map_find_route(const Map *map, int entry, int exit, Route *route) {
 
 		const char directions[] = {cell->direction, cell->extra};
 		for (int j = 0; j < 2; j++) {
-			const Position next = advance(current, directions[j]);
+			const Position next = map_next(current, directions[j]);
 			if (!is_road(map, next) || distance[next.row][next.col] > 0) continue;
 
 			previous[next.row][next.col] = current;
