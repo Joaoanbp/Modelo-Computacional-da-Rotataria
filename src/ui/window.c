@@ -71,29 +71,34 @@ static void draw_vehicles(const Map *map, const Snapshot *data) {
 	}
 }
 
-static void draw_panel(const Map *map, const Snapshot *data) {
+static void draw_panel(const Map *map, const Snapshot *data, const StatsView *stats) {
 	const float x = map->cols * CELL + 20;
 	DrawText("Rotatória", x, 20, 30, BLACK);
 	DrawText(TextFormat("Tempo: %.1f s", data->seconds), x, 80, 20, BLACK);
 	DrawText(TextFormat("Gerados: %d", data->generated), x, 110, 20, BLACK);
 	DrawText(TextFormat("Na grade: %d", data->vehicle_count), x, 140, 20, BLACK);
 	DrawText(TextFormat("Concluídos: %d", data->finished), x, 170, 20, BLACK);
+	DrawText(TextFormat("Na fila: %d (máx. %d)", stats->queue_total, stats->queue_max), x, 200, 20, BLACK);
+	DrawText(TextFormat("Anel: %d/%d vagas", stats->ring_used, stats->ring_slots), x, 230, 20, BLACK);
+	DrawText(TextFormat("Viagem média: %.1f s", stats->trip_mean), x, 260, 20, BLACK);
+	DrawText(TextFormat("Espera média: %.1f s", stats->wait_mean), x, 290, 20, BLACK);
+	DrawText(TextFormat("Espera máxima: %.1f s", stats->wait_max), x, 320, 20, BLACK);
 
-	DrawRectangle(x, 230, 20, 20, DARKGREEN);
-	DrawText("Entrada", x + 30, 230, 20, BLACK);
-	DrawRectangle(x, 260, 20, 20, MAROON);
-	DrawText("Saída", x + 30, 260, 20, BLACK);
-	DrawPoly((Vector2){x + 10, 300}, 3, 10, 0, ORANGE);
-	DrawText("Bifurcação", x + 30, 290, 20, BLACK);
+	DrawRectangle(x, 380, 20, 20, DARKGREEN);
+	DrawText("Entrada", x + 30, 380, 20, BLACK);
+	DrawRectangle(x, 410, 20, 20, MAROON);
+	DrawText("Saída", x + 30, 410, 20, BLACK);
+	DrawPoly((Vector2){x + 10, 450}, 3, 10, 0, ORANGE);
+	DrawText("Bifurcação", x + 30, 440, 20, BLACK);
 
-	DrawRectangleRounded((Rectangle){x, 320, 20, 20}, 0.4f, 8, GOLD);
-	draw_centered("1", (Vector2){x + 10, 330}, 15, BLACK);
-	DrawText("Veículo (ID)", x + 30, 320, 20, BLACK);
+	DrawRectangleRounded((Rectangle){x, 470, 20, 20}, 0.4f, 8, GOLD);
+	draw_centered("1", (Vector2){x + 10, 480}, 15, BLACK);
+	DrawText("Veículo (ID)", x + 30, 470, 20, BLACK);
 
-	DrawText("ESC para sair", x, 380, 20, DARKGRAY);
+	DrawText("ESC para sair", x, 530, 20, DARKGRAY);
 }
 
-void window_draw(const Map *map, Frame *frame) {
+void window_draw(const Map *map, Frame *frame, const StatsView *stats) {
 	const Snapshot data = frame_snapshot(frame);
 
 	// Ajusta o desenho ao tamanho da janela, sem cortar
@@ -106,7 +111,7 @@ void window_draw(const Map *map, Frame *frame) {
 	BeginMode2D(camera);
 	draw_map(map);
 	draw_vehicles(map, &data);
-	draw_panel(map, &data);
+	draw_panel(map, &data, stats);
 	EndMode2D();
 	EndDrawing();
 }

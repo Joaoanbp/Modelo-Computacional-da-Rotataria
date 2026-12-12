@@ -19,7 +19,7 @@ A ordem abaixo segue a dica do enunciado (seção 6.8): primeiro um veículo sem
 
 - [x] Estrutura do veículo: identificador, velocidade, posição atual, entrada e saída.
 - [x] Mover o veículo célula a célula pela rota, só entre células adjacentes e permitidas.
-- [ ] Mostrar a grade em texto simples a cada passo.
+- [x] Mostrar a grade em texto simples a cada passo.
 
 Pronto quando: um veículo entra, percorre a rota e sai, visível na tela.
 
@@ -58,9 +58,9 @@ O mínimo é texto ou ncurses; raylib é opcional e não substitui nenhum requis
 
 - [x] Grade com as pistas e os sentidos de circulação.
 - [x] Células de entrada (verde) e de saída (vermelho).
-- [ ] Posição e identificador de cada veículo.
-- [ ] Tempo de execução e estatísticas.
-- [ ] Leitura sincronizada do estado: a tela nunca pode mostrar dois veículos na mesma célula.
+- [x] Posição e identificador de cada veículo.
+- [x] Tempo de execução e estatísticas.
+- [x] Leitura sincronizada do estado: a tela nunca pode mostrar dois veículos na mesma célula.
 - [ ] Opcional: interface ncurses.
 - [x] Opcional: interface gráfica com raylib.
 
