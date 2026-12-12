@@ -1,4 +1,5 @@
 #include "core/map.h"
+#include "core/scenario.h"
 #include "ui/window.h"
 
 #include <raylib.h>
@@ -23,6 +24,18 @@ static void print_routes(const Map *map) {
 			route_destroy(&route);
 		}
 	}
+}
+
+static void print_scenario(const Scenario *scenario) {
+	printf("Cenário %s: mapa %s, %d s, até %d veículos, um a cada %d a %d ms, %d a %d células/s, semente %d\n",
+		scenario->name, scenario->map_path, scenario->duration_s, scenario->max_vehicles,
+		scenario->interval_min_ms, scenario->interval_max_ms, scenario->speed_min, scenario->speed_max, scenario->seed);
+}
+
+static bool ends_with(const char *text, const char *suffix) {
+	const size_t length = strlen(text);
+	const size_t suffix_length = strlen(suffix);
+	return length >= suffix_length && strcmp(text + length - suffix_length, suffix) == 0;
 }
 
 // Um veículo de exemplo, andando uma célula a cada 0,25 s
@@ -70,8 +83,16 @@ static bool show_demo(const Map *map) {
 
 int main(int argc, char *argv[]) {
 	const bool only_routes = argc > 1 && strcmp(argv[1], "--rotas") == 0;
-	const int map_index = only_routes ? 2 : 1;
-	const char *path = argc > map_index ? argv[map_index] : "maps/rotatoria-df.rmap";
+	const int path_index = only_routes ? 2 : 1;
+	const char *path = argc > path_index ? argv[path_index] : "config/moderate.ini";
+
+	// Um cenário (.ini) já diz qual mapa usar; um .rmap abre só o mapa
+	Scenario scenario;
+	if (ends_with(path, ".ini")) {
+		if (!scenario_load(path, &scenario)) return 1;
+		print_scenario(&scenario);
+		path = scenario.map_path;
+	}
 
 	Map map;
 	if (!map_load(path, &map)) return 1;

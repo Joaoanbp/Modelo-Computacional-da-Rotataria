@@ -10,7 +10,7 @@ A ordem abaixo segue a dica do enunciado (seção 6.8): primeiro um veículo sem
 - [x] Ler o arquivo `.rmap`: células de pista, sentido permitido, entradas e saídas.
 - [x] Validar o mapa: linhas do mesmo tamanho, entradas e saídas sobre pista.
 - [x] Validar que os caminhos entre entradas e saídas são contínuos.
-- [ ] Ler o cenário `.ini` e recusar valores inválidos com mensagem clara.
+- [x] Ler o cenário `.ini` e recusar valores inválidos com mensagem clara.
 - [x] Calcular o percurso de uma entrada até uma saída respeitando os sentidos.
 
 `make run ARGS="--rotas"` carrega o mapa e imprime o percurso de cada entrada para cada saída.
@@ -68,7 +68,7 @@ O mínimo é texto ou ncurses; raylib é opcional e não substitui nenhum requis
 
 A configuração dinâmica (parâmetros lidos de arquivo) é o que permite a nota total da implementação; cenários fixos no código valem no máximo 80%.
 
-- [ ] Ajustar `config/light.ini`, `config/moderate.ini` e `config/heavy.ini` ao mapa real.
+- [x] Ajustar `config/light.ini`, `config/moderate.ini` e `config/heavy.ini` ao mapa real.
 - [ ] Rodar os três e guardar as estatísticas.
 - [ ] Interpretar os resultados: onde forma fila, o que sugere intervenção na via.
 
