@@ -1,0 +1,254 @@
+% Relatório do Trabalho Prático de Programação Concorrente (IDP, 2026/2), no modelo de artigos da SBC.
+% Compilar nesta pasta: latexmk -pdf relatorio.tex
+% RASCUNHO para revisão. Marcas "REVISAR" = trecho que depende de confirmação do grupo.
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{graphicx,url}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{tikz}
+
+\sloppy
+
+\title{Simulação concorrente de uma rotatória do Distrito Federal\\com POSIX Threads}
+
+\author{Ivanilson Gadioli Silva\inst{1}, João Antônio Barbosa Pereira\inst{1},\\
+  Matheus Nilton Biolowons\inst{1}}
+
+\address{Ciência da Computação -- Universidade IDP\\
+  Brasília -- DF -- Brasil}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  This paper describes a concurrent simulator of a single-lane roundabout in
+  Cidade Estrutural (DF), written in C with POSIX Threads. Each vehicle is a
+  thread, each cell of the road has its own mutex, and a counting semaphore
+  keeps one ring cell always free, which prevents circular wait. Three
+  scenarios show that the roundabout saturates at about 80 vehicles per minute.
+\end{abstract}
+
+\begin{resumo}
+  Este artigo descreve um simulador concorrente de uma rotatória de faixa
+  única na Cidade Estrutural (DF), escrito em C com POSIX Threads. Cada
+  veículo é uma thread, cada célula da pista tem um mutex próprio e um
+  semáforo contador mantém sempre uma célula do anel livre, o que impede a
+  espera circular. Três cenários mostram que a rotatória satura em torno de
+  80 veículos por minuto.
+\end{resumo}
+
+\section{Rotatória escolhida}
+
+A rotatória fica no cruzamento da Avenida Central com quatro ruas da Cidade
+Estrutural (SCIA), com centro em $-15{,}782800$, $-47{,}999291$
+(\url{https://maps.google.com/?q=-15.782800,-47.999291}). Ela foi escolhida
+por atender aos requisitos do trabalho, conferidos nos dados do
+OpenStreetMap \cite{osm:26}: o anel tem uma faixa, não há semáforo num raio
+de 150~m, e há cinco acessos, todos de mão dupla. A grade tem $33 \times 33$
+células, norte para cima e circulação anti-horária, e preserva a ordem em
+que os acessos chegam ao anel (Figura~\ref{fig:rotatoria}). Cada acesso tem
+uma célula de entrada (verde) e uma de saída (vermelha), e o anel tem
+$N = 56$ células. A grade não preserva a escala: o anel real é bem menor. A
+rota de cada par entrada--saída é o menor caminho por busca em largura,
+respeitando os sentidos.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \node[anchor=south west,inner sep=0] (osm) {\includegraphics[width=.44\textwidth]{../rotatoria-df-osm.png}};
+  \begin{scope}[x={(osm.south east)},y={(osm.north west)},
+      every node/.style={fill=white,fill opacity=.85,text opacity=1,inner sep=1pt,font=\sffamily\bfseries\footnotesize}]
+    \node at (0.42,0.78) {NO};
+    \node at (0.62,0.67) {NE};
+    \node at (0.67,0.42) {SE};
+    \node at (0.44,0.31) {SO};
+    \node at (0.31,0.64) {O};
+    \draw[red,very thick,fill=none,fill opacity=0] (0.5,0.505) circle[radius=0.07];
+  \end{scope}
+\end{tikzpicture}\hfill
+\input{figura-grade.tex}
+\caption{A rotatória (círculo) no OpenStreetMap e na grade do modelo.}
+\label{fig:rotatoria}
+\end{figure}
+
+\section{Organização das threads}
+
+O programa usa a biblioteca POSIX Threads \cite{posix:17} e tem três tipos de thread. A \textbf{thread principal} carrega o
+cenário e o mapa, roda a interface (janela da raylib, que só pode rodar
+nela, ou grade em texto com cores ANSI redesenhada 4 vezes por segundo) e, no
+fim, faz \texttt{pthread\_join} de todas as outras. A \textbf{thread do
+gerador} cria os veículos. Cada \textbf{veículo} é uma thread com
+identificador, velocidade (células por segundo), posição, entrada, saída e
+rota; ela anda célula a célula, dormindo $1/v$ segundos entre os passos.
+A Figura~\ref{fig:interface} mostra a janela no cenário heavy: posição e
+identificador de cada veículo, tempo e estatísticas ao vivo.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.5\textwidth]{interface.png}
+\caption{Interface gráfica no cenário heavy, aos 5,8~s.}
+\label{fig:interface}
+\end{figure}
+
+\section{Recursos compartilhados e seções críticas}
+
+A Tabela~\ref{tab:recursos} resume o estado compartilhado. A decisão central
+é que \textbf{ter o mutex de uma célula significa ocupar a célula}: o veículo
+o mantém travado enquanto está nela, e quem quer entrar dorme no
+\texttt{pthread\_mutex\_lock}, sem gastar CPU. Como o mutex só pode ser
+destravado pela thread que o travou, cada veículo libera apenas as próprias
+células. Os tempos de cada veículo não precisam de proteção: cada thread
+escreve só na própria estrutura, e a thread principal só os lê depois do
+\texttt{pthread\_join}, que garante a visibilidade do que foi escrito.
+
+\begin{table}[ht]
+\centering
+\caption{Recursos compartilhados e proteção.}
+\label{tab:recursos}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Recurso & Quem acessa & Proteção \\
+\midrule
+Cada célula da pista & veículos & um mutex por célula \\
+Vagas do anel & veículos, interface & semáforo contador ($N-1$) \\
+Quadro da interface (posições, ids) & veículos, interface & mutex \\
+Filas e estatísticas ao vivo & veículos, interface & mutex \\
+Estado do gerador (criados, fim, parar) & gerador, principal & mutex \\
+Tempos de cada veículo & a própria thread & nenhuma; leitura após o \textit{join} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Mecanismos de sincronização}
+
+\textbf{Movimento.} Para ir da célula $A$ para $B$, o veículo trava $B$,
+atualiza o quadro da interface e só então solta $A$ (\textit{lock coupling}).
+Na ordem inversa haveria um instante em que o veículo não ocupa célula
+nenhuma e outro poderia tomar $A$. Os mutexes são sempre travados na ordem
+célula $\rightarrow$ quadro e célula $\rightarrow$ estatísticas, e a interface
+só trava o quadro e as estatísticas; sem ciclo entre eles, não há
+\textit{deadlock} entre células e interface. Atualizar o quadro antes de soltar
+$A$ garante que a tela nunca mostra dois veículos na mesma célula; o modo
+texto confere isso a cada quadro e registrou zero conflitos.
+
+\textbf{Anel cheio.} Com $N$ veículos no anel, cada um segura sua célula
+(posse e espera) e espera a da frente, formando um ciclo (espera circular):
+duas das quatro condições de \textit{deadlock} \cite{coffman:71,tanenbaum:16}. O ciclo é
+quebrado por um semáforo contador iniciado em $N-1 = 55$: com uma célula
+sempre livre, o veículo atrás dela sempre avança. O \texttt{sem\_wait} é feito
+\textbf{antes} de travar a primeira célula do anel, ainda no acesso, que
+nenhum veículo do anel usa; o \texttt{sem\_post}, depois de soltar a última.
+Na ordem inversa o veículo dormiria dentro do anel ocupando uma célula sem
+ter sido contado. Duas faixas não resolveriam o problema, só o adiariam.
+
+\textbf{Preferência.} Quem já circula tem preferência. Antes de entrar, o
+veículo espia a célula do anel \textbf{anterior} à junção com
+\texttt{pthread\_mutex\_trylock} (e a solta na hora) e, se estiver ocupada,
+dorme 50~ms e tenta de novo. Olhar só a junção não basta: ela pode estar
+livre com um veículo prestes a entrar nela. A preferência é de melhor
+esforço, pois entre a espiada e o \texttt{lock} um veículo do anel pode
+chegar, mas a segurança não depende dela.
+
+\textbf{Limites.} O \texttt{pthread\_mutex} não garante ordem de chegada, então
+a fila de um acesso não é FIFO, e com o anel sempre ocupado um veículo pode
+esperar muito no acesso (inanição). O ThreadSanitizer não acusou nenhuma
+condição de corrida nos três cenários.
+
+\section{Geração de veículos e cenários}
+
+O gerador sorteia entrada, saída, velocidade e intervalo até o próximo
+veículo de forma uniforme, com \texttt{rand\_r} e a semente do cenário, e
+para ao atingir o limite de veículos ou a duração. Os cenários são lidos de
+arquivos \texttt{.ini}, que o programa valida antes de rodar
+(Tabela~\ref{tab:cenarios}).
+
+\begin{table}[ht]
+\centering
+\caption{Cenários (velocidade em células por segundo).}
+\label{tab:cenarios}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Cenário & Duração & Máx. de veículos & Intervalo (ms) & Velocidade & Semente \\
+\midrule
+light    & 30 s & 20  & 1000--2000 & 3--5 & 42 \\
+moderate & 45 s & 80  & 300--900   & 2--6 & 7 \\
+heavy    & 60 s & 300 & 50--250    & 1--4 & 2026 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Resultados e interpretação}
+
+A espera de um veículo é a viagem (da criação à saída) menos a viagem
+mínima, isto é, o atraso em relação ao próprio fluxo livre. Ela se divide em
+fila no acesso, entrada no anel e célula ocupada no trajeto. O tempo no anel
+vai da célula de junção até a última célula do anel
+(Tabela~\ref{tab:resultados}).
+
+\begin{table}[ht]
+\centering
+\caption{Resultados (médias; fila máxima no pior acesso).}
+\label{tab:resultados}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & & Vazão & & \multicolumn{3}{c}{Espera} & No & Fila \\
+\cmidrule(lr){5-7}
+Cenário & Veíc. & (/min) & Viagem & Total & Fila & Anel & anel & máx. \\
+\midrule
+light    & 20  & 25,1 & 13,6 s & 0,7 s  & 0,0 s  & 0,0 s & 8,8 s  & 0 \\
+moderate & 74  & 60,6 & 19,1 s & 4,4 s  & 0,0 s  & 0,1 s & 13,1 s & 1 \\
+heavy    & 300 & 80,7 & 89,9 s & 65,2 s & 36,3 s & 1,4 s & 26,6 s & 44 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% REVISAR (Ivan): interpretação em palavras próprias
+No \textbf{heavy}, as chegadas (cerca de 400 por minuto enquanto o gerador
+roda) superam muito a vazão de cerca de 80 por minuto, e a rotatória satura:
+a fila média de quem chegou nos primeiros 20~s foi de 6,6~s, e de quem chegou
+entre 40 e 60~s, de 84,1~s. Os acessos Oeste e Sudoeste tiveram as maiores
+filas médias (45~s). Entrar no anel custa pouco (1,4~s), mas ele fica lento: o
+tempo dentro dele passa de 8,8~s no light para 26,6~s no heavy. O atraso está
+na fila dos acessos e nas células ocupadas do trajeto.
+
+A velocidade pouco decide a viagem: os veículos com velocidade 4 levaram em
+média 87,2~s, e os com velocidade 1, 98,8~s. Sem ultrapassagem na faixa
+única, o veículo rápido alcança o lento e anda no ritmo dele (pelotão); por
+isso a espera do rápido é maior (75~s contra 49~s), já que sua viagem mínima
+é quatro vezes menor. Como intervenção, uma segunda faixa permitiria
+ultrapassar, e um controle de acesso nos ramais Oeste e Sudoeste reduziria
+as maiores filas. A semente repete a sequência de veículos, mas a ordem em
+que as threads obtêm as células depende do escalonador: o heavy durou entre
+223 e 237~s em cinco execuções.
+
+\section{Compilação e execução no Ubuntu 24.04}
+
+\begin{footnotesize}
+\begin{verbatim}
+./scripts/setup.sh    # dependências via apt
+make                  # 1a vez: baixa e compila a raylib 5.5 (internet)
+./build/release/rotatoria config/moderate.ini          # interface gráfica
+./build/release/rotatoria --terminal config/moderate.ini  # interface no terminal
+./build/release/rotatoria --terminal --csv m.csv config/moderate.ini
+make tsan && setarch -R ./build/tsan/rotatoria --terminal config/light.ini
+\end{verbatim}
+\end{footnotesize}
+
+Sem \texttt{DISPLAY}, o modo texto é usado automaticamente. Ao fim, o programa
+imprime o resumo da Tabela~\ref{tab:resultados}; \texttt{--csv} grava uma
+linha por veículo. As saídas dos três cenários estão em
+\texttt{docs/resultados/}.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}
