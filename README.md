@@ -24,8 +24,9 @@ Todo arquivo `.c` colocado dentro de `src/` entra no binário automaticamente.
 | `make` | compila otimizado em `build/release/rotatoria` |
 | `make debug` | compila com `-g3 -O0` em `build/debug/rotatoria` |
 | `make tsan` | compila com ThreadSanitizer em `build/tsan/rotatoria` |
-| `make run` | abre a demonstração gráfica com o mapa da rotatória escolhida |
-| `make run ARGS="--rotas"` | valida o mapa e imprime um percurso mínimo para cada par de entrada e saída |
+| `make run` | lê `config/moderate.ini` e abre a demonstração gráfica com o mapa dele |
+| `make run ARGS="config/heavy.ini"` | lê outro cenário; o mapa vem da chave `mapa` |
+| `make run ARGS="--rotas"` | valida o cenário e o mapa e imprime um percurso mínimo para cada par de entrada e saída |
 | `make run ARGS="--rotas maps/demo.rmap"` | lista os percursos do mapa de demonstração |
 | `make deps` | só baixa e compila a raylib |
 | `make package MATRICULAS="111 222 333"` | gera o `.zip` de entrega com o MD5 no nome |
@@ -74,8 +75,8 @@ Use as funções de `src/ui/frame.h` para atualizar a exibição.
 
 ## Formato dos arquivos
 
-O leitor do mapa está em `src/core/map.c`. A leitura de cenários está prevista no roadmap.
+O leitor do mapa está em `src/core/map.c` e o de cenários em `src/core/scenario.c`. O programa recebe um cenário (`.ini`) ou um mapa (`.rmap`); sem argumento, usa `config/moderate.ini`.
 
 O desenho do mapa fica entre as linhas `grade` e `fim`. Use `#` para comentários, `.` para células fora da via e `> < ^ v` para as células de pista com seus sentidos. Depois de `fim`, declare `entrada NOME linha coluna`, `saida NOME linha coluna` e `extra linha coluna SENTIDO` para indicar um segundo sentido numa bifurcação. As coordenadas começam em 0. O carregamento exige de 25×25 a 100×100 células (`MAP_MAX`) e uma rota contínua de cada entrada até cada saída. Cada saída é uma célula terminal.
 
-Cenário (`config/*.ini`): `nome`, `mapa`, `duracao_s`, `max_veiculos`, `intervalo_min_ms`, `intervalo_max_ms`, `velocidade_min`, `velocidade_max` (células por segundo) e `semente`.
+Cenário (`config/*.ini`): uma linha `chave = valor` para cada uma das chaves `nome`, `mapa`, `duracao_s`, `max_veiculos`, `intervalo_min_ms`, `intervalo_max_ms`, `velocidade_min`, `velocidade_max` (células por segundo) e `semente`. Todas são obrigatórias e, tirando `nome` e `mapa`, são inteiras. Linhas que começam com `#` são comentários. O programa recusa chave desconhecida ou repetida, valor vazio ou não inteiro, duração, veículos, intervalo ou velocidade menores que 1, mínimo maior que o máximo e semente negativa, e mostra a linha do erro.
