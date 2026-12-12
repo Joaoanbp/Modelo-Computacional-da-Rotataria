@@ -4,11 +4,11 @@ set -euo pipefail
 
 if command -v apt-get >/dev/null; then
     sudo apt-get update
-    sudo apt-get install -y build-essential gdb git pkg-config zip libncurses-dev \
+    sudo apt-get install -y build-essential gdb git zip \
         libasound2-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev \
         libglu1-mesa-dev libxcursor-dev libxinerama-dev libwayland-dev libxkbcommon-dev
 elif command -v pacman >/dev/null; then
-    sudo pacman -S --needed base-devel gdb git pkgconf zip ncurses \
+    sudo pacman -S --needed base-devel gdb git zip \
         alsa-lib libx11 libxrandr libxi mesa glu libxcursor libxinerama wayland libxkbcommon
 else
     echo "Gerenciador de pacotes não reconhecido (esperado apt ou pacman)." >&2

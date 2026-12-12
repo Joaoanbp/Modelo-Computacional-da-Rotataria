@@ -6,43 +6,39 @@
 
 #include <pthread.h>
 
-// Estado que muda enquanto a simulação roda e que várias threads alteram.
-// Os tempos de cada veículo não moram aqui: cada thread escreve só no próprio Vehicle
+// Números que várias threads alteram ao mesmo tempo
 typedef struct {
-	pthread_mutex_t mutex; // protege tudo abaixo
-	int queue[ACCESS_MAX];     // veículos esperando a célula de cada entrada agora
-	int max_queue[ACCESS_MAX]; // o maior valor que queue já teve
+	pthread_mutex_t mutex;
+	int queue[ACCESS_MAX];     // veículos esperando em cada entrada
+	int max_queue[ACCESS_MAX]; // maior fila que cada entrada já teve
 
-	// Veículos que já saíram, para as estatísticas ao vivo
+	// Só dos veículos que já saíram
 	int finished;
 	double trip_sum, trip_max;
 	double wait_sum, wait_max;
 } Stats;
 
-// O que a interface mostra, copiado de uma vez sob o mutex
+// Cópia dos números para mostrar na tela
 typedef struct {
-	int queue_total; // somando os acessos, agora
-	int queue_max;   // a maior fila que um único acesso já teve; não é o máximo de queue_total
+	int queue_total; // soma de todas as entradas
+	int queue_max;   // maior fila que uma única entrada já teve
 	int finished;
 	double trip_mean, trip_max;
 	double wait_mean, wait_max;
-	int ring_used; // vagas do anel reservadas agora
+	int ring_used; // vagas do anel em uso
 	int ring_slots;
 } StatsView;
 
 void stats_init(Stats *stats);
 void stats_destroy(Stats *stats);
 
-// Chamadas pelo veículo antes e depois de conseguir a célula de entrada
+// Antes e depois de esperar a célula de entrada
 void stats_queue_join(Stats *stats, int entry);
 void stats_queue_leave(Stats *stats, int entry);
 
-// Chamada pelo veículo ao sair da grade
+// Quando o veículo sai do mapa
 void stats_finish(Stats *stats, double trip_s, double wait_s);
 
 StatsView stats_view(Stats *stats, Road *road);
-
-// Segundos de um relógio que só anda para frente (CLOCK_MONOTONIC)
-double clock_now_s(void);
 
 #endif

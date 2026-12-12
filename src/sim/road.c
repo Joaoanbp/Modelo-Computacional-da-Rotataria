@@ -1,6 +1,6 @@
 #include "sim/road.h"
 
-// Segue a seta principal (nunca a da bifurcação) e vê se volta ao ponto de partida
+// Segue as setas, sem pegar as bifurcações, e vê se volta para o mesmo lugar
 static bool returns_to_itself(const Map *map, Position start) {
 	Position position = start;
 	for (int step = 0; step < map->rows * map->cols; step++) {
@@ -26,7 +26,7 @@ bool road_init(Road *road, const Map *map) {
 		}
 	}
 
-	// A célula seguinte de cada célula do anel aponta de volta para ela
+	// Guarda quem vem antes de cada célula do anel
 	for (int row = 0; row < map->rows; row++) {
 		for (int col = 0; col < map->cols; col++) {
 			if (!road->in_ring[row][col]) continue;
@@ -38,7 +38,6 @@ bool road_init(Road *road, const Map *map) {
 
 	if (road->ring_size < 2) return false;
 
-	// 0: compartilhado entre as threads deste processo
 	sem_init(&road->ring_slots, 0, road->ring_size - 1);
 	return true;
 }

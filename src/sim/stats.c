@@ -1,7 +1,5 @@
 #include "sim/stats.h"
 
-#include <time.h>
-
 void stats_init(Stats *stats) {
 	*stats = (Stats){0};
 	pthread_mutex_init(&stats->mutex, NULL);
@@ -55,15 +53,9 @@ StatsView stats_view(Stats *stats, Road *road) {
 	view.wait_max = stats->wait_max;
 	pthread_mutex_unlock(&stats->mutex);
 
-	// O semáforo tem a própria sincronização: sem_getvalue lê as vagas livres agora
+	// O valor do semáforo é quantas vagas estão livres
 	int free_slots;
 	sem_getvalue(&road->ring_slots, &free_slots);
 	view.ring_used = view.ring_slots - free_slots;
 	return view;
-}
-
-double clock_now_s(void) {
-	struct timespec now;
-	clock_gettime(CLOCK_MONOTONIC, &now);
-	return now.tv_sec + now.tv_nsec / 1e9;
 }

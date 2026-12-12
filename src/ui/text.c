@@ -4,9 +4,9 @@
 #include <string.h>
 
 #define RESET "\033[0m"
-#define CLEAR "\033[H\033[J" // cursor no canto e apaga a tela
+#define CLEAR "\033[H\033[J" // apaga a tela
 
-// id do veículo em cada célula, 0 se vazia. Só a thread principal usa
+// Id do veículo em cada célula, 0 se estiver vazia
 static int grid[MAP_MAX][MAP_MAX];
 
 static int fill_grid(const Snapshot *data) {
@@ -26,7 +26,7 @@ int text_count_conflicts(const Snapshot *data) {
 	return fill_grid(data);
 }
 
-// Cada célula ocupa 3 colunas do terminal, para caber o id. Fundo: pista cinza, entrada verde, saída vermelha
+// Cada célula ocupa 3 letras, para caber o id
 static void print_cell(const Cell *cell, int id) {
 	if (cell->direction == '.') {
 		printf("   ");
@@ -35,8 +35,7 @@ static void print_cell(const Cell *cell, int id) {
 
 	const char *background = cell->is_entry ? "42" : cell->is_exit ? "41" : "100";
 	if (id) {
-		// As mesmas 4 cores da janela (GOLD, SKYBLUE, PINK, BEIGE), na paleta de 256 cores do terminal.
-		// Na janela a entrada e a saída viram borda; aqui o id fica verde ou vermelho
+		// Mesmas cores da janela, na entrada e na saída o id fica verde ou vermelho
 		static const int colors[] = {220, 117, 218, 223};
 		const char *text = cell->is_entry ? "32" : cell->is_exit ? "31" : "30";
 		printf("\033[48;5;%d;1;%sm%3d" RESET, colors[id % 4], text, id % 1000);
@@ -60,7 +59,7 @@ void text_draw(const Map *map, const char *name, const Snapshot *data, const Sta
 	printf("\n\033[100m   " RESET " pista  \033[42m   " RESET " entrada  \033[41m   " RESET " saída  \033[48;5;220;1;30m 12" RESET " veículo (id)  > < ^ v sentido\n\n");
 	text_line(data, stats, created, conflicts);
 
-	// A saída do terminal é guardada em bloco: manda a tela inteira de uma vez, sem piscar
+	// Manda a tela inteira de uma vez, para não piscar
 	fflush(stdout);
 }
 

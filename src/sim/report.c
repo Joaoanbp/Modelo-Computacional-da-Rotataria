@@ -12,12 +12,12 @@ static void add(Summary *summary, double value) {
 	if (value > summary->max) summary->max = value;
 }
 
-// O nome vai no fim: o printf alinha por bytes, e letra acentuada ocupa mais de um
+// O nome fica no final porque os acentos atrapalham o alinhamento do printf
 static void print_line(const char *name, Summary summary, int count) {
 	printf("  média %6.2f s | máximo %6.2f s | %s\n", summary.sum / count, summary.max, name);
 }
 
-// Espera total = o que a viagem levou além do mínimo; o que não foi fila nem anel foi célula ocupada no trajeto
+// Tudo que a viagem demorou além do mínimo
 static double total_wait_s(const Vehicle *vehicle) {
 	const double wait = (vehicle->finished_s - vehicle->created_s) - vehicle->min_trip_s;
 	return wait > 0 ? wait : 0;

@@ -1,153 +1,106 @@
 #include "core/scenario.h"
 
-#include <ctype.h>
-#include <errno.h>
-#include <limits.h>
-#include <stdarg.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-// Mesma ordem das chaves em KEYS
-enum {
-	KEY_NAME,
-	KEY_MAP,
-	KEY_DURATION,
-	KEY_MAX_VEHICLES,
-	KEY_INTERVAL_MIN,
-	KEY_INTERVAL_MAX,
-	KEY_SPEED_MIN,
-	KEY_SPEED_MAX,
-	KEY_SEED,
-	KEY_COUNT
-};
-
-static const char *const KEYS[KEY_COUNT] = {
-	"nome", "mapa", "duracao_s", "max_veiculos", "intervalo_min_ms",
-	"intervalo_max_ms", "velocidade_min", "velocidade_max", "semente",
-};
-
-// line 0 quando o erro não é de uma linha específica
-static bool fail(const char *path, int line, const char *format, ...) {
-	fprintf(stderr, "Erro no cenário %s", path);
-	if (line > 0) fprintf(stderr, ", linha %d", line);
-	fprintf(stderr, ": ");
-
-	va_list args;
-	va_start(args, format);
-	vfprintf(stderr, format, args);
-	va_end(args);
-
-	fprintf(stderr, "\n");
+static bool fail(const char *message) {
+	fprintf(stderr, "Erro no cenário: %s\n", message);
 	return false;
 }
 
-// Tira os espaços do começo e do fim
-static char *trim(char *text) {
-	while (isspace((unsigned char)*text)) text++;
-
-	char *end = text + strlen(text);
-	while (end > text && isspace((unsigned char)end[-1])) end--;
-	*end = '\0';
-	return text;
-}
-
-// Recusa sobra depois do número: "12x" e "1.5" não passam
-static bool parse_int(const char *text, int *value) {
-	char *end;
-	errno = 0;
-	const long number = strtol(text, &end, 10);
-	if (end == text || *end != '\0' || errno == ERANGE) return false;
-	if (number < INT_MIN || number > INT_MAX) return false;
-
-	*value = (int)number;
-	return true;
-}
-
-static bool copy_text(char *target, size_t size, const char *text) {
-	if (strlen(text) >= size) return false;
-	strcpy(target, text);
-	return true;
-}
-
-// Lê uma linha "chave = valor". Devolve NULL se deu certo, senão o motivo
-static const char *read_pair(Scenario *scenario, bool seen[KEY_COUNT], char *text) {
-	char *equals = strchr(text, '=');
-	if (!equals) return "esperado \"chave = valor\"";
-
-	*equals = '\0';
-	const char *key = trim(text);
-	const char *value = trim(equals + 1);
-
-	int index = 0;
-	while (index < KEY_COUNT && strcmp(KEYS[index], key) != 0) index++;
-
-	if (index == KEY_COUNT) return "chave desconhecida";
-	if (seen[index]) return "chave repetida";
-	if (*value == '\0') return "valor vazio";
-	seen[index] = true;
-
-	if (index == KEY_NAME) {
-		return copy_text(scenario->name, sizeof scenario->name, value) ? NULL : "nome longo demais";
-	}
-
-	if (index == KEY_MAP) {
-		return copy_text(scenario->map_path, sizeof scenario->map_path, value) ? NULL : "caminho do mapa longo demais";
-	}
-
-	// Da duração em diante, todas as chaves são números inteiros, na ordem do enum
-	int *numbers[] = {
-		&scenario->duration_s, &scenario->max_vehicles, &scenario->interval_min_ms,
-		&scenario->interval_max_ms, &scenario->speed_min, &scenario->speed_max, &scenario->seed,
-	};
-
-	return parse_int(value, numbers[index - KEY_DURATION]) ? NULL : "o valor precisa ser um número inteiro";
-}
-
-// Confere os valores entre si, depois que todas as chaves foram lidas
-static const char *validate(const Scenario *scenario) {
-	if (scenario->duration_s <= 0) return "duracao_s precisa ser maior que 0";
-	if (scenario->max_vehicles <= 0) return "max_veiculos precisa ser maior que 0";
-	if (scenario->interval_min_ms <= 0) return "intervalo_min_ms precisa ser maior que 0";
-	if (scenario->interval_min_ms > scenario->interval_max_ms) return "intervalo_min_ms maior que intervalo_max_ms";
-	if (scenario->speed_min <= 0) return "velocidade_min precisa ser maior que 0";
-	if (scenario->speed_min > scenario->speed_max) return "velocidade_min maior que velocidade_max";
-	if (scenario->seed < 0) return "semente não pode ser negativa";
+// Devolve NULL se a chave não existir
+static int *find_number(Scenario *scenario, const char *key) {
+	if (strcmp(key, "duracao_s") == 0) return &scenario->duration_s;
+	if (strcmp(key, "max_veiculos") == 0) return &scenario->max_vehicles;
+	if (strcmp(key, "intervalo_min_ms") == 0) return &scenario->interval_min_ms;
+	if (strcmp(key, "intervalo_max_ms") == 0) return &scenario->interval_max_ms;
+	if (strcmp(key, "velocidade_min") == 0) return &scenario->speed_min;
+	if (strcmp(key, "velocidade_max") == 0) return &scenario->speed_max;
+	if (strcmp(key, "semente") == 0) return &scenario->seed;
 	return NULL;
+}
+
+static bool set_text(char *target, int size, const char *value) {
+	if (target[0] != '\0') return fail("chave repetida");
+	if ((int)strlen(value) >= size) return fail("texto longo demais");
+
+	strcpy(target, value);
+	return true;
+}
+
+static bool set_number(int *target, const char *value) {
+	if (*target != -1) return fail("chave repetida");
+
+	// O caractere extra recusa "12x" e "1.5", e 9 dígitos sempre cabem num int
+	int number;
+	char extra;
+	if (strlen(value) > 9 || sscanf(value, "%d%c", &number, &extra) != 1 || number < 0) {
+		return fail("o valor precisa ser um número inteiro, sem sinal e com até 9 dígitos");
+	}
+
+	*target = number;
+	return true;
+}
+
+// Lê uma linha "chave = valor"
+static bool read_line(Scenario *scenario, const char *line) {
+	char key[32] = "";
+	char value[256];
+	char extra;
+	const int count = sscanf(line, " %31[^ =\t\r\n] = %255s %c", key, value, &extra);
+
+	// Linha vazia ou comentário
+	if (count == EOF || key[0] == '#') return true;
+	if (count != 2) return fail("esperado chave = valor, sem espaços no valor");
+
+	if (strcmp(key, "nome") == 0) return set_text(scenario->name, sizeof(scenario->name), value);
+	if (strcmp(key, "mapa") == 0) return set_text(scenario->map_path, sizeof(scenario->map_path), value);
+
+	int *number = find_number(scenario, key);
+	return number ? set_number(number, value) : fail("chave desconhecida");
+}
+
+// Uma chave que faltou continua em -1, então cai nas mesmas mensagens
+static bool validate(const Scenario *scenario) {
+	if (scenario->name[0] == '\0') return fail("falta a chave nome");
+	if (scenario->map_path[0] == '\0') return fail("falta a chave mapa");
+	if (scenario->duration_s < 1) return fail("duracao_s faltando ou menor que 1");
+	if (scenario->max_vehicles < 1) return fail("max_veiculos faltando ou menor que 1");
+	if (scenario->interval_min_ms < 1) return fail("intervalo_min_ms faltando ou menor que 1");
+	if (scenario->interval_max_ms < scenario->interval_min_ms) return fail("intervalo_max_ms faltando ou menor que intervalo_min_ms");
+	if (scenario->speed_min < 1) return fail("velocidade_min faltando ou menor que 1");
+	if (scenario->speed_max < scenario->speed_min) return fail("velocidade_max faltando ou menor que velocidade_min");
+	if (scenario->seed < 0) return fail("falta a chave semente");
+	return true;
 }
 
 bool scenario_load(const char *path, Scenario *scenario) {
 	FILE *file = fopen(path, "r");
-	if (!file) return fail(path, 0, "não foi possível abrir o arquivo");
+	if (!file) return fail("não foi possível abrir o arquivo");
 
-	*scenario = (Scenario){0};
-	bool seen[KEY_COUNT] = {false};
-	char buffer[512];
-	int line = 0;
+	*scenario = (Scenario){
+		.duration_s = -1,
+		.max_vehicles = -1,
+		.interval_min_ms = -1,
+		.interval_max_ms = -1,
+		.speed_min = -1,
+		.speed_max = -1,
+		.seed = -1,
+	};
 
-	while (fgets(buffer, sizeof buffer, file)) {
-		line++;
-		if (!strchr(buffer, '\n') && !feof(file)) {
-			fclose(file);
-			return fail(path, line, "linha longa demais");
-		}
-
-		char *text = trim(buffer);
-		if (*text == '\0' || *text == '#') continue;
-
-		const char *error = read_pair(scenario, seen, text);
-		if (error) {
-			fclose(file);
-			return fail(path, line, "%s", error);
-		}
+	char line[512];
+	int number = 0;
+	bool ok = true;
+	while (ok && fgets(line, sizeof(line), file)) {
+		number++;
+		ok = read_line(scenario, line);
 	}
 
 	fclose(file);
-
-	for (int i = 0; i < KEY_COUNT; i++) {
-		if (!seen[i]) return fail(path, 0, "falta a chave %s", KEYS[i]);
+	if (!ok) {
+		fprintf(stderr, "O erro está em %s, linha %d\n", path, number);
+		return false;
 	}
 
-	const char *error = validate(scenario);
-	return error ? fail(path, 0, "%s", error) : true;
+	return validate(scenario);
 }

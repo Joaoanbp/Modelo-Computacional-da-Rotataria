@@ -1,3 +1,4 @@
+#include "core/clock.h"
 #include "core/map.h"
 #include "core/scenario.h"
 #include "sim/generator.h"
@@ -11,8 +12,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <time.h>
 #include <unistd.h>
+
+typedef struct {
+	const Map *map;
+	const Scenario *scenario;
+	Road road;
+	Frame frame;
+	Stats stats;
+	Generator generator;
+	double start_s;
+} Simulation;
 
 static void print_routes(const Map *map) {
 	printf("Grade %dx%d | %d entradas | %d saídas\n", map->rows, map->cols, map->entry_count, map->exit_count);
@@ -45,28 +55,24 @@ static bool ends_with(const char *text, const char *suffix) {
 	return length >= suffix_length && strcmp(text + length - suffix_length, suffix) == 0;
 }
 
-static double elapsed_s(const struct timespec *start) {
-	struct timespec now;
-	clock_gettime(CLOCK_MONOTONIC, &now);
-	return (now.tv_sec - start->tv_sec) + (now.tv_nsec - start->tv_nsec) / 1e9;
-}
-
-// Interface da janela. A raylib só pode rodar na thread principal
-static void show_window(const Map *map, Frame *frame, Stats *stats, Road *road, const struct timespec *start) {
+static void show_window(Simulation *simulation) {
 	while (!WindowShouldClose()) {
-		frame_set_time(frame, elapsed_s(start));
-		const StatsView view = stats_view(stats, road);
-		window_draw(map, frame, &view);
+		int created;
+		bool done;
+		generator_status(&simulation->generator, &created, &done);
+		frame_set_time(&simulation->frame, clock_now_s() - simulation->start_s);
+
+		const StatsView view = stats_view(&simulation->stats, &simulation->road);
+		window_draw(simulation->map, &simulation->frame, &view, created);
 	}
 
 	CloseWindow();
 }
 
-// Interface no terminal até o gerador acabar e todos os veículos saírem.
-// No terminal redesenha a grade 4 vezes por segundo; num arquivo, uma linha de estado por segundo
-static void show_text(const Map *map, const Scenario *scenario, Frame *frame, Generator *generator, Stats *stats, Road *road, const struct timespec *start) {
+// Mostra a simulação no terminal até todos os veículos saírem
+static void show_text(Simulation *simulation) {
+	// Num arquivo, escreve só os números, uma vez por segundo
 	const bool terminal = isatty(STDOUT_FILENO);
-	const struct timespec pause = terminal ? (struct timespec){0, 250000000L} : (struct timespec){1, 0};
 	if (terminal) setvbuf(stdout, NULL, _IOFBF, 1 << 16);
 
 	Snapshot data;
@@ -75,76 +81,68 @@ static void show_text(const Map *map, const Scenario *scenario, Frame *frame, Ge
 	int conflicts = 0;
 
 	do {
-		nanosleep(&pause, NULL);
-		frame_set_time(frame, elapsed_s(start));
-		data = frame_snapshot(frame);
-		const StatsView view = stats_view(stats, road);
-		generator_status(generator, &created, &done);
+		sleep_ms(terminal ? 250 : 1000);
+		frame_set_time(&simulation->frame, clock_now_s() - simulation->start_s);
+		data = frame_snapshot(&simulation->frame);
 		conflicts += text_count_conflicts(&data);
+		generator_status(&simulation->generator, &created, &done);
 
+		const StatsView view = stats_view(&simulation->stats, &simulation->road);
 		if (terminal) {
-			text_draw(map, scenario->name, &data, &view, created, conflicts);
+			text_draw(simulation->map, simulation->scenario->name, &data, &view, created, conflicts);
 		} else {
 			text_line(&data, &view, created, conflicts);
 		}
 	} while (!done || data.finished < created);
+}
 
-	if (terminal) setvbuf(stdout, NULL, _IOLBF, 0);
+static bool show_report(const Simulation *simulation, const char *csv_path) {
+	const Generator *generator = &simulation->generator;
+	report_print(simulation->scenario, simulation->map, &simulation->stats, generator->vehicles, generator->created, simulation->start_s);
+	if (!csv_path) return true;
+	if (!report_write_csv(csv_path, simulation->map, generator->vehicles, generator->created, simulation->start_s)) return false;
+
+	printf("Uma linha por veículo em %s\n", csv_path);
+	return true;
 }
 
 static bool run_simulation(const Map *map, const Scenario *scenario, bool with_window, const char *csv_path) {
-	// Road tem um mutex por célula possível (100x100), grande demais para a pilha
-	Road *road = malloc(sizeof *road);
-	if (!road) return false;
-
-	if (!road_init(road, map)) {
+	Simulation simulation = {.map = map, .scenario = scenario};
+	if (!road_init(&simulation.road, map)) {
 		fprintf(stderr, "Erro: o mapa não tem anel\n");
-		free(road);
 		return false;
 	}
 
-	printf("Anel com %d células: no máximo %d veículos dentro dele\n", road->ring_size, road->ring_size - 1);
+	const int ring_size = simulation.road.ring_size;
+	printf("Anel com %d células: no máximo %d veículos dentro dele\n", ring_size, ring_size - 1);
 
+	// A raylib não pode ser usada nas threads, deve ficar na Main Thread
 	if (with_window && !window_open()) {
-		road_destroy(road);
-		free(road);
+		road_destroy(&simulation.road);
 		return false;
 	}
 
-	Frame frame;
-	frame_init(&frame);
-	Stats stats;
-	stats_init(&stats);
-	struct timespec start;
-	clock_gettime(CLOCK_MONOTONIC, &start);
-	const double start_s = start.tv_sec + start.tv_nsec / 1e9; // mesmo relógio de clock_now_s
+	frame_init(&simulation.frame);
+	stats_init(&simulation.stats);
+	simulation.start_s = clock_now_s();
 
-	Generator generator;
-	bool ok = generator_start(&generator, map, scenario, road, &frame, &stats);
+	bool ok = generator_start(&simulation.generator, map, scenario, &simulation.road, &simulation.frame, &simulation.stats);
 	if (ok) {
 		if (with_window) {
-			show_window(map, &frame, &stats, road, &start);
-			// Fechar a janela para o gerador; os veículos que já existem terminam o percurso
-			generator_stop(&generator);
-		} else {
-			show_text(map, scenario, &frame, &generator, &stats, road, &start);
+			show_window(&simulation);
+			generator_stop(&simulation.generator);
+			printf("Janela fechada, esperando os veículos que já existem terminarem\n");
 		}
 
-		// Depois deste join nenhuma thread escreve mais: o resumo lê tudo sem mutex
-		generator_join(&generator);
-		report_print(scenario, map, &stats, generator.vehicles, generator.created, start_s);
-		if (csv_path) {
-			ok = report_write_csv(csv_path, map, generator.vehicles, generator.created, start_s);
-			if (ok) printf("Uma linha por veículo em %s\n", csv_path);
-		}
-
-		generator_destroy(&generator);
+		show_text(&simulation);
+		generator_join(&simulation.generator);
+		ok = show_report(&simulation, csv_path);
+		generator_destroy(&simulation.generator);
 	}
 
-	stats_destroy(&stats);
-	frame_destroy(&frame);
-	road_destroy(road);
-	free(road);
+	stats_destroy(&simulation.stats);
+	frame_destroy(&simulation.frame);
+	road_destroy(&simulation.road);
 	return ok;
 }
 
@@ -170,7 +168,7 @@ int main(int argc, char *argv[]) {
 		}
 	}
 
-	// Um cenário (.ini) já diz qual mapa usar; um .rmap abre só o mapa
+	// O cenário (.ini) já diz qual mapa usar
 	Scenario scenario;
 	const bool has_scenario = ends_with(path, ".ini");
 	if (has_scenario) {
@@ -188,11 +186,11 @@ int main(int argc, char *argv[]) {
 	}
 
 	if (!has_scenario) {
-		fprintf(stderr, "Erro: a simulação precisa de um cenário (.ini); com um .rmap use --rotas\n");
+		fprintf(stderr, "Erro: a simulação precisa de um cenário (.ini), com um .rmap use --rotas\n");
 		return 1;
 	}
 
-	// Sem tela (WSL, SSH) a raylib fecha o programa com erro, então cai no modo terminal
+	// Sem tela a raylib fecha o programa com erro, então usa o terminal
 	const bool with_window = !terminal_only && getenv("DISPLAY");
 	if (!run_simulation(&map, &scenario, with_window, csv_path)) {
 		fprintf(stderr, "Erro: não foi possível iniciar a simulação\n");

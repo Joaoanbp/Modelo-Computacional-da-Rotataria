@@ -8,7 +8,7 @@ typedef struct {
 	char name[32];
 	char map_path[256];
 	int duration_s;
-	int max_vehicles;    // total de veículos gerados no cenário
+	int max_vehicles;
 	int interval_min_ms; // intervalo entre dois veículos gerados
 	int interval_max_ms;
 	int speed_min; // células por segundo
@@ -16,7 +16,7 @@ typedef struct {
 	int seed;
 } Scenario;
 
-// Todas as chaves são obrigatórias. Se algo estiver errado, mostra o motivo e a linha no terminal e retorna false
+// Todas as chaves são obrigatórias, mostra o motivo no terminal se algo estiver errado
 bool scenario_load(const char *path, Scenario *scenario);
 
 #endif
