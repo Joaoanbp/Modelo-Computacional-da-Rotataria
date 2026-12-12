@@ -14,7 +14,6 @@ typedef struct {
 
 typedef struct {
 	double seconds;
-	int generated;
 	int finished;
 	int vehicle_count;
 	VehicleView vehicles[VEHICLES_MAX];

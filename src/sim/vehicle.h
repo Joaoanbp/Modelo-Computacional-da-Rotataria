@@ -8,24 +8,25 @@
 
 #include <pthread.h>
 
-// Um veículo = uma thread
+// Cada veículo é uma thread, e só ela altera os próprios dados depois de criada
 typedef struct {
 	int id;
 	int speed; // células por segundo
 	int entry; // índice em map->entries
 	int exit;  // índice em map->exits
-	Position position; // só a thread do próprio veículo escreve; os outros leem o Frame
+	Position position;
 	Route route;
 
-	// Tempos em segundos de clock_now_s. O gerador escreve created_s antes de criar a thread;
-	// o resto só a thread do veículo escreve, e a main lê depois do join
+	// Horários de clock_now_s, a main só lê depois do join
 	double created_s;
-	double entered_s;  // conseguiu a célula de entrada
-	double finished_s; // saiu da grade
-	double ring_wait_s; // esperando vaga e preferência para entrar no anel
-	double min_trip_s;  // a viagem sem nenhuma espera: passos x tempo de um passo
-	double ring_entered_s; // conseguiu a célula de junção
-	double ring_left_s;    // soltou a última célula do anel
+	double entered_s; // conseguiu a célula de entrada
+	double ring_entered_s;
+	double ring_left_s;
+	double finished_s;
+
+	// Durações
+	double ring_wait_s; // espera para entrar no anel
+	double min_trip_s;  // viagem sem nenhuma espera
 
 	// Compartilhados com as outras threads
 	Road *road;
@@ -35,7 +36,7 @@ typedef struct {
 	pthread_t thread;
 } Vehicle;
 
-// Calcula a rota e cria a thread. Devolve false se não conseguir
+// Calcula a rota e cria a thread
 bool vehicle_start(Vehicle *vehicle, const Map *map);
 
 // Espera a thread terminar e libera a rota

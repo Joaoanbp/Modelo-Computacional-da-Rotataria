@@ -1,13 +1,52 @@
 #include "sim/vehicle.h"
+#include "core/clock.h"
 
-#include <time.h>
+// De quanto em quanto tempo quem espera para entrar olha o anel de novo
+#define RING_CHECK_MS 50
 
-// De quanto em quanto tempo quem espera na entrada olha de novo o anel
-#define ENTRY_CHECK_MS 50
+static void enter_road(Vehicle *vehicle, Position entry) {
+	if (!road_try_enter(vehicle->road, entry)) {
+		stats_queue_join(vehicle->stats, vehicle->entry);
+		road_enter(vehicle->road, entry);
+		stats_queue_leave(vehicle->stats, vehicle->entry);
+	}
 
-static void sleep_ms(int ms) {
-	const struct timespec time = {ms / 1000, (ms % 1000) * 1000000L};
-	nanosleep(&time, NULL);
+	vehicle->entered_s = clock_now_s();
+	vehicle->position = entry;
+	frame_add(vehicle->frame, vehicle->id, entry);
+}
+
+// Espera uma vaga no anel e dá preferência para quem já está circulando
+static void wait_for_ring(Vehicle *vehicle, Position junction) {
+	const double start_s = clock_now_s();
+	road_take_ring_slot(vehicle->road);
+
+	const Position previous = vehicle->road->previous[junction.row][junction.col];
+	while (!road_is_free(vehicle->road, previous)) {
+		sleep_ms(RING_CHECK_MS);
+	}
+
+	vehicle->ring_wait_s = clock_now_s() - start_s;
+}
+
+// Trava a próxima célula antes de soltar a atual, então o veículo nunca fica sem lugar
+static void move_to(Vehicle *vehicle, Position next) {
+	const Position current = vehicle->position;
+	road_enter(vehicle->road, next);
+
+	// A tela muda antes de soltar a célula, senão mostraria dois veículos no mesmo lugar
+	frame_move(vehicle->frame, vehicle->id, next);
+	vehicle->position = next;
+	road_leave(vehicle->road, current);
+}
+
+static void leave_road(Vehicle *vehicle) {
+	frame_finish(vehicle->frame, vehicle->id);
+	vehicle->finished_s = clock_now_s();
+
+	const double trip_s = vehicle->finished_s - vehicle->created_s;
+	stats_finish(vehicle->stats, trip_s, trip_s - vehicle->min_trip_s);
+	road_leave(vehicle->road, vehicle->position);
 }
 
 static void *vehicle_run(void *arg) {
@@ -16,60 +55,29 @@ static void *vehicle_run(void *arg) {
 	const int step_ms = 1000 / vehicle->speed;
 	vehicle->min_trip_s = vehicle->route.length * step_ms / 1000.0;
 
-	// Célula de entrada ocupada: entra na fila do acesso e espera ela ficar livre
-	if (!road_try_enter(vehicle->road, path[0])) {
-		stats_queue_join(vehicle->stats, vehicle->entry);
-		road_enter(vehicle->road, path[0]);
-		stats_queue_leave(vehicle->stats, vehicle->entry);
-	}
-
-	vehicle->entered_s = clock_now_s();
-	vehicle->position = path[0];
-	frame_add(vehicle->frame, vehicle->id, path[0]);
+	enter_road(vehicle, path[0]);
+	sleep_ms(step_ms);
 
 	for (int i = 1; i < vehicle->route.length; i++) {
-		sleep_ms(step_ms);
 		const bool was_in_ring = road_in_ring(vehicle->road, path[i - 1]);
 		const bool goes_to_ring = road_in_ring(vehicle->road, path[i]);
 
 		if (!was_in_ring && goes_to_ring) {
-			const double ring_wait_start = clock_now_s();
-
-			// Primeiro a vaga, que pode demorar, depois a célula: quem dorme no sem_wait não segura célula do anel
-			road_take_ring_slot(vehicle->road);
-
-			// Preferência de quem já circula: espera esvaziar a célula do anel anterior à junção
-			const Position previous = vehicle->road->previous[path[i].row][path[i].col];
-			while (!road_is_free(vehicle->road, previous)) {
-				sleep_ms(ENTRY_CHECK_MS);
-			}
-
-			vehicle->ring_wait_s = clock_now_s() - ring_wait_start;
-		}
-
-		// Lock coupling: trava a próxima célula antes de soltar a atual, então o veículo nunca fica sem célula
-		road_enter(vehicle->road, path[i]);
-		if (!was_in_ring && goes_to_ring) vehicle->ring_entered_s = clock_now_s();
-
-		// A tela muda antes de soltar a célula antiga, então nunca mostra dois veículos na mesma célula.
-		// Ordem fixa: célula e depois Frame, nunca o contrário
-		frame_move(vehicle->frame, vehicle->id, path[i]);
-		road_leave(vehicle->road, path[i - 1]);
-		vehicle->position = path[i];
-
-		// Já soltou a última célula do anel: devolve a vaga
-		if (was_in_ring && !goes_to_ring) {
+			wait_for_ring(vehicle, path[i]);
+			move_to(vehicle, path[i]);
+			vehicle->ring_entered_s = clock_now_s();
+		} else if (was_in_ring && !goes_to_ring) {
+			move_to(vehicle, path[i]);
 			road_give_ring_slot(vehicle->road);
 			vehicle->ring_left_s = clock_now_s();
+		} else {
+			move_to(vehicle, path[i]);
 		}
+
+		sleep_ms(step_ms);
 	}
 
-	sleep_ms(step_ms);
-	frame_finish(vehicle->frame, vehicle->id);
-	vehicle->finished_s = clock_now_s();
-	const double trip_s = vehicle->finished_s - vehicle->created_s;
-	stats_finish(vehicle->stats, trip_s, trip_s - vehicle->min_trip_s);
-	road_leave(vehicle->road, vehicle->position);
+	leave_road(vehicle);
 	return NULL;
 }
 

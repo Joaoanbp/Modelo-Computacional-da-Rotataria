@@ -27,7 +27,6 @@ bool frame_add(Frame *frame, int id, Position position) {
 	if (ok) {
 		data->vehicles[data->vehicle_count] = (VehicleView){id, position};
 		data->vehicle_count++;
-		data->generated++;
 	}
 
 	pthread_mutex_unlock(&frame->mutex);

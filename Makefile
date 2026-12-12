@@ -28,12 +28,6 @@ LDFLAGS  += -pthread $(LDFLAGS_$(MODE))
 SRC := $(shell find src -name '*.c')
 OBJ := $(SRC:%=$(BUILD)/%.o)
 
-# O ncurses é opcional. Se estiver instalado, HAVE_NCURSES fica definido no código.
-ifeq ($(shell pkg-config --exists ncurses && echo sim),sim)
-  CPPFLAGS += -DHAVE_NCURSES $(shell pkg-config --cflags ncurses)
-  LDLIBS   += $(shell pkg-config --libs ncurses)
-endif
-
 # A raylib é baixada e compilada em third_party/ no primeiro "make".
 RAYLIB_TAG := 5.5
 RAYLIB_DIR := third_party/raylib

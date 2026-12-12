@@ -71,11 +71,11 @@ static void draw_vehicles(const Map *map, const Snapshot *data) {
 	}
 }
 
-static void draw_panel(const Map *map, const Snapshot *data, const StatsView *stats) {
+static void draw_panel(const Map *map, const Snapshot *data, const StatsView *stats, int created) {
 	const float x = map->cols * CELL + 20;
 	DrawText("Rotatória", x, 20, 30, BLACK);
 	DrawText(TextFormat("Tempo: %.1f s", data->seconds), x, 80, 20, BLACK);
-	DrawText(TextFormat("Gerados: %d", data->generated), x, 110, 20, BLACK);
+	DrawText(TextFormat("Gerados: %d", created), x, 110, 20, BLACK);
 	DrawText(TextFormat("Na grade: %d", data->vehicle_count), x, 140, 20, BLACK);
 	DrawText(TextFormat("Concluídos: %d", data->finished), x, 170, 20, BLACK);
 	DrawText(TextFormat("Na fila: %d (máx. %d)", stats->queue_total, stats->queue_max), x, 200, 20, BLACK);
@@ -98,7 +98,7 @@ static void draw_panel(const Map *map, const Snapshot *data, const StatsView *st
 	DrawText("ESC para sair", x, 530, 20, DARKGRAY);
 }
 
-void window_draw(const Map *map, Frame *frame, const StatsView *stats) {
+void window_draw(const Map *map, Frame *frame, const StatsView *stats, int created) {
 	const Snapshot data = frame_snapshot(frame);
 
 	// Ajusta o desenho ao tamanho da janela, sem cortar
@@ -111,7 +111,7 @@ void window_draw(const Map *map, Frame *frame, const StatsView *stats) {
 	BeginMode2D(camera);
 	draw_map(map);
 	draw_vehicles(map, &data);
-	draw_panel(map, &data, stats);
+	draw_panel(map, &data, stats, created);
 	EndMode2D();
 	EndDrawing();
 }

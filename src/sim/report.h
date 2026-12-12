@@ -6,10 +6,10 @@
 #include "sim/stats.h"
 #include "sim/vehicle.h"
 
-// Só depois do join de todas as threads: lê os veículos e as filas sem mutex
+// Chame só depois do generator_join, porque lê tudo sem mutex
 void report_print(const Scenario *scenario, const Map *map, const Stats *stats, const Vehicle *vehicles, int count, double start_s);
 
-// Uma linha por veículo, tempos em segundos desde o início da simulação
+// Uma linha por veículo, com os tempos contados desde o início da simulação
 bool report_write_csv(const char *path, const Map *map, const Vehicle *vehicles, int count, double start_s);
 
 #endif

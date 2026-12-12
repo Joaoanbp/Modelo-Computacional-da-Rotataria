@@ -1,7 +1,7 @@
 #include "sim/generator.h"
+#include "core/clock.h"
 
 #include <stdlib.h>
-#include <time.h>
 
 static bool should_stop(Generator *generator) {
 	pthread_mutex_lock(&generator->mutex);
@@ -10,7 +10,7 @@ static bool should_stop(Generator *generator) {
 	return stop;
 }
 
-// Sorteia entre min e max, inclusive
+// Sorteia um número de min até max
 static int draw(unsigned int *seed, int min, int max) {
 	return min + rand_r(seed) % (max - min + 1);
 }
@@ -20,14 +20,12 @@ static void *generator_run(void *arg) {
 	const Scenario *scenario = generator->scenario;
 	const Map *map = generator->map;
 
-	// rand_r guarda o estado na variável local: a mesma semente gera a mesma sequência de veículos
+	// Com a mesma semente, os veículos sorteados são sempre os mesmos
 	unsigned int seed = scenario->seed;
-	struct timespec start, now;
-	clock_gettime(CLOCK_MONOTONIC, &start);
+	const double start_s = clock_now_s();
 
 	for (int i = 0; i < scenario->max_vehicles && !should_stop(generator); i++) {
-		clock_gettime(CLOCK_MONOTONIC, &now);
-		if (now.tv_sec - start.tv_sec >= scenario->duration_s) break;
+		if (clock_now_s() - start_s >= scenario->duration_s) break;
 
 		Vehicle *vehicle = &generator->vehicles[i];
 		*vehicle = (Vehicle){
@@ -47,9 +45,7 @@ static void *generator_run(void *arg) {
 		generator->created++;
 		pthread_mutex_unlock(&generator->mutex);
 
-		const int interval_ms = draw(&seed, scenario->interval_min_ms, scenario->interval_max_ms);
-		const struct timespec interval = {interval_ms / 1000, (interval_ms % 1000) * 1000000L};
-		nanosleep(&interval, NULL);
+		sleep_ms(draw(&seed, scenario->interval_min_ms, scenario->interval_max_ms));
 	}
 
 	pthread_mutex_lock(&generator->mutex);
@@ -94,7 +90,6 @@ void generator_status(Generator *generator, int *created, bool *done) {
 }
 
 void generator_join(Generator *generator) {
-	// Depois deste join o gerador não escreve mais nada
 	pthread_join(generator->thread, NULL);
 
 	for (int i = 0; i < generator->created; i++) {

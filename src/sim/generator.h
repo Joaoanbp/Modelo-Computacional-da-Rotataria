@@ -9,14 +9,14 @@
 
 #include <pthread.h>
 
-// Thread que cria veículos em entradas e intervalos sorteados, até max_veiculos ou duracao_s
+// Thread que sorteia e cria os veículos, até chegar em max_veiculos ou duracao_s
 typedef struct {
 	const Map *map;
 	const Scenario *scenario;
 	Road *road;
 	Frame *frame;
 	Stats *stats;
-	Vehicle *vehicles; // max_vehicles posições; só o gerador escreve, a main lê depois do join
+	Vehicle *vehicles; // a main só lê depois do join
 
 	pthread_mutex_t mutex; // protege created, done e stop
 	int created;
@@ -28,16 +28,15 @@ typedef struct {
 
 bool generator_start(Generator *generator, const Map *map, const Scenario *scenario, Road *road, Frame *frame, Stats *stats);
 
-// Pede para parar de criar veículos (os que já existem terminam o percurso)
+// Para de criar veículos, os que já existem terminam o percurso
 void generator_stop(Generator *generator);
 
-// Lê os dois de uma vez, sob o mesmo mutex
+// Quantos veículos já foram criados e se o gerador terminou
 void generator_status(Generator *generator, int *created, bool *done);
 
-// Espera o gerador e todos os veículos que ele criou. Depois disso, created e vehicles podem ser lidos sem mutex
+// Espera o gerador e todos os veículos, depois disso dá para ler tudo sem mutex
 void generator_join(Generator *generator);
 
-// Libera o vetor de veículos, depois de ler o que precisar dele
 void generator_destroy(Generator *generator);
 
 #endif
