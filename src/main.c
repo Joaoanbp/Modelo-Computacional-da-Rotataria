@@ -6,102 +6,86 @@
 #include <stdlib.h>
 #include <string.h>
 
-static const char DEFAULT_MAP[] = "maps/rotatoria-df.rmap";
+static void print_routes(const Map *map) {
+	printf("Grade %dx%d | %d entradas | %d saídas\n", map->rows, map->cols, map->entry_count, map->exit_count);
 
-static bool print_routes(const Map *map)
-{
-	printf("Grade %d×%d | %zu entradas | %zu saídas\n",
-	       map->rows, map->cols, map->entry_count, map->exit_count);
-	for (size_t i = 0; i < map->entry_count; i++) {
-		for (size_t j = 0; j < map->exit_count; j++) {
+	for (int i = 0; i < map->entry_count; i++) {
+		for (int j = 0; j < map->exit_count; j++) {
 			Route route;
-			if (!map_find_route(map, i, j, &route)) return false;
-			printf("%s -> %s (%zu passos):",
-			       map->entries[i].name, map->exits[j].name, route.length - 1);
-			for (size_t k = 0; k < route.length; k++) {
-				Position position = route.positions[k];
-				printf(" (%d,%d)", position.row, position.col);
+			if (!map_find_route(map, i, j, &route)) return;
+
+			printf("%s -> %s (%d passos):", map->entries[i].name, map->exits[j].name, route.length - 1);
+			for (int k = 0; k < route.length; k++) {
+				printf(" (%d,%d)", route.positions[k].row, route.positions[k].col);
 			}
-			putchar('\n');
+
+			printf("\n");
 			route_destroy(&route);
 		}
 	}
-	return fflush(stdout) == 0 && !ferror(stdout);
 }
 
-static bool run_demo(const Map *map, const Route *route, Frame *frame)
-{
-	const double step_seconds = 0.25;
-	const int id = 1;
-	if (!frame_add(frame, id, route->positions[0])) return false;
-
-	double start = GetTime();
-	double last_step = 0.0;
-	size_t next = 1;
-	while (!WindowShouldClose()) {
-		double elapsed = GetTime() - start;
-		frame_set_time(frame, elapsed);
-		if (next <= route->length && elapsed - last_step >= step_seconds) {
-			bool updated = next < route->length
-				? frame_move(frame, id, route->positions[next])
-				: frame_finish(frame, id);
-			if (!updated) return false;
-			next++;
-			last_step = elapsed;
-		}
-		if (!window_draw(map, frame)) return false;
-	}
-	return true;
-}
-
-static bool show_demo(const Map *map)
-{
-	if (!getenv("DISPLAY")) {
-		fprintf(stderr, "Erro: a janela precisa de uma sessão gráfica. Para listar as rotas, use --rotas.\n");
-		return false;
-	}
+// Um veículo de exemplo, andando uma célula a cada 0,25 s
+static bool show_demo(const Map *map) {
 	Route route;
-	if (!map_find_route(map, 0, 0, &route)) {
-		fprintf(stderr, "Erro: falha ao calcular a rota de demonstração.\n");
-		return false;
-	}
-	Frame frame;
-	int status = frame_init(&frame);
-	if (status != 0) {
-		fprintf(stderr, "Erro ao inicializar o mutex: %s\n", strerror(status));
+	if (!map_find_route(map, 0, 0, &route)) return false;
+
+	// Não pode ser usada nas threads, deve ficar na Main Thread
+	if (!window_open()) {
 		route_destroy(&route);
 		return false;
 	}
 
-	bool ok = window_open();
-	if (ok) {
-		ok = run_demo(map, &route, &frame);
-		CloseWindow();
+	// Cada Thread deve ter acesso a esse frame como referencia (Frame *)
+	// Cada uma chama frame_add ao entrar, frame_move ao andar e frame_finish ao sair
+	Frame frame;
+	frame_init(&frame);
+	frame_add(&frame, 1, route.positions[0]);
+	double last_step = 0;
+	int next = 1;
+
+	while (!WindowShouldClose()) {
+		const double now = GetTime();
+		frame_set_time(&frame, now);
+
+		if (next <= route.length && now - last_step > 0.25) {
+			if (next < route.length) {
+				frame_move(&frame, 1, route.positions[next]);
+			} else {
+				frame_finish(&frame, 1);
+			}
+
+			next++;
+			last_step = now;
+		}
+
+		window_draw(map, &frame);
 	}
-	if (!ok) fprintf(stderr, "Erro: falha ao exibir a demonstração.\n");
+
+	CloseWindow();
 	frame_destroy(&frame);
 	route_destroy(&route);
-	return ok;
+	return true;
 }
 
-int main(int argc, char *argv[])
-{
-	bool routes = argc > 1 && strcmp(argv[1], "--rotas") == 0;
-	int map_argument = routes ? 2 : 1;
-	if (argc > map_argument + 1 || (argc > map_argument && argv[map_argument][0] == '-')) {
-		fprintf(stderr, "Uso: %s [--rotas] [arquivo.rmap]\n", argv[0]);
-		return EXIT_FAILURE;
-	}
-	const char *path = argc > map_argument ? argv[map_argument] : DEFAULT_MAP;
+int main(int argc, char *argv[]) {
+	const bool only_routes = argc > 1 && strcmp(argv[1], "--rotas") == 0;
+	const int map_index = only_routes ? 2 : 1;
+	const char *path = argc > map_index ? argv[map_index] : "maps/rotatoria-df.rmap";
+
 	Map map;
-	char error[MAP_ERROR_SIZE];
-	if (!map_load(path, &map, error)) {
-		fprintf(stderr, "Erro em %s: %s\n", path, error);
-		return EXIT_FAILURE;
+	if (!map_load(path, &map)) return 1;
+
+	if (only_routes) {
+		print_routes(&map);
+		return 0;
 	}
 
-	bool ok = routes ? print_routes(&map) : show_demo(&map);
-	if (routes && !ok) fprintf(stderr, "Erro: falha ao listar as rotas.\n");
-	map_destroy(&map);
-	return ok ? EXIT_SUCCESS : EXIT_FAILURE;
+	// Sem tela a raylib fecha o programa com erro
+	if (!getenv("DISPLAY") || !show_demo(&map)) {
+		fprintf(stderr, "Erro: não foi possível abrir a janela, use --rotas para ver no terminal\n");
+		return 1;
+	}
+
+	return 0;
 }
