@@ -64,7 +64,7 @@ void text_draw(const Map *map, const char *name, const Snapshot *data, const Sta
 }
 
 void text_line(const Snapshot *data, const StatsView *stats, int created, int conflicts) {
-	printf("%5.1f s | criados %d | na fila %d (máx. %d) | na grade %d | anel %d/%d | concluídos %d\n",
+	printf("%5.1f s | criados %d | na fila %d (maior fila de um acesso %d) | na grade %d | anel %d/%d | concluídos %d\n",
 		data->seconds, created, stats->queue_total, stats->queue_max, data->vehicle_count,
 		stats->ring_used, stats->ring_slots, stats->finished);
 	printf("        viagem média %.1f s (máx. %.1f) | espera média %.1f s (máx. %.1f) | conflitos na tela %d\n",

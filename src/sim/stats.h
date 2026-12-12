@@ -21,7 +21,7 @@ typedef struct {
 // Cópia dos números para mostrar na tela
 typedef struct {
 	int queue_total; // soma de todas as entradas
-	int queue_max;   // maior fila que uma entrada já teve
+	int queue_max;   // maior fila que uma única entrada já teve
 	int finished;
 	double trip_mean, trip_max;
 	double wait_mean, wait_max;
