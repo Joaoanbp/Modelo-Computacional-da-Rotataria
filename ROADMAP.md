@@ -34,14 +34,10 @@ A entrega é até 12/12/2026 às 23:55, pelo Ambiente Virtual, e não aceita atr
 - [x] Relatório no modelo da SBC, com quatro páginas, em [docs/relatorio](docs/relatorio/relatorio.pdf)
 - [x] `make package` gera o zip com o relatório e o código, sem o `.git` e sem o enunciado
 - [x] Zip testado do zero no Ubuntu 24.04, com os três cenários no terminal
-
-## Falta
-
-- [ ] Revisar o trecho marcado com `REVISAR` no `relatorio.tex` e gerar o PDF de novo, se mudar algo
-- [ ] Todo o grupo ler o relatório e conferir se sabe explicar cada parte
-- [ ] Conferir se o laboratório tem internet, porque o primeiro `make` baixa a raylib
-- [ ] Uma pessoa só gerar o zip final, com tudo já na `main`: `make package MATRICULAS="111 222 333"`
-- [ ] Enviar pelo Ambiente Virtual
+- [x] Todo o grupo ler o relatório e conferir se sabe explicar cada parte
+- [x] Conferir se o laboratório tem internet, porque o primeiro `make` baixa a raylib
+- [x] Uma pessoa só gerar o zip final, com tudo já na `main`: `make package MATRICULAS="111 222 333"`
+- [x] Enviar pelo Ambiente Virtual
 
 ## Não fizemos
 

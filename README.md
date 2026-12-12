@@ -5,7 +5,7 @@ Trabalho final de Programação Concorrente (IDP, 2026/2), feito em C17 com POSI
 - [Relatório](docs/relatorio/relatorio.pdf)
 - [A rotatória escolhida](docs/rotatoria-df.md)
 - [Resultados dos cenários](docs/resultados/README.md)
-- [O que falta fazer](ROADMAP.md)
+- [Andamento do trabalho](ROADMAP.md)
 
 ## Como rodar
 
