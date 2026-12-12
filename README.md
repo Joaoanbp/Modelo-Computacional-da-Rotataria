@@ -53,7 +53,7 @@ docs/        relatório no modelo SBC
 scripts/     instalação e empacotamento
 ```
 
-A camada `core` carrega o mapa e calcula rotas sem depender da interface. A camada `ui` desenha uma cópia do estado de exibição, sincronizado com um mutex POSIX. A camada `sim` controla a ocupação da via: `road.c` tem um mutex por célula (ter o mutex é estar na célula) e `vehicle.c` roda cada veículo numa thread, andando por *lock coupling*: trava a próxima célula, atualiza o `Frame` e só então solta a anterior.
+A camada `core` carrega o mapa e calcula rotas sem depender da interface. A camada `ui` desenha uma cópia do estado de exibição, sincronizado com um mutex POSIX. A camada `sim` controla a ocupação da via: `road.c` tem um mutex por célula (ter o mutex é estar na célula) e `vehicle.c` roda cada veículo numa thread, andando por *lock coupling*: trava a próxima célula, atualiza o `Frame` e só então solta a anterior. O anel são as células que voltam a si mesmas seguindo a seta principal. Um semáforo contador limita o anel a N−1 veículos (N = células do anel), então sempre sobra uma célula livre e a espera circular nunca se fecha. Quem já circula tem preferência: antes de entrar, o veículo espera esvaziar a célula do anel anterior à junção, olhando com `pthread_mutex_trylock`. `generator.c` é a thread que cria os veículos em entradas, saídas, velocidades e intervalos sorteados com a semente do cenário, até `max_veiculos` ou `duracao_s`.
 
 ## Como ligar a simulação à janela
 

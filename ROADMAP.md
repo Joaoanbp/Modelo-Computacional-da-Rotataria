@@ -29,18 +29,18 @@ Pronto quando: um veículo entra, percorre a rota e sai, visível na tela.
 - [ ] Primeira versão: um único lock na rotatória inteira, um veículo por vez.
 - [x] Segunda versão: controle por célula, para veículos em trechos livres andarem ao mesmo tempo.
 - [x] Garantir que dois veículos nunca ocupam a mesma célula.
-- [ ] Tratar o anel cheio: se cada veículo espera o da frente num ciclo, todos travam (deadlock). Decidir como evitar.
-- [ ] Decidir a regra de preferência na entrada do anel.
+- [x] Tratar o anel cheio: se cada veículo espera o da frente num ciclo, todos travam (deadlock). Decidir como evitar.
+- [x] Decidir a regra de preferência na entrada do anel.
 - [x] Encerrar todas as threads de forma limpa ao fim da simulação.
 
 Pronto quando: vários veículos circulam ao mesmo tempo, sem colisão, sem travar, e `make tsan` não acusa data race.
 
 ## 4. Gerador de veículos
 
-- [ ] Thread do gerador criando veículos nas entradas, em intervalos regulares ou aleatórios.
-- [ ] Escolher para cada veículo uma saída que tenha caminho a partir da entrada.
-- [ ] Fila de entrada quando a célula de entrada está ocupada.
-- [ ] Respeitar o limite de veículos e a duração do cenário.
+- [x] Thread do gerador criando veículos nas entradas, em intervalos regulares ou aleatórios.
+- [x] Escolher para cada veículo uma saída que tenha caminho a partir da entrada.
+- [x] Fila de entrada quando a célula de entrada está ocupada.
+- [x] Respeitar o limite de veículos e a duração do cenário.
 
 Pronto quando: o cenário roda do início ao fim só com o arquivo de configuração.
 

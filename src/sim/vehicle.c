@@ -2,6 +2,9 @@
 
 #include <time.h>
 
+// De quanto em quanto tempo quem espera na entrada olha de novo o anel
+#define ENTRY_CHECK_MS 50
+
 static void sleep_ms(int ms) {
 	const struct timespec time = {ms / 1000, (ms % 1000) * 1000000L};
 	nanosleep(&time, NULL);
@@ -19,6 +22,19 @@ static void *vehicle_run(void *arg) {
 
 	for (int i = 1; i < vehicle->route.length; i++) {
 		sleep_ms(step_ms);
+		const bool was_in_ring = road_in_ring(vehicle->road, path[i - 1]);
+		const bool goes_to_ring = road_in_ring(vehicle->road, path[i]);
+
+		if (!was_in_ring && goes_to_ring) {
+			// Primeiro a vaga, que pode demorar, depois a célula: quem dorme no sem_wait não segura célula do anel
+			road_take_ring_slot(vehicle->road);
+
+			// Preferência de quem já circula: espera esvaziar a célula do anel anterior à junção
+			const Position previous = vehicle->road->previous[path[i].row][path[i].col];
+			while (!road_is_free(vehicle->road, previous)) {
+				sleep_ms(ENTRY_CHECK_MS);
+			}
+		}
 
 		// Lock coupling: trava a próxima célula antes de soltar a atual, então o veículo nunca fica sem célula
 		road_enter(vehicle->road, path[i]);
@@ -28,6 +44,9 @@ static void *vehicle_run(void *arg) {
 		frame_move(vehicle->frame, vehicle->id, path[i]);
 		road_leave(vehicle->road, path[i - 1]);
 		vehicle->position = path[i];
+
+		// Já soltou a última célula do anel: devolve a vaga
+		if (was_in_ring && !goes_to_ring) road_give_ring_slot(vehicle->road);
 	}
 
 	sleep_ms(step_ms);

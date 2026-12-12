@@ -42,6 +42,9 @@ typedef struct {
 bool map_load(const char *path, Map *map);
 const Cell *map_cell(const Map *map, Position position);
 
+// A célula vizinha na direção da seta
+Position map_next(Position position, char direction);
+
 // Caminho mais curto, libere com route_destroy
 bool map_find_route(const Map *map, int entry, int exit, Route *route);
 void route_destroy(Route *route);

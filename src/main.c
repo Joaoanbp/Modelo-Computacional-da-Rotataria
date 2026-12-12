@@ -1,7 +1,7 @@
 #include "core/map.h"
 #include "core/scenario.h"
+#include "sim/generator.h"
 #include "sim/road.h"
-#include "sim/vehicle.h"
 #include "ui/window.h"
 
 #include <raylib.h>
@@ -57,74 +57,69 @@ static void show_window(const Map *map, Frame *frame, const struct timespec *sta
 	CloseWindow();
 }
 
-// Interface de texto: uma linha por segundo até todos os veículos saírem
-static void show_text(Frame *frame, int vehicle_count, const struct timespec *start) {
+// Interface de texto: uma linha por segundo até o gerador acabar e todos os veículos saírem
+static void show_text(Frame *frame, Generator *generator, const struct timespec *start) {
 	const struct timespec second = {1, 0};
 	Snapshot data;
+	int created;
+	bool done;
 
 	do {
 		nanosleep(&second, NULL);
 		frame_set_time(frame, elapsed_s(start));
 		data = frame_snapshot(frame);
-		printf("%5.1f s | gerados %d | na grade %d | concluídos %d\n", data.seconds, data.generated, data.vehicle_count, data.finished);
-	} while (data.finished < vehicle_count);
+		generator_status(generator, &created, &done);
+
+		// Criado e ainda fora da grade = esperando a célula de entrada ficar livre
+		printf("%5.1f s | criados %d | na fila %d | na grade %d | concluídos %d\n",
+			data.seconds, created, created - data.generated, data.vehicle_count, data.finished);
+	} while (!done || data.finished < created);
 }
 
-// Até o gerador existir (ROADMAP, etapa 4): alguns veículos por entrada, todos saindo juntos
-#define TEST_VEHICLES_PER_ENTRY 2
-
 static bool run_simulation(const Map *map, const Scenario *scenario, bool with_window) {
-	if (with_window && !window_open()) return false;
-
 	// Road tem um mutex por célula possível (100x100), grande demais para a pilha
 	Road *road = malloc(sizeof *road);
 	if (!road) return false;
 
-	road_init(road);
+	if (!road_init(road, map)) {
+		fprintf(stderr, "Erro: o mapa não tem anel\n");
+		free(road);
+		return false;
+	}
+
+	printf("Anel com %d células: no máximo %d veículos dentro dele\n", road->ring_size, road->ring_size - 1);
+
+	if (with_window && !window_open()) {
+		road_destroy(road);
+		free(road);
+		return false;
+	}
+
 	Frame frame;
 	frame_init(&frame);
-
-	const int vehicle_count = TEST_VEHICLES_PER_ENTRY * map->entry_count;
-	Vehicle vehicles[TEST_VEHICLES_PER_ENTRY * ACCESS_MAX];
-	unsigned int seed = scenario->seed;
-	int started = 0;
-
 	struct timespec start;
 	clock_gettime(CLOCK_MONOTONIC, &start);
 
-	for (int i = 0; i < vehicle_count; i++) {
-		const int speeds = scenario->speed_max - scenario->speed_min + 1;
-		vehicles[i] = (Vehicle){
-			.id = i + 1,
-			.speed = scenario->speed_min + rand_r(&seed) % speeds,
-			.entry = i % map->entry_count,
-			.exit = rand_r(&seed) % map->exit_count,
-			.road = road,
-			.frame = &frame,
-		};
+	Generator generator;
+	const bool started = generator_start(&generator, map, scenario, road, &frame);
+	if (started) {
+		if (with_window) {
+			show_window(map, &frame, &start);
+			// Fechar a janela para o gerador; os veículos que já existem terminam o percurso
+			generator_stop(&generator);
+		} else {
+			show_text(&frame, &generator, &start);
+		}
 
-		if (!vehicle_start(&vehicles[i], map)) break;
-		started++;
+		generator_join(&generator);
+		const Snapshot data = frame_snapshot(&frame);
+		printf("Fim: %d veículos concluídos em %.1f s\n", data.finished, elapsed_s(&start));
 	}
-
-	if (with_window) {
-		show_window(map, &frame, &start);
-	} else if (started == vehicle_count) {
-		show_text(&frame, vehicle_count, &start);
-	}
-
-	// Fechar a janela não interrompe os veículos: a main espera cada um chegar à saída
-	for (int i = 0; i < started; i++) {
-		vehicle_join(&vehicles[i]);
-	}
-
-	const Snapshot data = frame_snapshot(&frame);
-	printf("Fim: %d veículos concluídos em %.1f s\n", data.finished, elapsed_s(&start));
 
 	frame_destroy(&frame);
 	road_destroy(road);
 	free(road);
-	return started == vehicle_count;
+	return started;
 }
 
 int main(int argc, char *argv[]) {
