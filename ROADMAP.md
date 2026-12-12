@@ -17,21 +17,21 @@ A ordem abaixo segue a dica do enunciado (seção 6.8): primeiro um veículo sem
 
 ## 2. Um veículo, uma thread só
 
-- [ ] Estrutura do veículo: identificador, velocidade, posição atual, entrada e saída.
-- [ ] Mover o veículo célula a célula pela rota, só entre células adjacentes e permitidas.
+- [x] Estrutura do veículo: identificador, velocidade, posição atual, entrada e saída.
+- [x] Mover o veículo célula a célula pela rota, só entre células adjacentes e permitidas.
 - [ ] Mostrar a grade em texto simples a cada passo.
 
 Pronto quando: um veículo entra, percorre a rota e sai, visível na tela.
 
 ## 3. Threads e ocupação das células
 
-- [ ] Uma thread por veículo.
+- [x] Uma thread por veículo.
 - [ ] Primeira versão: um único lock na rotatória inteira, um veículo por vez.
-- [ ] Segunda versão: controle por célula, para veículos em trechos livres andarem ao mesmo tempo.
-- [ ] Garantir que dois veículos nunca ocupam a mesma célula.
+- [x] Segunda versão: controle por célula, para veículos em trechos livres andarem ao mesmo tempo.
+- [x] Garantir que dois veículos nunca ocupam a mesma célula.
 - [ ] Tratar o anel cheio: se cada veículo espera o da frente num ciclo, todos travam (deadlock). Decidir como evitar.
 - [ ] Decidir a regra de preferência na entrada do anel.
-- [ ] Encerrar todas as threads de forma limpa ao fim da simulação.
+- [x] Encerrar todas as threads de forma limpa ao fim da simulação.
 
 Pronto quando: vários veículos circulam ao mesmo tempo, sem colisão, sem travar, e `make tsan` não acusa data race.
 

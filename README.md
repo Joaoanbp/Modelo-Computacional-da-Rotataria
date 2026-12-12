@@ -24,8 +24,9 @@ Todo arquivo `.c` colocado dentro de `src/` entra no binário automaticamente.
 | `make` | compila otimizado em `build/release/rotatoria` |
 | `make debug` | compila com `-g3 -O0` em `build/debug/rotatoria` |
 | `make tsan` | compila com ThreadSanitizer em `build/tsan/rotatoria` |
-| `make run` | lê `config/moderate.ini` e abre a demonstração gráfica com o mapa dele |
-| `make run ARGS="config/heavy.ini"` | lê outro cenário; o mapa vem da chave `mapa` |
+| `make run` | simula `config/moderate.ini` na janela da raylib |
+| `make run ARGS="--texto config/light.ini"` | simula sem janela, com uma linha de estado por segundo (sem `DISPLAY` o modo texto é automático) |
+| `make run ARGS="config/heavy.ini"` | simula outro cenário; o mapa vem da chave `mapa` |
 | `make run ARGS="--rotas"` | valida o cenário e o mapa e imprime um percurso mínimo para cada par de entrada e saída |
 | `make run ARGS="--rotas maps/demo.rmap"` | lista os percursos do mapa de demonstração |
 | `make deps` | só baixa e compila a raylib |
@@ -34,11 +35,11 @@ Todo arquivo `.c` colocado dentro de `src/` entra no binário automaticamente.
 
 A raylib é obrigatória para compilar, e o primeiro `make` precisa de internet. O ncurses é opcional: o Makefile define `HAVE_NCURSES` quando ele está instalado, então um arquivo que inclua `<ncurses.h>` deve ficar dentro de `#ifdef HAVE_NCURSES`.
 
-Para caçar data races: `make tsan && setarch -R ./build/tsan/rotatoria`. O `setarch -R` desliga a aleatorização de endereços; sem ele o ThreadSanitizer do GCC 13 aborta em kernels recentes com "unexpected memory mapping". Avisos cuja pilha passa por `libgallium` ou `libLLVM` vêm do driver de vídeo, não do nosso código.
+Para caçar data races: `make tsan && setarch -R ./build/tsan/rotatoria --texto config/light.ini`. O `setarch -R` desliga a aleatorização de endereços; sem ele o ThreadSanitizer do GCC 13 aborta em kernels recentes com "unexpected memory mapping". Avisos cuja pilha passa por `libgallium` ou `libLLVM` vêm do driver de vídeo, não do nosso código.
 
 ## Depuração no VS Code
 
-Instale as extensões recomendadas quando o VS Code perguntar. Em "Executar e Depurar", a configuração "Depurar rotatoria" roda `make debug`, pergunta qual mapa abrir e passa o caminho dele como único argumento do programa. Se o programa ganhar outros argumentos, ajuste `args` em `.vscode/launch.json`. Para trocar de thread durante a depuração, use o painel "Call Stack".
+Instale as extensões recomendadas quando o VS Code perguntar. Em "Executar e Depurar", a configuração "Depurar rotatoria" roda `make debug`, pergunta qual cenário simular e passa o caminho dele como único argumento do programa. Se o programa ganhar outros argumentos, ajuste `args` em `.vscode/launch.json`. Para trocar de thread durante a depuração, use o painel "Call Stack".
 
 ## Organização
 
@@ -52,7 +53,7 @@ docs/        relatório no modelo SBC
 scripts/     instalação e empacotamento
 ```
 
-A camada `core` carrega o mapa e calcula rotas sem depender da interface. A camada `ui` desenha uma cópia do estado de exibição, sincronizado com um mutex POSIX. O controle de ocupação da via pertence à futura simulação em `sim`.
+A camada `core` carrega o mapa e calcula rotas sem depender da interface. A camada `ui` desenha uma cópia do estado de exibição, sincronizado com um mutex POSIX. A camada `sim` controla a ocupação da via: `road.c` tem um mutex por célula (ter o mutex é estar na célula) e `vehicle.c` roda cada veículo numa thread, andando por *lock coupling*: trava a próxima célula, atualiza o `Frame` e só então solta a anterior.
 
 ## Como ligar a simulação à janela
 
