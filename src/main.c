@@ -4,6 +4,7 @@
 #include "sim/report.h"
 #include "sim/road.h"
 #include "sim/stats.h"
+#include "ui/text.h"
 #include "ui/window.h"
 
 #include <raylib.h>
@@ -11,6 +12,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <unistd.h>
 
 static void print_routes(const Map *map) {
 	printf("Grade %dx%d | %d entradas | %d saídas\n", map->rows, map->cols, map->entry_count, map->exit_count);
@@ -50,32 +52,44 @@ static double elapsed_s(const struct timespec *start) {
 }
 
 // Interface da janela. A raylib só pode rodar na thread principal
-static void show_window(const Map *map, Frame *frame, const struct timespec *start) {
+static void show_window(const Map *map, Frame *frame, Stats *stats, Road *road, const struct timespec *start) {
 	while (!WindowShouldClose()) {
 		frame_set_time(frame, elapsed_s(start));
-		window_draw(map, frame);
+		const StatsView view = stats_view(stats, road);
+		window_draw(map, frame, &view);
 	}
 
 	CloseWindow();
 }
 
-// Interface de texto: uma linha por segundo até o gerador acabar e todos os veículos saírem
-static void show_text(Frame *frame, Generator *generator, const struct timespec *start) {
-	const struct timespec second = {1, 0};
+// Interface de texto até o gerador acabar e todos os veículos saírem.
+// No terminal redesenha a grade 4 vezes por segundo; num arquivo, uma linha de estado por segundo
+static void show_text(const Map *map, const Scenario *scenario, Frame *frame, Generator *generator, Stats *stats, Road *road, const struct timespec *start) {
+	const bool terminal = isatty(STDOUT_FILENO);
+	const struct timespec pause = terminal ? (struct timespec){0, 250000000L} : (struct timespec){1, 0};
+	if (terminal) setvbuf(stdout, NULL, _IOFBF, 1 << 16);
+
 	Snapshot data;
 	int created;
 	bool done;
+	int conflicts = 0;
 
 	do {
-		nanosleep(&second, NULL);
+		nanosleep(&pause, NULL);
 		frame_set_time(frame, elapsed_s(start));
 		data = frame_snapshot(frame);
+		const StatsView view = stats_view(stats, road);
 		generator_status(generator, &created, &done);
+		conflicts += text_count_conflicts(&data);
 
-		// Criado e ainda fora da grade = esperando a célula de entrada ficar livre
-		printf("%5.1f s | criados %d | na fila %d | na grade %d | concluídos %d\n",
-			data.seconds, created, created - data.generated, data.vehicle_count, data.finished);
+		if (terminal) {
+			text_draw(map, scenario->name, &data, &view, created, conflicts);
+		} else {
+			text_line(&data, &view, created, conflicts);
+		}
 	} while (!done || data.finished < created);
+
+	if (terminal) setvbuf(stdout, NULL, _IOLBF, 0);
 }
 
 static bool run_simulation(const Map *map, const Scenario *scenario, bool with_window, const char *csv_path) {
@@ -109,11 +123,11 @@ static bool run_simulation(const Map *map, const Scenario *scenario, bool with_w
 	bool ok = generator_start(&generator, map, scenario, road, &frame, &stats);
 	if (ok) {
 		if (with_window) {
-			show_window(map, &frame, &start);
+			show_window(map, &frame, &stats, road, &start);
 			// Fechar a janela para o gerador; os veículos que já existem terminam o percurso
 			generator_stop(&generator);
 		} else {
-			show_text(&frame, &generator, &start);
+			show_text(map, scenario, &frame, &generator, &stats, road, &start);
 		}
 
 		// Depois deste join nenhuma thread escreve mais: o resumo lê tudo sem mutex

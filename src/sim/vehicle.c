@@ -63,6 +63,8 @@ static void *vehicle_run(void *arg) {
 	sleep_ms(step_ms);
 	frame_finish(vehicle->frame, vehicle->id);
 	vehicle->finished_s = clock_now_s();
+	const double trip_s = vehicle->finished_s - vehicle->created_s;
+	stats_finish(vehicle->stats, trip_s, trip_s - vehicle->min_trip_s);
 	road_leave(vehicle->road, vehicle->position);
 	return NULL;
 }
