@@ -1,0 +1,3 @@
+# Fora do zip de entrega (scripts/package.sh usa git archive)
+.vscode/ export-ignore
+docs/trabalho-pc-2026-02-1.pdf export-ignore

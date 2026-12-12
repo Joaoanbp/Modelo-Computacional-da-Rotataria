@@ -31,7 +31,7 @@ Todo arquivo `.c` colocado dentro de `src/` entra no binário automaticamente.
 | `make run ARGS="--rotas"` | valida o cenário e o mapa e imprime um percurso mínimo para cada par de entrada e saída |
 | `make run ARGS="--rotas maps/demo.rmap"` | lista os percursos do mapa de demonstração |
 | `make deps` | só baixa e compila a raylib |
-| `make package MATRICULAS="111 222 333"` | gera o `.zip` de entrega com o MD5 no nome |
+| `make package MATRICULAS="111 222 333"` | gera o `.zip` de entrega a partir do último commit: `relatorio.pdf` na raiz e o código em `codigo/`, com as matrículas e o MD5 no nome. O mesmo commit gera sempre o mesmo MD5 |
 | `make clean` | apaga `build/` |
 
 A raylib é obrigatória para compilar, e o primeiro `make` precisa de internet. O ncurses é opcional: o Makefile define `HAVE_NCURSES` quando ele está instalado, então um arquivo que inclua `<ncurses.h>` deve ficar dentro de `#ifdef HAVE_NCURSES`.
